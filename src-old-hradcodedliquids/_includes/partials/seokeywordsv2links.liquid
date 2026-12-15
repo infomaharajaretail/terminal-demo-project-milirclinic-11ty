@@ -1,0 +1,93 @@
+<!-- SEO Keywords Section -->
+<section class="py-5 bg-light" id="seo-keywords">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-11">
+
+                <div class="bg-white shadow-sm rounded-4 p-4 p-md-5">
+
+                    <h2 class="fw-bold text-center mb-4">
+                        Dermatology, Skin &amp; Cosmetology and Dental Care at MILIR Skin &amp; Dental Care
+                    </h2>
+
+                    <p class="lead text-muted text-center mb-5">
+                        {{ site.description | smartLink: links }}
+                    </p>
+
+                    <div class="row g-4">
+
+                        <!-- Dermatology -->
+                        <div class="col-md-6">
+                            <div class="border rounded-4 p-4 h-100">
+
+                                <h3 class="h4 fw-bold mb-3 text-primary">
+                                    Dermatology, Skin &amp; Cosmetology
+                                </h3>
+
+                                <p class="mb-3">
+                                    Consultation-led skin, hair and aesthetic care with
+                                    Dr. Saranya (MBBS, DDVL).
+                                </p>
+
+                                {% assign skin = services | where: "slug", "dermatologist-milir-care" | first %}
+                                <ul class="list-unstyled">
+                                {% for item in skin.services %}
+                                    <li class="mb-2">✔ {{ item | smartLink: links }}</li>
+                                {% endfor %}
+                                </ul>
+
+                                <p class="small text-muted mb-0">
+                                    Suitability of any treatment is decided after an in-person consultation.
+                                </p>
+
+                            </div>
+                        </div>
+
+                        <!-- Dental -->
+                        <div class="col-md-6">
+                            <div class="border rounded-4 p-4 h-100">
+
+                                <h3 class="h4 fw-bold mb-3 text-danger">
+                                    Dental Care &amp; Oral Pathology
+                                </h3>
+
+                                <p class="mb-3">
+                                    Dental and oral pathology services with
+                                    Dr. Hariganesh (MDS).
+                                </p>
+
+                                {% assign dental = services | where: "slug", "dental-oral-pathology-milir-care" | first %}
+                                <ul class="list-unstyled">
+                                {% for item in dental.services %}
+                                    <li class="mb-2">✔ {{ item | smartLink: links }}</li>
+                                {% endfor %}
+                                </ul>
+
+                                <p class="small text-muted mb-0">
+                                    Suitability of any treatment is decided after an in-person consultation.
+                                </p>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- SEO Paragraph -->
+                    <div class="mt-5">
+                        <p class="mb-3">
+                            {% assign current = services | where: "slug", "dermatologist-milir-care" | first %}
+                            {{ current.description | smartLink: links }}
+                        </p>
+
+                        <p class="mb-3">
+                            {% assign current = services | where: "slug", "dental-oral-pathology-milir-care" | first %}
+                            {{ current.description | smartLink: links }}
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>

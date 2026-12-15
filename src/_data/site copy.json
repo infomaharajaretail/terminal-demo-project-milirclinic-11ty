@@ -1,0 +1,174 @@
+{
+  "_readme": "SINGLE POINT OF CONTACT for client-specific data. Edit this file (plus doctors.json, departments.json, services.json) when onboarding a new clinic. Use null (not \"\") for values you do not have; templates hide anything that is null/empty.",
+  "name": "MILIR Skin & Dental Care",
+  "shortName": "Milir Care",
+  "tagline": "Dermatology, Skin & Cosmetology · Dental Care & Oral Pathology",
+  "description": "MILIR Skin & Dental Care offers dermatology, skin & cosmetology, dental care and oral pathology services, with consultations by a dermatologist and an oral pathologist.",
+  "specialties": [
+    "Dermatology",
+    "Skin & Cosmetology",
+    "Oral Pathology",
+    "Dental Care"
+  ],
+  "url": "https://milirclinic.com",
+  "assetBase": "/",
+  "language": "en",
+  "locale": "en_IN",
+  "about": {
+    "heading": "MILIR Skin & Dental Care",
+    "lead": "Dermatology, skin & cosmetology, dental care and oral pathology, with a dermatologist and an oral pathologist.",
+    "paragraphs": [
+      "{name} brings two areas of care together: Dermatology, Skin & Cosmetology, and Dental Care & Oral Pathology.",
+      "Each service on this website has its own page that explains what the treatment is, who may consider it and what to discuss with the doctor before deciding."
+    ]
+  },
+  "contact": {
+    "phone": "+919361530160",
+    "phoneDisplay": "+91 93615 30160",
+    "landline": null,
+    "landlineDisplay": null,
+    "whatsapp": "919361530160",
+    "email": "saranyac56@gmail.com",
+    "address": "No. 84B, Kamarajar Street, Opposite to Government Girls Higher Secondary School",
+    "street": "No. 84B, Kamarajar Street",
+    "landmark": "Opposite to Government Girls Higher Secondary School",
+    "city": null,
+    "state": null,
+    "pincode": null,
+    "country": null,
+    "directionsUrl": null,
+    "mapEmbedUrl": null,
+    "hours": [],
+    "hoursNote": "Consultation timings are not listed online. Please call or WhatsApp the clinic to confirm availability before visiting."
+  },
+  "branding": {
+    "logo": "images/brand/milir-logo.svg",
+    "logoWidth": 48,
+    "logoHeight": 48,
+    "logoAlt": "MILIR Skin & Dental Care logo",
+    "ogImage": "images/brand/milir-og-image.png",
+    "ogImageWidth": 1200,
+    "ogImageHeight": 630,
+    "ogImageAlt": "MILIR Skin & Dental Care - Dermatology, Skin & Cosmetology, Dental Care & Oral Pathology",
+    "themeColor": "#0E6A7C",
+    "colors": {
+      "primary": "#0E6A7C",
+      "primaryDark": "#0A4A58",
+      "accent": "#E4A94F",
+      "heading": "#0B3A4A",
+      "dark": "#0B2B36",
+      "surface": "#F3F9FA",
+      "text": "#2F4550",
+      "muted": "#5A707C",
+      "light": "#5FB4C4"
+    },
+    "logoPng": "icon-512.png"
+  },
+  "social": [],
+  "seo": {
+    "homeTitle": "MILIR Skin & Dental Care – Dermatology & Dental Clinic",
+    "titleSuffix": "Milir Care",
+    "keywords": [
+      "dermatologist",
+      "skin and cosmetology",
+      "dental care",
+      "oral pathologist",
+      "MILIR Skin & Dental Care"
+    ],
+    "robotsDefault": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+    "twitterHandle": null,
+    "aiCrawlers": [
+      "GPTBot",
+      "ChatGPT-User",
+      "OAI-SearchBot",
+      "ClaudeBot",
+      "Claude-User",
+      "Claude-SearchBot",
+      "anthropic-ai",
+      "PerplexityBot",
+      "Perplexity-User",
+      "Google-Extended",
+      "Applebot-Extended",
+      "CCBot",
+      "Bingbot",
+      "Googlebot",
+      "DuckDuckBot",
+      "Amazonbot",
+      "cohere-ai",
+      "meta-externalagent"
+    ],
+    "schemaTypes": [
+      "MedicalClinic",
+      "Dentist"
+    ],
+    "homeDescription": "MILIR Skin & Dental Care: dermatology, skin & cosmetology, dental care and oral pathology. Meet Dr. Saranya, Dermatologist, and Dr. Hariganesh, Oral Pathologist."
+  },
+  "hero": {
+    "slides": [
+      {
+        "theme": "derm",
+        "icon": "bi-stars",
+        "h": "Complete Skin & Dental Care at MILIR",
+        "text": "Dermatology, skin & cosmetology, dental care and oral pathology.",
+        "ctaLabel": "Book Appointment",
+        "ctaUrl": "/pages/appointment/"
+      },
+      {
+        "theme": "dental",
+        "icon": "bi-emoji-smile",
+        "h": "Dental Care & Oral Pathology",
+        "text": "From root canal and implants to biopsies and histopathological reports.",
+        "ctaLabel": "Explore Dental Services",
+        "ctaUrl": "/pages/seo/services/dental-care-oral-pathology/"
+      },
+      {
+        "theme": "skin",
+        "icon": "bi-droplet-half",
+        "h": "Skin, Hair & Cosmetology",
+        "text": "Peels, lasers, injectables, HydraFacial, microneedling and hair treatments.",
+        "ctaLabel": "Explore Skin Services",
+        "ctaUrl": "/pages/seo/services/dermatology-skin-cosmetology/"
+      },
+      {
+        "theme": "doctors",
+        "icon": "bi-person-heart",
+        "h": "Meet Our Doctors",
+        "text": "A dermatologist with 14 years of experience and an oral pathologist with 15 years.",
+        "ctaLabel": "View Doctors",
+        "ctaUrl": "/pages/our-doctors/"
+      }
+    ]
+  },
+  "integrations": {
+    "gtagId": null,
+    "recaptchaSiteKey": null,
+    "formWorkerUrl": "https://send.achabazar.com",
+    "formSiteId": null
+  },
+  "features": {
+    "chatbot": true,
+    "whatsappButton": true,
+    "callButton": true,
+    "offerBanner": false,
+    "rateCard": false
+  },
+  "offer": {
+    "heading": null,
+    "text": null,
+    "note": null
+  },
+  "rateCard": [],
+  "credit": {
+    "label": "Maharaja Retail",
+    "url": "https://www.achabazar.com/pages/hospital-clinic-package/",
+    "utmSource": "milirclinic.com"
+  },
+  "legal": {
+    "lastUpdated": "9 December 2026"
+  },
+  "_social_example": {
+    "name": "Facebook",
+    "url": "https://www.facebook.com/your-page",
+    "icon": "bi-facebook"
+  }
+}

@@ -1,0 +1,24 @@
+{%- comment -%} Expects the variable `dr` (one item of doctors.json). {%- endcomment -%}
+{%- assign drDept = departments | where: "slug", dr.department | first -%}
+<div class="col-12 col-lg-6">
+  <article class="doctor-box h-100" id="{{ dr.slug }}">
+    <div class="doctor-left">
+      {%- if dr.photo.size > 0 %}
+      <img src="{{ site.assetBase }}{{ dr.photo }}" alt="{{ dr.photoAlt | default: dr.name | escape }}" width="200" height="250" loading="lazy" decoding="async">
+      {%- else %}
+      <div class="doctor-avatar" role="img" aria-label="{{ dr.name | escape }}">{{ dr.initials }}</div>
+      {%- endif %}
+    </div>
+    <div class="doctor-right">
+      <h3>{{ dr.name }}</h3>
+      <p class="doctor-quals">{{ dr.qualifications | join: ", " }}</p>
+      <p class="doctor-role">{{ dr.specialization }}</p>
+      <ul class="doctor-facts">
+        <li><i class="bi bi-award me-1" aria-hidden="true"></i><strong>{{ dr.experienceYears }} years</strong> of experience</li>
+        <li><i class="bi bi-hospital me-1" aria-hidden="true"></i><a href="/pages/seo/services/{{ drDept.slug }}/">{{ drDept.name }}</a></li>
+      </ul>
+      <p class="doctor-bio">{{ dr.bio | tokens: site }}</p>
+      <a href="{{ nav.cta.href }}" class="btn btn-custom btn-sm">Book with {{ dr.name }}</a>
+    </div>
+  </article>
+</div>

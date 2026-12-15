@@ -1,0 +1,12 @@
+---
+layout: layouts/treatmentpages.liquid
+pagination:
+  data: collections.enabledTreatments
+  size: 1
+  alias: service
+permalink: "pages/{{ service.slug }}/index.html"
+eleventyComputed:
+  title: "{{ service.seoTitle }}"
+  description: "{{ service.seoDescription }}"
+---
+{% include "partials/treatment-content.liquid" %}

@@ -1,0 +1,447 @@
+{%- comment -%}
+  APPOINTMENT FORM. Field names are unchanged from the Client A project so the existing Cloudflare worker keeps working:
+  name, mobile, email, age, gender, appoint_date, time, message, website (honeypot), site, token.
+  Worker URL, reCAPTCHA v3 site key and site id are set in src/_data/site.json -> integrations.
+  Logic lives in src/js/appointment-form.js (reCAPTCHA loads lazily on first interaction).
+{%- endcomment -%}
+<hr class="m-0"> <section id="contactform" class="appointment-section"> <div class="container py-5">
+<div class="row justify-content-center">
+
+  <div class="col-12 col-lg-9 col-xl-8">
+
+    <!-- Appointment Card -->
+    <div class="appointment-card">
+
+      <!-- Header -->
+      <div class="appointment-header">
+
+        <div class="appointment-header-icon">
+          <i class="bi bi-calendar2-check"></i>
+        </div>
+
+        <div>
+          <h2>Book an Appointment</h2>
+          <p>
+            Request a consultation with our clinical team.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Form Body -->
+      <div class="appointment-body">
+
+        <!-- Alert -->
+        <div
+          id="formAlert"
+          class="alert d-none appointment-alert"
+          role="alert"
+          aria-live="polite">
+        </div>
+
+        <form id="clinicForm" novalidate
+      data-worker-url="{{ site.integrations.formWorkerUrl }}"
+      data-recaptcha-key="{{ site.integrations.recaptchaSiteKey }}"
+      data-site-id="{{ site.integrations.formSiteId }}"
+      data-phone-display="{{ site.contact.phoneDisplay }}"
+      data-tel="{{ site.contact.phone }}"
+      data-email="{{ site.contact.email }}">
+
+          <!-- Existing backend fields - DO NOT REMOVE -->
+          <input
+            type="hidden"
+            name="site"
+            value="{{ site.integrations.formSiteId | default: site.url | replace: 'https://', '' | replace: 'http://', '' }}">
+
+          <!-- Honeypot - DO NOT REMOVE -->
+          <input
+            type="text"
+            name="website"
+            class="d-none"
+            autocomplete="off"
+            tabindex="-1">
+
+          <!-- ==========================================
+               PATIENT INFORMATION
+          =========================================== -->
+
+          <div class="form-section">
+
+            <div class="section-title">
+
+              <div class="section-title-icon">
+                <i class="bi bi-person"></i>
+              </div>
+
+              <div>
+                <h3>Patient Information</h3>
+                <p>Basic details about the patient</p>
+              </div>
+
+            </div>
+
+            <div class="row g-3">
+
+              <!-- Patient Name -->
+              <div class="col-12">
+
+                <label
+                  for="patientName"
+                  class="form-label">
+
+                  Patient Name
+                  <span class="required">*</span>
+
+                </label>
+
+                <div class="input-group clinic-input">
+
+                  <span class="input-group-text">
+                    <i class="bi bi-person"></i>
+                  </span>
+
+                  <input
+                    type="text"
+                    id="patientName"
+                    name="name"
+                    class="form-control"
+                    placeholder="Enter patient's full name"
+                    autocomplete="name"
+                    required>
+
+                </div>
+
+              </div>
+
+              <!-- Mobile -->
+              <div class="col-md-6">
+
+                <label
+                  for="patientMobile"
+                  class="form-label">
+
+                  Mobile Number
+                  <span class="required">*</span>
+
+                </label>
+
+                <div class="input-group clinic-input">
+
+                  <span class="input-group-text">
+                    <i class="bi bi-telephone"></i>
+                  </span>
+
+                  <input
+                    type="tel"
+                    id="patientMobile"
+                    name="mobile"
+                    class="form-control"
+                    placeholder="Enter mobile number"
+                    autocomplete="tel"
+                    inputmode="tel"
+                    required>
+
+                </div>
+
+              </div>
+
+              <!-- Email -->
+              <div class="col-md-6">
+
+                <label
+                  for="patientEmail"
+                  class="form-label">
+
+                  Email Address
+
+                </label>
+
+                <div class="input-group clinic-input">
+
+                  <span class="input-group-text">
+                    <i class="bi bi-envelope"></i>
+                  </span>
+
+                  <input
+                    type="email"
+                    id="patientEmail"
+                    name="email"
+                    class="form-control"
+                    placeholder="you@example.com"
+                    autocomplete="email">
+
+                </div>
+
+              </div>
+
+              <!-- Age -->
+              <div class="col-md-6">
+
+                <label
+                  for="patientAge"
+                  class="form-label">
+
+                  Age
+
+                </label>
+
+                <div class="input-group clinic-input">
+
+                  <span class="input-group-text">
+                    <i class="bi bi-person-vcard"></i>
+                  </span>
+
+                  <input
+                    type="number"
+                    id="patientAge"
+                    name="age"
+                    class="form-control"
+                    placeholder="Patient age"
+                    min="0"
+                    max="120"
+                    inputmode="numeric">
+
+                </div>
+
+              </div>
+
+              <!-- Gender -->
+              <div class="col-md-6">
+
+                <label
+                  for="patientGender"
+                  class="form-label">
+
+                  Gender
+
+                </label>
+
+                <div class="input-group clinic-input">
+
+                  <span class="input-group-text">
+                    <i class="bi bi-gender-ambiguous"></i>
+                  </span>
+
+                  <select
+                    id="patientGender"
+                    name="gender"
+                    class="form-select">
+
+                    <option value="">
+                      Select gender
+                    </option>
+
+                    <option value="Male">
+                      Male
+                    </option>
+
+                    <option value="Female">
+                      Female
+                    </option>
+
+                    <option value="Other">
+                      Other
+                    </option>
+
+                    <option value="Prefer not to say">
+                      Prefer not to say
+                    </option>
+
+                  </select>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- Divider -->
+          <div class="section-divider"></div>
+
+          <!-- ==========================================
+               APPOINTMENT DETAILS
+          =========================================== -->
+
+          <div class="form-section">
+
+            <div class="section-title">
+
+              <div class="section-title-icon">
+                <i class="bi bi-calendar-event"></i>
+              </div>
+
+              <div>
+                <h3>Appointment Details</h3>
+                <p>Choose your preferred date and time</p>
+              </div>
+
+            </div>
+
+            <div class="row g-3">
+
+              <!-- Appointment Date -->
+              <div class="col-md-6">
+
+                <label
+                  for="appointmentDate"
+                  class="form-label">
+
+                  Preferred Date
+                  <span class="required">*</span>
+
+                </label>
+
+                <div class="input-group clinic-input">
+
+                  <span class="input-group-text">
+                    <i class="bi bi-calendar3"></i>
+                  </span>
+
+                  <input
+                    type="date"
+                    id="appointmentDate"
+                    name="appoint_date"
+                    class="form-control"
+                    required>
+
+                </div>
+
+              </div>
+
+              <!-- Appointment Time -->
+              <div class="col-md-6">
+
+                <label
+                  for="appointmentTime"
+                  class="form-label">
+
+                  Preferred Time
+
+                </label>
+
+                <div class="input-group clinic-input">
+
+                  <span class="input-group-text">
+                    <i class="bi bi-clock"></i>
+                  </span>
+
+                  <input
+                    type="time"
+                    id="appointmentTime"
+                    name="time"
+                    class="form-control">
+
+                </div>
+
+              </div>
+
+              <!-- Message -->
+              <div class="col-12">
+
+                <label
+                  for="patientMessage"
+                  class="form-label">
+
+                  Reason for Visit
+
+                </label>
+
+                <textarea
+                  id="patientMessage"
+                  name="message"
+                  class="form-control clinic-textarea"
+                  rows="4"
+                  maxlength="500"
+                  placeholder="Briefly tell us how we can help you..."></textarea>
+
+                <div class="form-hint">
+                  Please avoid entering highly sensitive medical information.
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- ==========================================
+               SUBMIT
+          =========================================== -->
+
+          <div class="submit-area">
+
+            <button
+              type="submit"
+              id="appointmentSubmit"
+              class="btn appointment-submit w-100">
+
+              <!-- Normal -->
+              <span
+                id="submitNormal"
+                class="submit-normal">
+
+                <i class="bi bi-calendar2-check me-2"></i>
+                Request Appointment
+
+              </span>
+
+              <!-- Loading -->
+              <span
+                id="submitLoading"
+                class="submit-loading d-none">
+
+                <span
+                  class="spinner-border spinner-border-sm me-2"
+                  aria-hidden="true">
+                </span>
+
+                Sending Request...
+
+              </span>
+
+            </button>
+
+            <div class="appointment-confirmation-note">
+
+              <i class="bi bi-info-circle"></i>
+
+              <span>
+                Your preferred date and time are a request.
+                Our clinic team will contact you to confirm availability.
+              </span>
+
+            </div>
+
+          </div>
+
+          <!-- ==========================================
+               SECURITY NOTE
+          =========================================== -->
+
+          <div class="secure-note">
+          <i class="bi bi-shield-lock-fill" aria-hidden="true"></i>
+          <span>
+            Your information is used only to respond to your request.
+            {%- if site.integrations.recaptchaSiteKey.size > 0 %}
+            Protected by reCAPTCHA.
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacy</a>
+            <span class="secure-dot">·</span>
+            <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">Terms</a>
+            {%- endif %}
+            See our <a href="/pages/privacy-policy/">Privacy Policy</a>.
+          </span>
+        </div>
+      </form>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+</div> </section>
+<script src="{{ site.assetBase }}js/appointment-form.js" defer></script>

@@ -1,0 +1,13 @@
+---
+layout: layouts/base.liquid
+permalink: pages/appointment/index.html
+pageType: appointment
+title: Book an Appointment
+description: "Request an appointment with the dermatology, skin, dental and oral pathology team at {name}. The clinic will contact you to confirm."
+---
+{% include "partials/breadcrumbs.liquid" %}
+<div class="container pt-3 page-content">
+  <h1>Book an Appointment at {{ site.shortName }}</h1>
+  <p class="lead">Tell us about your concern and your preferred date and time. The clinic team will contact you to confirm availability.</p>
+</div>
+{% include "partials/contactus-form-cfworker.liquid" %}

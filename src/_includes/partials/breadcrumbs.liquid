@@ -1,0 +1,12 @@
+{%- include "partials/page-data.liquid" -%}
+{%- if crumbCurrentName.size > 0 -%}
+<nav aria-label="Breadcrumb" class="container breadcrumb-wrap">
+  <ol class="breadcrumb mb-0">
+    <li class="breadcrumb-item"><a href="/">Home</a></li>
+    {%- if crumbParentName.size > 0 %}
+    <li class="breadcrumb-item"><a href="{{ crumbParentUrl }}">{{ crumbParentName }}</a></li>
+    {%- endif %}
+    <li class="breadcrumb-item active" aria-current="page">{{ crumbCurrentName }}</li>
+  </ol>
+</nav>
+{%- endif -%}

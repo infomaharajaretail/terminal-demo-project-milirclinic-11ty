@@ -1,0 +1,13 @@
+{%- comment -%} Expects the variable `svc` (one item of services.json). {%- endcomment -%}
+<div class="col-12 col-sm-6 col-lg-3">
+  <a href="/pages/{{ svc.slug }}/" class="treatment-card-link" aria-label="{{ svc.name | escape }}: view treatment information">
+    <div class="treatment-card h-100">
+      <div class="treatment-icon" aria-hidden="true"><i class="bi {{ svc.icon }}"></i></div>
+      <div class="treatment-card-body">
+        <h4 class="treatment-title">{{ svc.name }}</h4>
+        <p>{{ svc.summary }}</p>
+        <span class="treatment-link">View Treatment <span aria-hidden="true">→</span></span>
+      </div>
+    </div>
+  </a>
+</div>

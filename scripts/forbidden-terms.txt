@@ -1,0 +1,10 @@
+# Terms from PREVIOUS clients. The validator fails the build if any appears in _site/.
+# When you onboard a new client, replace these with the previous client's identifiers
+# (name, phone, email, domain, analytics ID, reCAPTCHA key, form-service ID, doctor names).
+jothi
+jothiheartandskin
+90804
+sivayogana
+G-KEML8RP71Z
+6Led3dQsAAAA
+mnjlkkpp

@@ -1,0 +1,6 @@
+{%- comment -%} Shown only when site.contact.mapEmbedUrl is set (a Google Maps "Embed a map" URL). {%- endcomment -%}
+{%- if site.contact.mapEmbedUrl.size > 0 -%}
+<section id="map" class="p-0" aria-label="Clinic location map">
+  <iframe src="{{ site.contact.mapEmbedUrl }}" title="Map showing the location of {{ site.name | escape }}" width="100%" height="380" style="border:0" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</section>
+{%- endif -%}

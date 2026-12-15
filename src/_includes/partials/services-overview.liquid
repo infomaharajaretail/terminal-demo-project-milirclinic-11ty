@@ -1,0 +1,31 @@
+<!-- WHAT WE TREAT: one panel per department, with every service linked -->
+<section id="services" class="services-overview py-5" aria-labelledby="services-heading">
+  <div class="container">
+    <header class="text-center mb-4 mb-lg-5">
+      <h2 id="services-heading">What We Treat</h2>
+      <p class="text-muted mb-0">{{ departments.size }} departments. {{ services.size }} services. One clinic.</p>
+    </header>
+    <div class="row g-4">
+      {%- for dept in departments %}
+      <div class="col-12 col-lg-6">
+        <div class="dept-panel h-100">
+          <h3 class="dept-panel__title"><i class="bi {{ dept.icon }} me-2" aria-hidden="true"></i>{{ dept.name }}</h3>
+          <p class="dept-panel__blurb">{{ dept.blurb | tokens: site }}</p>
+          {%- for cat in dept.categories %}
+          {%- assign catServices = services | where: "category", cat.slug %}
+          {%- if catServices.size > 0 %}
+          <h4 class="dept-panel__category">{{ cat.name }}</h4>
+          <ul class="dept-panel__list">
+            {%- for svc in catServices %}
+            <li><a href="/pages/{{ svc.slug }}/">{{ svc.name }}</a></li>
+            {%- endfor %}
+          </ul>
+          {%- endif %}
+          {%- endfor %}
+          <a href="/pages/seo/services/{{ dept.slug }}/" class="btn btn-custom btn-sm mt-2">Explore {{ dept.shortName }}</a>
+        </div>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>

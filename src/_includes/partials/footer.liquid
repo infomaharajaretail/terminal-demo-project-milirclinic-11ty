@@ -1,0 +1,73 @@
+{%- include "partials/contact-links.liquid" -%}
+<!-- FOOTER (all text from site.json / nav.json) -->
+<footer class="pt-5 pb-3 text-white fw-light" role="contentinfo">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4 mb-3">
+        <p class="footer-heading h5 text-warning"><i class="bi bi-heart-pulse me-1" aria-hidden="true"></i>{{ site.name }}</p>
+        <p class="text-white-50">{{ site.tagline }}</p>
+        <p class="text-white-50 small mb-0">{{ site.description }}</p>
+      </div>
+      <div class="col-6 col-md-2 mb-3">
+        <p class="footer-heading h6 text-warning">Quick Links</p>
+        <ul>
+          {%- for item in nav.footerQuick %}
+          <li><a href="{{ item.href }}" class="text-white text-decoration-none">{{ item.label }}</a></li>
+          {%- endfor %}
+        </ul>
+      </div>
+      <div class="col-6 col-md-2 mb-3">
+        <p class="footer-heading h6 text-warning">Legal</p>
+        <ul>
+          {%- for item in nav.footerLegal %}
+          <li><a href="{{ item.href }}" class="text-white text-decoration-none">{{ item.label }}</a></li>
+          {%- endfor %}
+          {%- if gallery.size > 0 %}
+          <li><a href="/pages/photo-gallery/" class="text-white text-decoration-none">Photo Gallery</a></li>
+          {%- endif %}
+        </ul>
+      </div>
+      <div class="col-md-4 mb-3">
+        <p class="footer-heading h6 text-warning">Contact</p>
+        <address class="mb-0">
+          <p class="mb-2"><a href="{{ directionsUrl }}" target="_blank" rel="noopener noreferrer" class="text-white text-decoration-none"><i class="bi bi-geo-alt me-2" aria-hidden="true"></i>{{ site.contact.address }}{% if site.contact.city.size > 0 %}, {{ site.contact.city }}{% endif %}{% if site.contact.state.size > 0 %}, {{ site.contact.state }}{% endif %}{% if site.contact.pincode.size > 0 %} - {{ site.contact.pincode }}{% endif %}</a></p>
+          <p class="mb-2"><i class="bi bi-envelope me-2" aria-hidden="true"></i><a href="{{ mailUrl }}" class="text-decoration-none text-light">{{ site.contact.email }}</a></p>
+          {%- if site.contact.landline.size > 0 %}
+          <p class="mb-2"><i class="bi bi-phone-flip me-2" aria-hidden="true"></i><a href="tel:{{ site.contact.landline }}" class="text-decoration-none text-light">{{ site.contact.landlineDisplay | default: site.contact.landline }}</a></p>
+          {%- endif %}
+          <p class="mb-0"><i class="bi bi-telephone me-2" aria-hidden="true"></i><a href="{{ telUrl }}" class="text-decoration-none text-light">{{ site.contact.phoneDisplay }}</a></p>
+        </address>
+      </div>
+    </div>
+
+    <hr class="footer-rule">
+    {%- include "partials/footer-services.liquid" %}
+
+    {%- if site.social.size > 0 %}
+    <hr class="footer-rule">
+    <div class="text-center mb-3 social-icons">
+      {%- for s in site.social %}
+      <a href="{{ s.url }}" target="_blank" rel="noopener noreferrer me" class="text-white fs-3 me-3" aria-label="{{ site.shortName | escape }} on {{ s.name | escape }}"><i class="bi {{ s.icon }}" aria-hidden="true"></i></a>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+
+    <hr class="footer-rule">
+    <div class="text-center p-3">
+      <p class="mb-2 small text-white-50">Information on this website is general and is not a substitute for a medical consultation.</p>
+      <p class="mb-0 text-muted">All rights reserved © {{ "now" | date: "%Y" }} {{ site.name }}
+        {%- if site.credit.label.size > 0 %} | Site designed &amp; maintained by
+        <a href="{{ site.credit.url }}?utm_source={{ site.credit.utmSource }}&amp;utm_medium=referral&amp;utm_campaign=website_credit" class="text-white text-decoration-none fw-bold" target="_blank" rel="noopener noreferrer">{{ site.credit.label }}</a>
+        {%- endif %}
+      </p>
+    </div>
+  </div>
+
+  {%- if site.features.whatsappButton and site.contact.whatsapp.size > 0 %}
+  <a href="{{ waUrl }}" target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Chat with {{ site.name | escape }} on WhatsApp"><i class="bi bi-whatsapp" aria-hidden="true"></i></a>
+  {%- endif %}
+  {%- if site.features.callButton %}
+  <a href="{{ telUrl }}" class="btn btn-success position-fixed bottom-0 start-0 m-3 d-md-none call-float" aria-label="Call {{ site.name | escape }}"><i class="bi bi-telephone-fill" aria-hidden="true"></i></a>
+  {%- endif %}
+  <button id="backToTop" class="btn btn-primary shadow" type="button" aria-label="Back to top"><i class="bi bi-arrow-up" aria-hidden="true"></i></button>
+</footer>

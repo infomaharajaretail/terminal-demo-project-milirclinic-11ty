@@ -1,0 +1,71 @@
+---
+layout: layouts/base.liquid
+pageType: department
+pagination:
+  data: departments
+  size: 1
+  alias: department
+permalink: "pages/seo/services/{{ department.slug }}/index.html"
+eleventyComputed:
+  title: "{{ department.seoTitle }}"
+  description: "{{ department.metaDescription }}"
+---
+{%- comment -%} One page per entry in src/_data/departments.json (URL: /pages/seo/services/<slug>/). {%- endcomment -%}
+{% include "partials/breadcrumbs.liquid" %}
+<article class="department-detail page-content">
+  <header class="service-hero">
+    <div class="container">
+      <p class="service-hero__eyebrow"><i class="bi {{ department.icon }} me-1" aria-hidden="true"></i>Department</p>
+      <h1>{{ department.name }}</h1>
+      <p class="service-hero__answer">{{ department.intro | tokens: site }}</p>
+      <div class="d-flex flex-wrap gap-2 mt-3">
+        <a href="{{ nav.cta.href }}" class="btn btn-light">{{ nav.cta.label }}</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container py-4 py-lg-5">
+    <section aria-labelledby="approach-heading" class="content-block">
+      <h2 id="approach-heading">How care works in this department</h2>
+      <ul>
+        {%- for item in department.approach %}<li>{{ item }}</li>{% endfor %}
+      </ul>
+    </section>
+
+    <section aria-labelledby="doctors-heading" class="content-block">
+      <h2 id="doctors-heading">Doctors</h2>
+      <div class="row g-4">
+        {%- for slug in department.doctors %}
+        {%- assign dr = doctors | where: "slug", slug | first %}
+        {%- include "partials/doctor-card.liquid" %}
+        {%- endfor %}
+      </div>
+    </section>
+
+    <section aria-labelledby="dept-services-heading" class="content-block">
+      <h2 id="dept-services-heading">Services in {{ department.shortName }}</h2>
+      {%- for cat in department.categories %}
+      {%- assign catServices = services | where: "category", cat.slug %}
+      {%- if catServices.size > 0 %}
+      <h3 class="h5 mt-4"><i class="bi {{ cat.icon }} me-1" aria-hidden="true"></i>{{ cat.name }}</h3>
+      <div class="row g-3 g-md-4 treatments-section-inline">
+        {%- for svc in catServices %}
+        {%- include "partials/service-card.liquid" %}
+        {%- endfor %}
+      </div>
+      {%- endif %}
+      {%- endfor %}
+    </section>
+
+    {% include "partials/faq.liquid" %}
+
+    <section aria-labelledby="other-dept-heading" class="content-block">
+      <h2 id="other-dept-heading">Other departments</h2>
+      <ul>
+        {%- for d in departments %}{% unless d.slug == department.slug %}
+        <li><a href="/pages/seo/services/{{ d.slug }}/">{{ d.name }}</a> - {{ d.blurb | tokens: site }}</li>
+        {%- endunless %}{% endfor %}
+      </ul>
+    </section>
+  </div>
+</article>

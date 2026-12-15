@@ -1,0 +1,19 @@
+---
+layout: layouts/ddd.liquid
+permalink: /home/index.html
+pageType: home
+title: Home
+canonical: /
+robots: "noindex, follow"
+eleventyExcludeFromCollections: true
+---
+{%- comment -%}
+  Kept from the Client A project (/home/ URL). It is a duplicate of the home page, so it is
+  noindex + canonical to "/" and is left out of sitemap.xml.
+{%- endcomment -%}
+{% include "partials/hero.liquid" %}
+{% include "partials/about.liquid" %}
+{% include "partials/services-overview.liquid" %}
+{% include "partials/ourspecialists.liquid" %}
+{% include "partials/seo-services.liquid" %}
+{% include "partials/contact-info.liquid" %}

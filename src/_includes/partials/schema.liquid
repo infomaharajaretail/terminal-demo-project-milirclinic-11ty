@@ -1,0 +1,84 @@
+{%- comment -%}
+  JSON-LD @graph for the current page. Node ids:
+    {site}/#clinic  {site}/#website  {site}/pages/our-doctors/#<doctor-slug>  <page>#webpage  <page>#breadcrumb ...
+  Nothing here is client-specific: all values come from src/_data/*.json.
+  No ratings, reviews, hours or coordinates are emitted unless you add them to the data.
+{%- endcomment -%}
+{%- include "partials/page-data.liquid" -%}
+{%- assign pageAbs = site.url | append: canonicalPath -%}
+{%- assign clinicId = site.url | append: "/#clinic" -%}
+{%- assign websiteId = site.url | append: "/#website" -%}
+{%- assign doctorsUrl = site.url | append: "/pages/our-doctors/" -%}
+{%- assign webPageType = "WebPage" -%}
+{%- if pageType == "service" or pageType == "department" or pageType == "guide" -%}{%- assign webPageType = "MedicalWebPage" -%}{%- endif -%}
+{%- if pageType == "appointment" -%}{%- assign webPageType = "ContactPage" -%}{%- endif -%}
+{%- if pageType == "doctors" -%}{%- assign webPageType = "AboutPage" -%}{%- endif -%}
+{%- if pageType == "guides-index" or pageType == "gallery" -%}{%- assign webPageType = "CollectionPage" -%}{%- endif -%}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":{{ site.seo.schemaTypes | jsonString }},"@id":{{ clinicId | jsonString }},"name":{{ site.name | jsonString }},"alternateName":{{ site.shortName | jsonString }},"url":{{ site.url | append: "/" | jsonString }},"description":{{ site.description | jsonString }},"image":{{ site.url | append: "/" | append: site.branding.ogImage | jsonString }},"logo":{"@type":"ImageObject","url":{{ site.url | append: "/" | append: site.branding.logoPng | jsonString }},"width":512,"height":512}
+{%- if site.contact.phone.size > 0 -%},"telephone":{{ site.contact.phone | jsonString }}{%- endif -%}
+{%- if site.contact.email.size > 0 -%},"email":{{ site.contact.email | jsonString }}{%- endif -%}
+,"address":{"@type":"PostalAddress","streetAddress":{{ site.contact.address | jsonString }}
+{%- if site.contact.city.size > 0 -%},"addressLocality":{{ site.contact.city | jsonString }}{%- endif -%}
+{%- if site.contact.state.size > 0 -%},"addressRegion":{{ site.contact.state | jsonString }}{%- endif -%}
+{%- if site.contact.pincode.size > 0 -%},"postalCode":{{ site.contact.pincode | jsonString }}{%- endif -%}
+{%- if site.contact.country.size > 0 -%},"addressCountry":{{ site.contact.country | jsonString }}{%- endif -%}
+}
+{%- if site.contact.phone.size > 0 -%},"contactPoint":[{"@type":"ContactPoint","contactType":"appointments","telephone":{{ site.contact.phone | jsonString }}{%- if site.contact.email.size > 0 -%},"email":{{ site.contact.email | jsonString }}{%- endif -%},"availableLanguage":{{ site.language | jsonString }}}]{%- endif -%}
+,"medicalSpecialty":[
+{%- assign firstSpec = true -%}
+{%- for d in departments -%}{%- for sp in d.schemaSpecialty -%}{%- unless firstSpec -%},{%- endunless -%}{{ "https://schema.org/" | append: sp | jsonString }}{%- assign firstSpec = false -%}{%- endfor -%}{%- endfor -%}
+]
+{%- if site.social.size > 0 -%},"sameAs":[{%- for s in site.social -%}{%- unless forloop.first -%},{%- endunless -%}{{ s.url | jsonString }}{%- endfor -%}]{%- endif -%}
+{%- if doctors.size > 0 -%},"employee":[{%- for dr in doctors -%}{%- unless forloop.first -%},{%- endunless -%}{"@id":{{ doctorsUrl | append: "#" | append: dr.slug | jsonString }}}{%- endfor -%}]{%- endif -%}
+,"hasOfferCatalog":{"@type":"OfferCatalog","name":{{ "Services" | jsonString }},"itemListElement":[
+{%- for d in departments -%}{%- unless forloop.first -%},{%- endunless -%}
+{"@type":"OfferCatalog","name":{{ d.name | jsonString }},"url":{{ site.url | append: "/pages/seo/services/" | append: d.slug | append: "/" | jsonString }},"itemListElement":[
+{%- assign deptServices = services | where: "department", d.slug -%}
+{%- for s in deptServices -%}{%- unless forloop.first -%},{%- endunless -%}{"@type":"Offer","itemOffered":{"@type":"Service","name":{{ s.name | jsonString }},"url":{{ site.url | append: "/pages/" | append: s.slug | append: "/" | jsonString }}}}{%- endfor -%}
+]}
+{%- endfor -%}
+]}}
+,{"@type":"WebSite","@id":{{ websiteId | jsonString }},"url":{{ site.url | append: "/" | jsonString }},"name":{{ site.name | jsonString }},"description":{{ site.description | jsonString }},"inLanguage":{{ site.language | jsonString }},"publisher":{"@id":{{ clinicId | jsonString }}}}
+{%- for dr in doctors -%}
+,{"@type":"Person","@id":{{ doctorsUrl | append: "#" | append: dr.slug | jsonString }},"name":{{ dr.name | jsonString }},"jobTitle":{{ dr.specialization | jsonString }},"description":{{ dr.bio | tokens: site | jsonString }},"url":{{ doctorsUrl | jsonString }},"worksFor":{"@id":{{ clinicId | jsonString }}},"hasCredential":[
+{%- for q in dr.qualifications -%}{%- unless forloop.first -%},{%- endunless -%}{"@type":"EducationalOccupationalCredential","credentialCategory":"degree","name":{{ q | jsonString }}}{%- endfor -%}
+]{%- if dr.photo.size > 0 -%},"image":{{ site.url | append: "/" | append: dr.photo | jsonString }}{%- endif -%}}
+{%- endfor -%}
+,{"@type":{{ webPageType | jsonString }},"@id":{{ pageAbs | append: "#webpage" | jsonString }},"url":{{ pageAbs | jsonString }},"name":{{ fullTitle | jsonString }},"description":{{ metaDescription | tokens: site | jsonString }},"inLanguage":{{ site.language | jsonString }},"isPartOf":{"@id":{{ websiteId | jsonString }}},"about":{"@id":{{ clinicId | jsonString }}}
+{%- if crumbCurrentName.size > 0 -%},"breadcrumb":{"@id":{{ pageAbs | append: "#breadcrumb" | jsonString }}}{%- endif -%}
+{%- if pageType == "service" -%},"mainEntity":{"@id":{{ pageAbs | append: "#service" | jsonString }}}{%- endif -%}
+{%- if pageType == "department" -%},"mainEntity":{"@id":{{ pageAbs | append: "#services" | jsonString }}}{%- endif -%}
+}
+{%- if crumbCurrentName.size > 0 -%}
+,{"@type":"BreadcrumbList","@id":{{ pageAbs | append: "#breadcrumb" | jsonString }},"itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":{{ site.url | append: "/" | jsonString }}}
+{%- if crumbParentName.size > 0 -%},{"@type":"ListItem","position":2,"name":{{ crumbParentName | jsonString }},"item":{{ site.url | append: crumbParentUrl | jsonString }}},{"@type":"ListItem","position":3,"name":{{ crumbCurrentName | jsonString }},"item":{{ pageAbs | jsonString }}}
+{%- else -%},{"@type":"ListItem","position":2,"name":{{ crumbCurrentName | jsonString }},"item":{{ pageAbs | jsonString }}}
+{%- endif -%}
+]}
+{%- endif -%}
+{%- if pageType == "service" -%}
+,{"@type":"Service","@id":{{ pageAbs | append: "#service" | jsonString }},"name":{{ service.name | jsonString }},"serviceType":{{ service.name | jsonString }},"description":{{ service.answer | tokens: site | jsonString }},"url":{{ pageAbs | jsonString }},"category":{{ serviceDept.name | jsonString }},"provider":{"@id":{{ clinicId | jsonString }}}}
+{%- endif -%}
+{%- if pageType == "department" -%}
+{%- assign deptServices = services | where: "department", department.slug -%}
+,{"@type":"ItemList","@id":{{ pageAbs | append: "#services" | jsonString }},"name":{{ department.name | append: " services" | jsonString }},"numberOfItems":{{ deptServices.size }},"itemListElement":[
+{%- for s in deptServices -%}{%- unless forloop.first -%},{%- endunless -%}{"@type":"ListItem","position":{{ forloop.index }},"name":{{ s.name | jsonString }},"url":{{ site.url | append: "/pages/" | append: s.slug | append: "/" | jsonString }}}{%- endfor -%}
+]}
+{%- endif -%}
+{%- if pageType == "guide" -%}
+,{"@type":"Article","@id":{{ pageAbs | append: "#article" | jsonString }},"headline":{{ post.title | jsonString }},"description":{{ post.metaDescription | jsonString }},"datePublished":{{ post.date | jsonString }},"dateModified":{{ post.date | jsonString }},"inLanguage":{{ site.language | jsonString }},"image":{{ site.url | append: "/" | append: ogImg | jsonString }},"author":{"@id":{{ clinicId | jsonString }}},"publisher":{"@id":{{ clinicId | jsonString }}},"mainEntityOfPage":{"@id":{{ pageAbs | append: "#webpage" | jsonString }}}}
+{%- endif -%}
+{%- if pageType == "guides-index" -%}
+,{"@type":"ItemList","@id":{{ pageAbs | append: "#guides" | jsonString }},"itemListElement":[
+{%- for g in blog -%}{%- unless forloop.first -%},{%- endunless -%}{"@type":"ListItem","position":{{ forloop.index }},"name":{{ g.title | jsonString }},"url":{{ site.url | append: "/pages/seo/blog/" | append: g.slug | append: "/" | jsonString }}}{%- endfor -%}
+]}
+{%- endif -%}
+{%- if faqItems.size > 0 -%}
+,{"@type":"FAQPage","@id":{{ pageAbs | append: "#faq" | jsonString }},"isPartOf":{"@id":{{ pageAbs | append: "#webpage" | jsonString }}},"mainEntity":[
+{%- for f in faqItems -%}{%- unless forloop.first -%},{%- endunless -%}{"@type":"Question","name":{{ f.q | tokens: site | jsonString }},"acceptedAnswer":{"@type":"Answer","text":{{ f.a | tokens: site | jsonString }}}}{%- endfor -%}
+]}
+{%- endif -%}
+]}
+</script>

@@ -1,0 +1,107 @@
+<!-- DOCTORS -->
+<section id="doctors" class="doctor-section py-5">
+  <div class="container">
+
+    <div class="row">
+      <div class="col-12 text-center mb-4">
+        <h3>Our Doctors</h3>
+        <h6>Dedicated to Healing, Caring, and Excellence</h6>
+      </div>
+    </div>
+
+    <div class="row g-4">
+
+      <!-- Doctor 1 -->
+      <div class="col-lg-6 col-md-6 col-12">
+        <div class="doctor-box d-flex align-items-center">
+
+          <div class="doctor-left" aria-hidden="true" style="flex:0 0 120px; width:120px; height:120px; border-radius:50%; background:#5E4358; color:#fff; display:flex; align-items:center; justify-content:center; font-size:2.2rem; font-weight:700;">
+            DS
+          </div>
+
+          <div class="doctor-right">
+            <h3>Dr. Saranya</h3>
+            <h5>MBBS, DDVL</h5>
+            <p>Dermatologist with 14 years of experience.</p>
+            <a href="pages/our-doctors/">View Profile</a>
+            <br>
+            <a href="/pages/appointment/" class="mt-2 btn btn-sm btn-custom text-center text-white bg-danger">Book Appointment</a>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Doctor 2 -->
+      <div class="col-lg-6 col-md-6 col-12">
+        <div class="doctor-box d-flex align-items-center">
+
+          <div class="doctor-left" aria-hidden="true" style="flex:0 0 120px; width:120px; height:120px; border-radius:50%; background:#5E4358; color:#fff; display:flex; align-items:center; justify-content:center; font-size:2.2rem; font-weight:700;">
+            DH
+          </div>
+
+          <div class="doctor-right">
+            <h3>Dr. Hariganesh</h3>
+            <h5>MDS</h5>
+            <p>Oral Pathologist with 15 years of experience.</p>
+            <a href="pages/our-doctors/">View Profile</a>
+            <br>
+            <a href="/pages/appointment/" class="mt-2 btn btn-sm btn-custom text-center text-white">Book Appointment</a>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+<style>
+  .doctor-box {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  gap: 20px;
+}
+
+.doctor-left img {
+  width: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.doctor-right h3 {
+  font-size: 1.2rem;
+  margin-bottom: 5px;
+}
+
+.doctor-right h5 {
+  font-size: 0.95rem;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.doctor-right p {
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+  color: #555;
+}
+
+.doctor-right a {
+  font-size: 0.9rem;
+  text-decoration: none;
+  color: #5E4358;
+  font-weight: 500;
+}
+
+@media (max-width: 576px) {
+  .doctor-box {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .doctor-left img {
+    width: 160px;
+  }
+}
+</style>

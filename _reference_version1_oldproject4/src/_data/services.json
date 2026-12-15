@@ -1,0 +1,53 @@
+[
+  {
+    "slug": "dermatologist-milir-care",
+    "name": "Dermatologist at Milir Care",
+    "title": "Dermatology, Skin & Cosmetology at MILIR Skin & Dental Care",
+    "description": "Skin treatments, laser care and hair services with Dr. Saranya (MBBS, DDVL), Dermatologist.",
+    "keywords": "dermatologist, skin clinic, cosmetology, laser hair reduction",
+    "services": [
+      "Chemical Peels",
+      "Laser Treatments",
+      "Laser Hair Reduction",
+      "Botox",
+      "Pico Laser",
+      "Q-Switched Laser",
+      "Dermal Fillers",
+      "Skin Boosters",
+      "Exosome Treatments",
+      "Mole Removal",
+      "Tattoo Removal",
+      "HydraFacial",
+      "Microneedling",
+      "PRP / GFC Treatment",
+      "Hair Boosters",
+      "Hair-related Treatments",
+      "Thread Treatments"
+    ]
+  },
+  {
+    "slug": "dental-oral-pathology-milir-care",
+    "name": "Dental Care & Oral Pathology at Milir Care",
+    "title": "Dental Care & Oral Pathology at MILIR Skin & Dental Care",
+    "description": "Restorative, cosmetic, gum, paediatric, orthodontic and oral pathology care with Dr. Hariganesh (MDS).",
+    "keywords": "dental clinic, oral pathologist, root canal, dental implants",
+    "services": [
+      "Root Canal Treatment",
+      "Full Mouth Rehabilitation",
+      "Dental Implants",
+      "Cosmetic Dentistry",
+      "Teeth Jewellery",
+      "Veneers",
+      "Dental Crowns",
+      "Dentures",
+      "Gum Surgeries",
+      "Pediatric Dental Procedures",
+      "Biopsies",
+      "Histopathological Reports",
+      "Impacted Tooth Procedures",
+      "Jaw Fracture Management",
+      "Digital X-Rays",
+      "Orthodontic Aligners"
+    ]
+  }
+]

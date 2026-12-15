@@ -1,0 +1,13 @@
+<!-- AT A GLANCE: every figure is counted from the JSON data, nothing is typed in -->
+<section id="ratingspecs" class="glance-section text-center" aria-labelledby="glance-heading">
+  <div class="container">
+    <h2 id="glance-heading">At a Glance</h2>
+    <div class="row g-3 justify-content-center mt-2">
+      <div class="col-6 col-md-3"><div class="glance-item"><span class="glance-number">{{ departments.size }}</span><span class="glance-label">Departments</span></div></div>
+      <div class="col-6 col-md-3"><div class="glance-item"><span class="glance-number">{{ services.size }}</span><span class="glance-label">Services</span></div></div>
+      {%- for dr in doctors %}
+      <div class="col-6 col-md-3"><div class="glance-item"><span class="glance-number">{{ dr.experienceYears }} yrs</span><span class="glance-label">{{ dr.name }}<br>{{ dr.specialization }}</span></div></div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>

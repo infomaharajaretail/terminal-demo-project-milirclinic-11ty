@@ -1,0 +1,15 @@
+{%- include "partials/contact-links.liquid" -%}
+<!-- ABOUT (text from site.json -> about) -->
+<section id="about" class="about-section text-center" aria-labelledby="about-heading">
+  <div class="container">
+    <h2 id="about-heading">{{ site.about.heading }}</h2>
+    <p class="lead">{{ site.about.lead | tokens: site }}</p>
+    {%- for p in site.about.paragraphs %}
+    <p class="about-text">{{ p | tokens: site | smartLink: links }}</p>
+    {%- endfor %}
+    <div class="d-flex flex-wrap justify-content-center gap-2 mt-4">
+      <a href="{{ nav.cta.href }}" class="btn btn-light">{{ nav.cta.label }}</a>
+      <a href="{{ telUrl }}" class="btn btn-outline-light"><i class="bi bi-telephone me-1" aria-hidden="true"></i>Call {{ site.contact.phoneDisplay }}</a>
+    </div>
+  </div>
+</section>

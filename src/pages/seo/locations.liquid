@@ -1,0 +1,28 @@
+---
+layout: layouts/base.liquid
+pageType: location
+pagination:
+  data: locations
+  size: 1
+  alias: location
+permalink: "pages/seo/location/{{ location.slug }}/index.html"
+eleventyComputed:
+  title: "{{ location.title }}"
+  description: "{{ location.metaDescription }}"
+---
+{%- comment -%}
+  Generated ONLY when src/_data/locations.json has entries (empty for Milir: the clinic's town/city was not supplied).
+  locations.json item: { "slug": "town-name", "name": "Town name", "title": "...", "metaDescription": "...", "intro": "..." }
+{%- endcomment -%}
+{% include "partials/breadcrumbs.liquid" %}
+<article class="container py-4 py-lg-5 page-content">
+  <h1>{{ location.title }}</h1>
+  <p class="lead">{{ location.intro | tokens: site }}</p>
+  <h2>Departments</h2>
+  <ul>
+    {%- for d in departments %}
+    <li><a href="/pages/seo/services/{{ d.slug }}/">{{ d.name }}</a> - {{ d.blurb | tokens: site }}</li>
+    {%- endfor %}
+  </ul>
+  <p><a href="{{ nav.cta.href }}" class="btn btn-custom text-white">{{ nav.cta.label }}</a></p>
+</article>

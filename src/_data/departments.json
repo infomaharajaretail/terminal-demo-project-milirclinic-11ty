@@ -1,0 +1,107 @@
+[
+  {
+    "slug": "dermatology-skin-cosmetology",
+    "name": "Dermatology, Skin & Cosmetology",
+    "shortName": "Dermatology & Skin",
+    "icon": "bi-stars",
+    "doctors": [
+      "dr-saranya"
+    ],
+    "seoTitle": "Dermatology, Skin & Cosmetology Services",
+    "metaDescription": "Explore dermatology, skin and cosmetology services at MILIR Skin & Dental Care: peels, lasers, injectables, HydraFacial, microneedling and hair treatments.",
+    "intro": "Dermatology, Skin & Cosmetology at {name} covers medical skin care and cosmetic procedures, grouped into skin treatments, hair care and aesthetic procedures. Each treatment page explains the basics so you can prepare questions for your consultation.",
+    "blurb": "Medical and cosmetic skin care, hair treatments and aesthetic procedures, with consultations by a dermatologist.",
+    "approach": [
+      "Treatments are chosen after a consultation, because skin type, medical history, medicines and expectations all affect what is suitable.",
+      "Many procedures need more than one session and some involve temporary redness, swelling or sensitivity. Your doctor will explain the specifics for your case.",
+      "Results differ from person to person and cannot be guaranteed."
+    ],
+    "categories": [
+      {
+        "slug": "skin-treatments-cosmetology",
+        "name": "Skin Treatments & Cosmetology",
+        "icon": "bi-stars"
+      },
+      {
+        "slug": "hair-care-services",
+        "name": "Hair Care Services",
+        "icon": "bi-person-fill"
+      },
+      {
+        "slug": "aesthetic-procedures",
+        "name": "Aesthetic Procedures",
+        "icon": "bi-gem"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Which doctor handles dermatology and skin concerns at {name}?",
+        "a": "Dermatology, skin and cosmetology consultations are associated with Dr. Saranya (MBBS, DDVL), a dermatologist with 14 years of experience."
+      },
+      {
+        "q": "Do I need a consultation before a skin or cosmetology treatment?",
+        "a": "A consultation is the usual first step. The doctor reviews your skin, history and goals to decide whether a procedure is suitable and how it should be planned."
+      },
+      {
+        "q": "Can {name} guarantee results from skin treatments?",
+        "a": "No. Outcomes depend on skin type, the condition being treated and how the skin responds, so the clinic does not promise specific results."
+      }
+    ],
+    "schemaSpecialty": [
+      "Dermatology"
+    ]
+  },
+  {
+    "slug": "dental-care-oral-pathology",
+    "name": "Dental Care & Oral Pathology",
+    "shortName": "Dental & Oral Pathology",
+    "icon": "bi-emoji-smile",
+    "doctors": [
+      "dr-hariganesh"
+    ],
+    "seoTitle": "Dental Care & Oral Pathology Services",
+    "metaDescription": "Dental care and oral pathology at MILIR Skin & Dental Care: root canal, implants, crowns, veneers, aligners, biopsies, digital X-rays and more.",
+    "intro": "Dental Care & Oral Pathology at {name} brings routine and restorative dentistry together with oral pathology services such as biopsies and histopathological reports. Each service page explains the basics before you visit.",
+    "blurb": "Restorative, cosmetic and paediatric dental care, plus oral pathology services such as biopsies and histopathological reports.",
+    "approach": [
+      "Most dental treatment plans start with an examination and, where needed, imaging such as digital X-rays.",
+      "Oral pathology services help identify the cause of persistent mouth lesions by examining a tissue sample under the microscope.",
+      "Treatment suitability, duration and outcomes depend on your oral health and cannot be guaranteed."
+    ],
+    "categories": [
+      {
+        "slug": "general-restorative-dentistry",
+        "name": "Restorative & Replacement Dentistry",
+        "icon": "bi-tools"
+      },
+      {
+        "slug": "cosmetic-orthodontic",
+        "name": "Cosmetic Dentistry & Aligners",
+        "icon": "bi-gem"
+      },
+      {
+        "slug": "oral-surgery-pathology",
+        "name": "Oral Surgery, Pathology & Diagnostics",
+        "icon": "bi-clipboard2-pulse"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Which doctor handles oral pathology at {name}?",
+        "a": "Oral pathology is associated with Dr. Hariganesh (MDS), an oral pathologist with 15 years of experience."
+      },
+      {
+        "q": "Is a dental X-ray needed before treatment?",
+        "a": "Often, yes. Imaging helps the dentist see the teeth, roots and jaw before planning treatment. Tell the clinic if you are or may be pregnant before any X-ray."
+      },
+      {
+        "q": "Does {name} offer child-friendly dental care?",
+        "a": "Pediatric dental procedures are listed among the clinic's services. Call the clinic to discuss your child's needs before booking."
+      }
+    ],
+    "schemaSpecialty": [
+      "Dentistry",
+      "Pathology"
+    ]
+  }
+]

@@ -1,0 +1,155 @@
+<section class="hero-banner p-0">
+  <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+
+    <!-- Indicators -->
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" aria-label="Show hero slide 1" class="active"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Show hero slide 2"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Show hero slide 3"></button>
+    </div>
+
+    <!-- Slides -->
+    <div class="carousel-inner">
+
+      <!-- Slide 1 -->
+      <div class="carousel-item active">
+        <img
+          src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1600&q=25"
+          class="d-block w-100"
+          alt="MILIR Skin & Dental Care"
+          width="900"
+          height="600"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async">
+
+        <div class="banner-content">
+          <h2>Expert Care for Skin &amp; Smile</h2>
+          <p>Dermatology, Skin &amp; Cosmetology, Oral Pathology &amp; Dental Care</p>
+          <a href="{{ site.siteUrl }}pages/appointment/" class="btn btn-primary">Book Consultation</a>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="carousel-item">
+        <img src="https://images.unsplash.com/photo-1584362917165-526a968579e8?auto=format&fit=crop&w=1600&q=80" loading="lazy" decoding="async" class="d-block w-100" alt="Skin care at MILIR">
+        <div class="banner-content">
+          <h2>Skin That Feels as Good as It Looks</h2>
+          <p>Personalised dermatology care with Dr. Saranya</p>
+          <a href="{{ site.siteUrl }}#contact" class="btn btn-danger">Visit Clinic</a>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="carousel-item">
+        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?q=80&w=1168" loading="lazy" decoding="async" class="d-block w-100" alt="Dental care at MILIR">
+        <div class="banner-content">
+          <h2>Complete Dental &amp; Oral Pathology Care</h2>
+          <p>Restorative, cosmetic and oral pathology services with Dr. Hariganesh</p>
+          <a href="{{ site.siteUrl }}#dental" class="btn btn-success">Explore Dental Care</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Controls -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev" aria-label="Previous hero slide">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next" aria-label="Next hero slide">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+
+  </div>
+</section>
+
+<style>
+  .hero-banner .carousel-item {
+  height: 70vh;
+  min-height: 320px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-banner .carousel-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.banner-content {
+  position: absolute;
+  top: 50%;
+  left: 10%;
+  transform: translateY(-50%);
+  color: #fff;
+  max-width: 500px;
+}
+
+.banner-content h2 {
+  font-size: 2.2rem;
+  font-weight: 700;
+}
+
+.banner-content p {
+  font-size: 1.1rem;
+}
+
+@media (max-width: 768px) {
+  .hero-banner .carousel-item {
+    height: 55vh;
+  }
+
+  .banner-content {
+    left: 5%;
+    right: 5%;
+    text-align: center;
+  }
+
+  .banner-content h2 {
+    font-size: 1.4rem;
+  }
+
+  .banner-content p {
+    font-size: 0.9rem;
+  }
+}
+
+#heroCarousel .carousel-indicators {
+  align-items: center;
+  gap: 4px;
+}
+
+#heroCarousel .carousel-indicators button {
+  box-sizing: border-box;
+  position: relative;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-indent: 0;
+  opacity: 1;
+}
+
+#heroCarousel .carousel-indicators button::after {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 4px;
+  left: 10px;
+  top: 20px;
+  background-color: rgba(255, 255, 255, 0.55);
+  border-radius: 4px;
+}
+
+#heroCarousel .carousel-indicators button.active::after {
+  background-color: #ffffff;
+}
+</style>

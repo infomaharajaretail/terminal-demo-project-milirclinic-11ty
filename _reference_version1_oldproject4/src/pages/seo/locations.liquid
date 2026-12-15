@@ -1,0 +1,39 @@
+---
+layout: layouts/base.liquid
+pagination:
+  data: locations
+  size: 1
+  alias: loc
+permalink: "pages/seo/location/{{ loc.slug }}/index.html"
+eleventyComputed:
+  title: "{{ loc.name }}"
+  description: "{{ loc.desc }}"
+---
+
+<section class="container py-5 mt-5">
+
+  <h1>{{ loc.name }}</h1>
+
+  <p class="lead text-muted">{{ loc.desc }}</p>
+
+  <h2>Clinic</h2>
+  <p>
+    <strong>{{ site.name }}</strong><br>
+    {{ site.address }}<br>
+    {{ site.country }}
+  </p>
+
+  <p>
+    <strong>Phone:</strong> <a href="tel:{{ site.phone }}">{{ site.phone }}</a><br>
+    <strong>Email:</strong> <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+  </p>
+
+  <p class="mt-4">
+    <a href="#appointment" class="btn btn-primary">Request an appointment</a>
+  </p>
+
+  <p class="small text-muted">
+    This page provides general information only. Treatment suitability is decided by the doctor after an in-person consultation.
+  </p>
+
+</section>

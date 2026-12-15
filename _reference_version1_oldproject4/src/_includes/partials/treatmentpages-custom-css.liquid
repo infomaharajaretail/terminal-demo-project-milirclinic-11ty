@@ -1,0 +1,72 @@
+<!-- to avoid manaully changing all service pages html,introduced this css -->
+<style>
+/* =========================================
+   TREATMENT PAGES
+   DESKTOP: TEXT LEFT | IMAGE RIGHT
+   MOBILE: IMAGE TOP | TEXT BELOW
+   ========================================= */
+
+@media (min-width: 992px) {
+
+  section.container.py-5.mt-5
+  > .row.justify-content-center
+  > .col-lg-9 {
+
+    width: 100%;
+    max-width: 100%;
+    display: flow-root;
+  }
+
+  /* IMAGE RIGHT */
+  section.container.py-5.mt-5
+  > .row.justify-content-center
+  > .col-lg-9 > img {
+
+    float: right;
+    width: 32%;
+    height: auto;
+    margin: 0 0 25px 30px !important;
+    position: static;
+  }
+
+}
+
+/* MOBILE: IMAGE TOP, TEXT BELOW */
+
+@media (max-width: 991.98px) {
+
+  section.container.py-5.mt-5
+  > .row.justify-content-center
+  > .col-lg-9 {
+
+    display: flex;
+    flex-direction: column;
+  }
+
+  section.container.py-5.mt-5
+  > .row.justify-content-center
+  > .col-lg-9 > nav {
+    order: 0;
+  }
+
+  section.container.py-5.mt-5
+  > .row.justify-content-center
+  > .col-lg-9 > img {
+
+    order: 1;
+    float: none;
+    width: 100%;
+    height: auto;
+    margin: 0 0 20px !important;
+  }
+
+  section.container.py-5.mt-5
+  > .row.justify-content-center
+  > .col-lg-9 > :not(nav):not(img) {
+    order: 2;
+  }
+
+}
+
+
+</style>

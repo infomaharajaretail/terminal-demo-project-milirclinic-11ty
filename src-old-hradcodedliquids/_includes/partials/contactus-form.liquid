@@ -1,0 +1,101 @@
+<!-- Appointment Form -->
+<section id="contact" class="py-5 bg-light">
+  <div class="container" style="background: #fffaf5;">
+
+    <div class="text-center mb-4">
+      <h2>Book Appointment</h2>
+      <p class="text-muted">Send your details and we will contact you soon</p>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-10 col-lg-8">
+
+        <div class="card shadow-sm border-0">
+          <div class="card-body p-4">
+
+            <form action="https://formspree.io/f/mnjlkkpp" method="POST">
+
+              <!-- Redirect after submit -->
+              <input type="hidden" name="_redirect" value="thank-you.html">
+
+              <div class="row g-3">
+
+                <!-- Name -->
+                <div class="col-md-6">
+                  <label class="form-label">Your Name</label>
+                  <input type="text" class="form-control" name="name" required>
+                </div>
+
+                <!-- Email -->
+                <div class="col-md-6">
+                  <label class="form-label">Your Email</label>
+                  <input type="email" class="form-control" name="email" required>
+                </div>
+
+                <!-- Mobile -->
+                <div class="col-md-6">
+                  <label class="form-label">Mobile Number</label>
+                  <input type="tel" class="form-control" name="mobile" required>
+                </div>
+
+                <!-- Age -->
+                <div class="col-md-6">
+                  <label class="form-label">Age</label>
+                  <input type="number" class="form-control" name="age">
+                </div>
+
+                <!-- Gender -->
+                <div class="col-md-6">
+                  <label class="form-label">Gender</label>
+                  <select class="form-select" name="gender" required>
+                    <option value="">Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                  </select>
+                </div>
+
+                <!-- Existing Patient -->
+                <div class="col-md-6">
+                  <label class="form-label d-block">Existing Patient</label>
+
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="existing_patient" value="Yes">
+                    <label class="form-check-label">Yes</label>
+                  </div>
+
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="existing_patient" value="No">
+                    <label class="form-check-label">No</label>
+                  </div>
+                </div>
+
+                <!-- Date -->
+                <div class="col-md-6">
+                  <label class="form-label">Preferred Date</label>
+                  <input type="date" class="form-control" name="appoint_date" required>
+                </div>
+
+                <!-- Time -->
+                <div class="col-md-6">
+                  <label class="form-label">Preferred Time</label>
+                  <input type="time" class="form-control" name="time" required>
+                </div>
+
+                <!-- Submit -->
+                <div class="col-12 text-center mt-3">
+                  <button type="submit" class="btn btn-primary px-4">
+                    Book Appointment
+                  </button>
+                </div>
+
+              </div>
+            </form>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>

@@ -1,0 +1,14 @@
+<!-- OUR DOCTORS: generated from doctors.json -->
+<section id="doctors" class="doctor-section py-5" aria-labelledby="doctors-heading">
+  <div class="container">
+    <header class="text-center mb-4 mb-lg-5">
+      <h2 id="doctors-heading">Our Doctors</h2>
+      <p class="text-muted mb-0">Consultations by qualified specialists in dermatology and oral pathology.</p>
+    </header>
+    <div class="row g-4">
+      {%- for dr in doctors %}
+      {%- include "partials/doctor-card.liquid" %}
+      {%- endfor %}
+    </div>
+  </div>
+</section>

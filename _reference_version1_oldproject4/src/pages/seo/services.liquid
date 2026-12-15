@@ -1,0 +1,34 @@
+---
+layout: layouts/base.liquid
+pagination:
+  data: services
+  size: 1
+  alias: svc
+permalink: "pages/seo/services/{{ svc.slug }}/index.html"
+eleventyComputed:
+  title: "{{ svc.title }}"
+  description: "{{ svc.description }}"
+---
+
+<section class="container py-5 mt-5">
+
+  <h1>{{ svc.title }}</h1>
+
+  <p class="lead text-muted">{{ svc.description }}</p>
+
+  <h2>Services</h2>
+  <ul>
+    {% for item in svc.services %}
+      <li>{{ item }}</li>
+    {% endfor %}
+  </ul>
+
+  <p class="mt-4">
+    <a href="#appointment" class="btn btn-primary">Request an appointment</a>
+  </p>
+
+  <p class="small text-muted">
+    This page provides general information only. Treatment suitability is decided by the doctor after an in-person consultation.
+  </p>
+
+</section>

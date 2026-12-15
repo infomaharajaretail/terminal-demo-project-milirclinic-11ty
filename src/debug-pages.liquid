@@ -1,0 +1,17 @@
+---
+layout: null
+permalink: /debug-pages.html
+robots: "noindex, nofollow"
+eleventyExcludeFromCollections: true
+---
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="robots" content="noindex, nofollow"><title>Generated pages (developer view)</title></head>
+<body>
+<h1>Generated pages ({{ collections.all.size }})</h1>
+<ul>
+{%- assign sortedPages = collections.all | sort: "url" -%}
+{%- for item in sortedPages %}
+  <li><a href="{{ item.url }}">{{ item.url }}</a></li>
+{%- endfor %}
+</ul>
+</body></html>

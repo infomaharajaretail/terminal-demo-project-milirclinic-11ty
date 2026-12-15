@@ -1,0 +1,33 @@
+{%- include "partials/contact-links.liquid" -%}
+<!-- CONTACT: every value is read from site.json -> contact -->
+<section id="contact" class="contact-section text-center m-3 m-md-4 rounded-3" aria-labelledby="contact-heading">
+  <div class="container py-3">
+    <h2 id="contact-heading">Visit Us</h2>
+    <p class="h4 mt-2"><strong>{{ site.name }}</strong></p>
+    <address class="mb-3">
+      <a href="{{ directionsUrl }}" target="_blank" rel="noopener noreferrer" class="text-decoration-none">
+        <i class="bi bi-geo-alt me-2" aria-hidden="true"></i><span class="text-dark">{{ site.contact.address }}{% if site.contact.city.size > 0 %}, {{ site.contact.city }}{% endif %}{% if site.contact.state.size > 0 %}, {{ site.contact.state }}{% endif %}{% if site.contact.pincode.size > 0 %} - {{ site.contact.pincode }}{% endif %}</span>
+        <br><small>Get Directions <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></small>
+      </a>
+    </address>
+    <p class="mb-1"><i class="bi bi-telephone me-2" aria-hidden="true"></i><strong>Mobile:</strong> <a href="{{ telUrl }}" class="text-decoration-none">{{ site.contact.phoneDisplay }}</a></p>
+    {%- if site.contact.landline.size > 0 %}
+    <p class="mb-1"><i class="bi bi-phone-flip me-2" aria-hidden="true"></i><strong>Phone:</strong> <a href="tel:{{ site.contact.landline }}" class="text-decoration-none">{{ site.contact.landlineDisplay | default: site.contact.landline }}</a></p>
+    {%- endif %}
+    <p class="mb-1"><i class="bi bi-envelope me-2" aria-hidden="true"></i><strong>Email:</strong> <a href="{{ mailUrl }}" class="text-decoration-none">{{ site.contact.email }}</a></p>
+    {%- if site.contact.hours.size > 0 %}
+    <p class="mt-3 mb-0"><strong>Clinic Hours:</strong><br>
+      {%- for h in site.contact.hours %}{{ h.days }}: {{ h.time }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}
+    </p>
+    {%- else %}
+    <p class="mt-3 mb-0 text-muted small">{{ site.contact.hoursNote }}</p>
+    {%- endif %}
+    <div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
+      <a href="{{ telUrl }}" class="btn btn-custom btn-sm text-white"><i class="bi bi-telephone me-1" aria-hidden="true"></i>Call</a>
+      {%- if site.contact.whatsapp.size > 0 %}
+      <a href="{{ waUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-success btn-sm"><i class="bi bi-whatsapp me-1" aria-hidden="true"></i>WhatsApp</a>
+      {%- endif %}
+      <a href="{{ mailUrl }}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-envelope me-1" aria-hidden="true"></i>Email</a>
+    </div>
+  </div>
+</section>

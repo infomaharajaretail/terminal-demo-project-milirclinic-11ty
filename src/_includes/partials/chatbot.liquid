@@ -1,0 +1,46 @@
+{%- include "partials/contact-links.liquid" -%}
+{%- comment -%}
+  Virtual assistant. Markup + styles are shared; the conversation is generated in js/chatbot.js
+  from the JSON block below (clinic details, departments, categories, services, doctors).
+{%- endcomment -%}
+<button class="clinic-bot-launcher" id="clinicBotLauncher" type="button" aria-label="Open clinic assistant" aria-controls="clinicBotPanel" aria-expanded="false">
+  <span class="clinic-bot-pulse" aria-hidden="true"></span>
+  <i class="bi bi-robot" aria-hidden="true"></i>
+</button>
+
+<section class="clinic-bot-panel py-0" id="clinicBotPanel" role="dialog" aria-label="{{ site.name | escape }} virtual assistant" aria-modal="false">
+  <header class="clinic-bot-header">
+    <div class="clinic-bot-avatar" aria-hidden="true"><i class="bi bi-heart-pulse"></i></div>
+    <div class="clinic-bot-title">
+      <strong>{{ site.shortName }} Assistant</strong>
+      <small><span class="clinic-bot-online"></span>Virtual patient support</small>
+    </div>
+    <button class="clinic-bot-close" id="clinicBotClose" type="button" aria-label="Close chat"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+  </header>
+  <div class="clinic-bot-chat" id="clinicBotChat" aria-live="polite" aria-relevant="additions"></div>
+  <footer class="clinic-bot-footer">
+    General information only. Not medical or emergency advice.
+    <br>
+    <a href="{{ telUrl }}"><i class="bi bi-telephone me-1" aria-hidden="true"></i>{{ site.contact.phoneDisplay }}</a>
+    <span class="mx-1">·</span>
+    <a href="{{ mailUrl }}">Email the clinic</a>
+  </footer>
+</section>
+
+<script type="application/json" id="clinicBotConfig">
+{"name":{{ site.name | jsonString }},"shortName":{{ site.shortName | jsonString }},"phone":{{ site.contact.phone | jsonString }},"phoneDisplay":{{ site.contact.phoneDisplay | jsonString }},"whatsapp":{{ site.contact.whatsapp | jsonString }},"email":{{ site.contact.email | jsonString }},"address":{{ site.contact.address | jsonString }},"directionsUrl":{{ directionsRaw | jsonString }},"hoursNote":{{ site.contact.hoursNote | jsonString }},"appointmentUrl":{{ nav.cta.href | jsonString }},"doctorsUrl":"/pages/our-doctors/","departments":[
+{%- for d in departments -%}{%- unless forloop.first -%},{%- endunless -%}
+{"name":{{ d.name | jsonString }},"shortName":{{ d.shortName | jsonString }},"icon":{{ d.icon | jsonString }},"url":{{ "/pages/seo/services/" | append: d.slug | append: "/" | jsonString }},"categories":[
+{%- for c in d.categories -%}{%- unless forloop.first -%},{%- endunless -%}
+{%- assign catServices = services | where: "category", c.slug -%}
+{"name":{{ c.name | jsonString }},"icon":{{ c.icon | jsonString }},"services":[
+{%- for s in catServices -%}{%- unless forloop.first -%},{%- endunless -%}{"name":{{ s.name | jsonString }},"icon":{{ s.icon | jsonString }},"url":{{ "/pages/" | append: s.slug | append: "/" | jsonString }}}{%- endfor -%}
+]}
+{%- endfor -%}
+]}
+{%- endfor -%}
+],"doctors":[
+{%- for dr in doctors -%}{%- unless forloop.first -%},{%- endunless -%}{"name":{{ dr.name | jsonString }},"qualifications":{{ dr.qualifications | join: ", " | jsonString }},"specialization":{{ dr.specialization | jsonString }},"experienceYears":{{ dr.experienceYears }}}{%- endfor -%}
+]}
+</script>
+<script src="{{ site.assetBase }}js/chatbot.js" defer></script>

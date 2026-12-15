@@ -1,0 +1,25 @@
+<!-- ALL TREATMENTS: departments -> categories -> service cards, all generated from departments.json + services.json -->
+<section id="treatments" class="treatments-section py-5" aria-labelledby="treatments-heading">
+  <div class="container">
+    <div class="text-center treatments-heading mb-4 mb-lg-5">
+      <h2 id="treatments-heading" class="fw-bold mb-2">All Treatments</h2>
+      <p class="text-muted mb-0">Select a treatment to read what it involves and what to ask your doctor.</p>
+    </div>
+    {%- for dept in departments %}
+    <div class="treatment-group mb-5">
+      <h3 class="treatment-group__title"><i class="bi {{ dept.icon }} me-2" aria-hidden="true"></i><a href="/pages/seo/services/{{ dept.slug }}/">{{ dept.name }}</a></h3>
+      {%- for cat in dept.categories %}
+      {%- assign catServices = services | where: "category", cat.slug %}
+      {%- if catServices.size > 0 %}
+      <h4 class="treatment-group__category">{{ cat.name }}</h4>
+      <div class="row g-3 g-md-4 mb-4">
+        {%- for svc in catServices %}
+        {%- include "partials/service-card.liquid" %}
+        {%- endfor %}
+      </div>
+      {%- endif %}
+      {%- endfor %}
+    </div>
+    {%- endfor %}
+  </div>
+</section>

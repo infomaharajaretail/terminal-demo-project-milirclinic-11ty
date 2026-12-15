@@ -1,0 +1,87 @@
+<!-- TREATMENT CONTENT (data-driven from autopagecreateservices.json) -->
+<section class="container py-5 mt-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-9">
+
+      <!-- Breadcrumb -->
+      <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb mb-0">
+          <li class="breadcrumb-item"><a href="/" class="text-decoration-none">Home</a></li>
+          <li class="breadcrumb-item"><a href="/#treatments" class="text-decoration-none">Treatments</a></li>
+          <li class="breadcrumb-item active" aria-current="page">{{ service.breadcrumbTitle | default: service.title }}</li>
+        </ol>
+      </nav>
+
+      <!-- Treatment hero image (optional) -->
+      {% if service.image %}
+        {% assign imgSrc = service.image %}
+        {% if imgSrc contains "://" %}
+          {# absolute URL (e.g. Unsplash / placehold.co), use as-is #}
+        {% else %}
+          {% assign imgSrc = site.siteUrl | append: imgSrc %}
+        {% endif %}
+        <img src="{{ imgSrc }}"
+             alt="{{ service.imageAlt | default: service.title }}"
+             class="img-fluid rounded-4 mb-4"
+             {% if service.imageWidth %}width="{{ service.imageWidth }}"{% endif %}
+             {% if service.imageHeight %}height="{{ service.imageHeight }}"{% endif %}
+             loading="{{ service.imageLoading | default: 'eager' }}"
+             {% if service.imageLoading == 'eager' %}fetchpriority="high"{% endif %}
+             decoding="async">
+      {% endif %}
+
+      <!-- H1 title -->
+      <h1 class="display-6 fw-bold mb-3">{{ service.title }}</h1>
+
+      <!-- Short description -->
+      {% if service.shortDescription %}
+        <p class="lead text-muted mb-4">{{ service.shortDescription }}</p>
+      {% endif %}
+
+      <!-- Dynamic content sections (paragraphs and lists) -->
+      {% if service.sections %}
+        {% for section in service.sections %}
+          {% if section.heading %}
+            <h2 class="h4 fw-bold mt-4">{{ section.heading }}</h2>
+          {% endif %}
+          {% if section.type == "list" and section.items %}
+            <ul>
+              {% for item in section.items %}
+                <li>{{ item }}</li>
+              {% endfor %}
+            </ul>
+          {% elsif section.content %}
+            <p>{{ section.content }}</p>
+          {% endif %}
+        {% endfor %}
+      {% endif %}
+
+      <!-- FAQs (when available) -->
+      {% if service.faqs and service.faqs.length > 0 %}
+        <h2 class="h4 fw-bold mt-4">Frequently Asked Questions</h2>
+        {% for faq in service.faqs %}
+          {% if faq.question %}<h3 class="h5 fw-bold mt-3">{{ faq.question }}</h3>{% endif %}
+          {% if faq.answer %}<p>{{ faq.answer }}</p>{% endif %}
+        {% endfor %}
+      {% endif %}
+
+      <!-- Related treatments (when available) -->
+      {% if service.relatedServices and service.relatedServices.length > 0 %}
+        <h2 class="h4 fw-bold mt-4">Related Treatments</h2>
+        <ul class="list-unstyled mb-4">
+          {% for rel in service.relatedServices %}
+            <li><a href="{{ rel | prepend: '/pages/' | append: '/' }}">{{ rel }}</a></li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+
+      <!-- Book Appointment button -->
+      {% if service.appointmentUrl %}
+        <a href="{{ service.appointmentUrl }}" class="btn btn-primary btn-lg mt-4">Book an Appointment</a>
+      {% else %}
+        <a href="/pages/appointment/" class="btn btn-primary btn-lg mt-4">Book an Appointment</a>
+      {% endif %}
+
+    </div>
+  </div>
+</section>

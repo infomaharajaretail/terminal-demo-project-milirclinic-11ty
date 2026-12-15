@@ -1,0 +1,29 @@
+{%- include "partials/contact-links.liquid" -%}
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top p-0" aria-label="Main navigation">
+  <div class="container">
+    <a href="/" class="navbar-brand fw-bold" aria-label="{{ site.name | escape }} - Home">
+      <img class="brand-logo" src="{{ site.assetBase }}{{ site.branding.logo }}" width="{{ site.branding.logoWidth }}" height="{{ site.branding.logoHeight }}" alt="{{ site.branding.logoAlt | escape }}">
+      <span class="brand-text ms-2 d-none d-sm-inline">{{ site.name }}</span>
+      <span class="brand-text ms-2 d-inline d-sm-none">{{ site.shortName }}</span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#menu" aria-controls="menu" aria-label="Open navigation menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="offcanvas offcanvas-end w-75" tabindex="-1" id="menu" aria-labelledby="menuLabel">
+      <div class="offcanvas-header">
+        <span class="offcanvas-title h5" id="menuLabel">Menu</span>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close menu"></button>
+      </div>
+      <div class="offcanvas-body">
+        <ul class="navbar-nav ms-auto">
+          {%- for item in nav.main %}
+          <li class="nav-item"><a class="nav-link" href="{{ item.href }}">{{ item.label }}</a></li>
+          {%- endfor %}
+        </ul>
+        <a href="{{ nav.cta.href }}" class="btn btn-sm btn-custom text-center text-white ms-lg-3 mt-3 mt-lg-0">{{ nav.cta.label }}</a>
+      </div>
+    </div>
+  </div>
+</nav>

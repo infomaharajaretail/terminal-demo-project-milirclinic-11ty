@@ -1,0 +1,17 @@
+{%- comment -%} Builds telUrl, waUrl, mailUrl, directionsUrl from site.json (single source for all CTAs). {%- endcomment -%}
+{%- assign telUrl = "tel:" | append: site.contact.phone -%}
+{%- assign mailUrl = "mailto:" | append: site.contact.email -%}
+{%- capture waText -%}Hello {{ site.shortName }}, I would like to book an appointment.{%- endcapture -%}
+{%- capture waUrl -%}https://wa.me/{{ site.contact.whatsapp }}?text={{ waText | url_encode | replace: "+", "%20" }}{%- endcapture -%}
+{%- if site.contact.directionsUrl.size > 0 -%}
+  {%- assign directionsUrl = site.contact.directionsUrl -%}
+{%- else -%}
+  {%- capture mapsQuery -%}{{ site.name }} {{ site.contact.address }}{%- endcapture -%}
+  {%- capture directionsUrl -%}https://www.google.com/maps/search/?api=1&amp;query={{ mapsQuery | url_encode }}{%- endcapture -%}
+{%- endif -%}
+{%- comment -%} Raw (un-escaped) directions URL for use inside JSON/JS. {%- endcomment -%}
+{%- if site.contact.directionsUrl.size > 0 -%}
+  {%- assign directionsRaw = site.contact.directionsUrl -%}
+{%- else -%}
+  {%- capture directionsRaw -%}https://www.google.com/maps/search/?api=1&query={{ mapsQuery | url_encode }}{%- endcapture -%}
+{%- endif -%}

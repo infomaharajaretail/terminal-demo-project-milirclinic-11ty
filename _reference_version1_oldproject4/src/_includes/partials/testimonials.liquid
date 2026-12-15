@@ -1,0 +1,52 @@
+{% if testimonials and testimonials.size > 0 %}
+<section class="py-5 text-center" style="background: #F1E7E3;">
+  <div class="container">
+    <h2>Customer Testimonials</h2>
+    <h3 class="mt-4 mb-5">Google Reviews</h3>
+
+    <div id="testimonialCarousel" class="carousel slide mt-5" data-bs-ride="carousel">
+      <div class="carousel-inner">
+
+        {% for t in testimonials %}
+        <div class="carousel-item {% if forloop.first %}active{% endif %}">
+          <div class="card p-4 mx-auto" style="max-width:600px;">
+            <p>"{{ t.text }}"</p>
+            <h5 class="text-warning">★★★★★</h5>
+            <p>- {{ t.name }}</p>
+          </div>
+        </div>
+        {% endfor %}
+
+         <div class="carousel-indicators">
+          {% for t in testimonials %}
+            <button type="button"
+              data-bs-target="#testimonialCarousel"
+              data-bs-slide-to="{{ forloop.index0 }}"
+              class="{% if forloop.first %}active{% endif %}"
+              aria-label="Slide {{ forloop.index }}"></button>
+          {% endfor %}
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<style>
+    #testimonialCarousel .carousel-indicators [data-bs-target]{
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #999;
+    opacity: 0.5;
+    margin: 0 4px;
+}
+
+#testimonialCarousel .carousel-indicators .active{
+    background-color: #2E2529;
+    opacity: 1;
+    width: 7px;
+    height: 7px;
+}
+</style>

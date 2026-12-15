@@ -1,0 +1,29 @@
+{%- comment -%}
+  Computes breadcrumb + FAQ data for the CURRENT page. Included by head.liquid (for JSON-LD)
+  and by page templates (for visible markup), because Eleventy renders page content BEFORE
+  the layout, so variables cannot be shared between them.
+  Outputs: crumbParentName, crumbParentUrl, crumbCurrentName, faqItems, serviceDept
+{%- endcomment -%}
+{%- assign crumbParentName = "" -%}
+{%- assign crumbParentUrl = "" -%}
+{%- assign crumbCurrentName = "" -%}
+{%- if pageType == "service" -%}
+  {%- assign serviceDept = departments | where: "slug", service.department | first -%}
+  {%- assign crumbParentName = serviceDept.name -%}
+  {%- capture crumbParentUrl -%}/pages/seo/services/{{ serviceDept.slug }}/{%- endcapture -%}
+  {%- assign crumbCurrentName = service.name -%}
+  {%- assign faqItems = service.faqs -%}
+{%- elsif pageType == "department" -%}
+  {%- assign crumbCurrentName = department.name -%}
+  {%- assign faqItems = department.faqs -%}
+{%- elsif pageType == "guide" -%}
+  {%- assign crumbParentName = "Health Guides" -%}
+  {%- assign crumbParentUrl = "/pages/seo/blog/" -%}
+  {%- assign crumbCurrentName = post.title -%}
+{%- elsif pageType == "location" -%}
+  {%- assign crumbCurrentName = location.name -%}
+{%- elsif pageType == "home" -%}
+  {%- assign faqItems = faq -%}
+{%- else -%}
+  {%- assign crumbCurrentName = breadcrumbName | default: title -%}
+{%- endif -%}

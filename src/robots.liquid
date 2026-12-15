@@ -1,0 +1,19 @@
+---
+permalink: /robots.txt
+layout: null
+eleventyExcludeFromCollections: true
+---
+# robots.txt for {{ site.url }}
+# Search engines and AI crawlers are welcome to read all public pages.
+
+User-agent: *
+Allow: /
+Disallow: /debug-pages.html
+
+{% for bot in site.seo.aiCrawlers -%}
+User-agent: {{ bot }}
+Allow: /
+Disallow: /debug-pages.html
+
+{% endfor -%}
+Sitemap: {{ site.url }}/sitemap.xml

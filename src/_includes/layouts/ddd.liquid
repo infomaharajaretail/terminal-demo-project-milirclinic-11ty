@@ -1,0 +1,15 @@
+{% comment %}Same as base.liquid but without the chatbot (kept from the Client A project).{% endcomment %}
+{% include "partials/head.liquid" %}
+<body{% if bodyClass %} class="{{ bodyClass }}"{% endif %}>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  {% include "partials/navbar.liquid" %}
+
+  <main id="main-content"{% unless pageType == "home" %} class="page-top"{% endunless %}>
+    {{ content }}
+  </main>
+
+  {% include "partials/footer.liquid" %}
+  {% include "partials/scripts.liquid" %}
+</body>
+</html>

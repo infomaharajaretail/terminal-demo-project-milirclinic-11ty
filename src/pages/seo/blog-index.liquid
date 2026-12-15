@@ -1,0 +1,28 @@
+---
+layout: layouts/base.liquid
+pageType: guides-index
+pagination:
+  data: blog
+  size: 1000
+  alias: guidePosts
+permalink: pages/seo/blog/index.html
+title: Health Guides
+description: "Plain-language health guides from {name} on dermatology, skin care, dental care and oral health."
+---
+{%- comment -%} Hub page listing every guide. Generated only when blog.json has entries. {%- endcomment -%}
+{% include "partials/breadcrumbs.liquid" %}
+<section class="container py-4 py-lg-5 page-content" aria-labelledby="guides-page-heading">
+  <h1 id="guides-page-heading">Health Guides</h1>
+  <p class="lead">Short, plain-language guides on skin, hair, dental and oral health topics, from {{ site.name }}.</p>
+  <div class="row g-3 mt-2">
+    {%- for g in guidePosts %}
+    <div class="col-12 col-md-6">
+      <a href="/pages/seo/blog/{{ g.slug }}/" class="guide-card h-100">
+        <span class="guide-card__title">{{ g.title }}</span>
+        <span class="guide-card__text">{{ g.answer | tokens: site }}</span>
+        <span class="guide-card__more">Read guide <span aria-hidden="true">→</span></span>
+      </a>
+    </div>
+    {%- endfor %}
+  </div>
+</section>

@@ -1,0 +1,25 @@
+---
+layout: layouts/base.liquid
+permalink: pages/our-doctors/index.html
+pageType: doctors
+title: Our Doctors
+description: "Meet the doctors at {name}: Dr. Saranya, Dermatologist (MBBS, DDVL), and Dr. Hariganesh, Oral Pathologist (MDS)."
+---
+{% include "partials/breadcrumbs.liquid" %}
+<section class="container py-4 page-content" aria-labelledby="doctors-page-heading">
+  <h1 id="doctors-page-heading">Our Doctors</h1>
+  <p class="lead">{{ site.name }} has {{ doctors.size }} doctors across {{ departments.size }} departments. Each doctor's qualifications, specialization and experience are listed below.</p>
+  <h2 class="visually-hidden">Doctor profiles</h2>
+  <div class="row g-4 mt-1">
+    {%- for dr in doctors %}
+    {%- include "partials/doctor-card.liquid" %}
+    {%- endfor %}
+  </div>
+  <h2 class="mt-5">Departments</h2>
+  <ul>
+    {%- for dept in departments %}
+    <li><a href="/pages/seo/services/{{ dept.slug }}/">{{ dept.name }}</a> - {{ dept.blurb | tokens: site }}</li>
+    {%- endfor %}
+  </ul>
+  <p class="mt-4"><a href="{{ nav.cta.href }}" class="btn btn-custom text-white">{{ nav.cta.label }}</a></p>
+</section>

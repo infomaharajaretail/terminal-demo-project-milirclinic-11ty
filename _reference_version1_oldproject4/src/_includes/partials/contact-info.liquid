@@ -1,0 +1,19 @@
+<!-- CONTACT -->
+    <section id="contact" class="text-center border border-warning border-2 rounded-3 m-4">
+        <div class="container">
+            <h2>Visit Us</h2>
+            <h3><strong> {{ site.name }} </strong></h3>
+            <p><a href="{{ site.googledirectionlink }}" target="_blank" rel="noopener noreferrer" class="text-decoration-none">
+                <p class="mb-0"><i class="bi bi-geo-alt me-2"></i>
+                <span class="text-dark">{{ site.address }}.</span>
+                <br><small>Get Directions</small><i class="bi bi-box-arrow-up-right ms-1"></i></p>
+            </a></p>
+
+            <p class="d-none"><strong>GSTIN:</strong> {{ site.gstn }}</p>
+            <p><strong>Since:</strong> {{ site.year }}</p>
+            <p><i class="bi bi-telephone"></i><strong>Mobile :</strong> <a href="tel:{{ site.phone }}" class="ms-2 text-decoration-none">{{ site.phone }}</a></p>
+
+            <p><strong>Clinic Hours:</strong><br>
+            Please call or WhatsApp to confirm timings before you visit.</p>
+        </div>
+    </section>

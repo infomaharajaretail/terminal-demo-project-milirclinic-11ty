@@ -1,0 +1,56 @@
+---
+layout: layouts/base.liquid
+pageType: guide
+ogType: article
+pagination:
+  data: blog
+  size: 1
+  alias: post
+permalink: "pages/seo/blog/{{ post.slug }}/index.html"
+eleventyComputed:
+  title: "{{ post.seoTitle | default: post.title }}"
+  description: "{{ post.metaDescription }}"
+---
+{%- comment -%} One page per entry in src/_data/blog.json (URL: /pages/seo/blog/<slug>/). {%- endcomment -%}
+{%- assign dept = departments | where: "slug", post.department | first -%}
+{% include "partials/breadcrumbs.liquid" %}
+<article class="guide-detail page-content">
+  <div class="container py-4 py-lg-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <header class="mb-4">
+          <h1>{{ post.title }}</h1>
+          <p class="text-muted small mb-3">Published {{ post.date | date: "%d %B %Y" }} · <a href="/pages/seo/services/{{ dept.slug }}/">{{ dept.name }}</a></p>
+          <p class="quick-answer"><strong>Quick answer:</strong> {{ post.answer | tokens: site }}</p>
+        </header>
+        {%- for sec in post.sections %}
+        <section class="content-block" aria-labelledby="sec-{{ forloop.index }}">
+          <h2 id="sec-{{ forloop.index }}">{{ sec.h }}</h2>
+          {%- for para in sec.p %}
+          <p>{{ para | tokens: site | smartLink: links }}</p>
+          {%- endfor %}
+        </section>
+        {%- endfor %}
+
+        <aside class="notice-box" aria-label="Important information">
+          <p class="mb-0"><strong>Please note:</strong> this guide is general information and not medical advice. If you are worried about your health, please consult a doctor.</p>
+        </aside>
+
+        <section class="content-block" aria-labelledby="related-heading">
+          <h2 id="related-heading">Related treatments</h2>
+          <ul class="side-links">
+            {%- for slug in post.related %}
+            {%- assign rel = services | where: "slug", slug | first %}
+            <li><a href="/pages/{{ rel.slug }}/">{{ rel.name }}</a><span>{{ rel.summary }}</span></li>
+            {%- endfor %}
+          </ul>
+        </section>
+
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <a href="{{ nav.cta.href }}" class="btn btn-custom text-white">{{ nav.cta.label }}</a>
+          <a href="/pages/seo/blog/" class="btn btn-outline-secondary">All health guides</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>

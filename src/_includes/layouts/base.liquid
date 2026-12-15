@@ -1,0 +1,15 @@
+{% include "partials/head.liquid" %}
+<body{% if bodyClass %} class="{{ bodyClass }}"{% endif %}>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  {% include "partials/navbar.liquid" %}
+
+  <main id="main-content"{% unless pageType == "home" %} class="page-top"{% endunless %}>
+    {{ content }}
+  </main>
+
+  {% include "partials/footer.liquid" %}
+  {% if site.features.chatbot %}{% include "partials/chatbot.liquid" %}{% endif %}
+  {% include "partials/scripts.liquid" %}
+</body>
+</html>

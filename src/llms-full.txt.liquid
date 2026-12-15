@@ -1,0 +1,70 @@
+---
+permalink: /llms-full.txt
+layout: null
+eleventyExcludeFromCollections: true
+---
+# {{ site.name }} - full content
+
+> {{ site.description }}
+
+Website: {{ site.url }}/
+Phone / WhatsApp: {{ site.contact.phoneDisplay }}
+Email: {{ site.contact.email }}
+Address: {{ site.contact.address }}
+{% for dr in doctors %}
+## Doctor: {{ dr.name }}
+{{ dr.qualifications | join: ", " }} - {{ dr.specialization }} - {{ dr.experienceYears }} years of experience.
+{{ dr.bio | tokens: site }}
+{% endfor %}
+{% for d in departments %}
+# Department: {{ d.name }}
+URL: {{ site.url }}/pages/seo/services/{{ d.slug }}/
+
+{{ d.intro | tokens: site }}
+{% for item in d.approach %}- {{ item }}
+{% endfor %}
+{% for f in d.faqs %}Q: {{ f.q | tokens: site }}
+A: {{ f.a | tokens: site }}
+
+{% endfor %}
+{%- assign deptServices = services | where: "department", d.slug -%}
+{%- for s in deptServices %}
+## {{ s.name }}
+URL: {{ site.url }}/pages/{{ s.slug }}/
+
+{{ s.answer | tokens: site }}
+
+{% for para in s.about %}{{ para | tokens: site }}
+
+{% endfor %}Concerns people commonly discuss:
+{% for i in s.consider %}- {{ i }}
+{% endfor %}
+What to expect:
+{% for i in s.steps %}- {{ i }}
+{% endfor %}
+Points to discuss with your doctor:
+{% for i in s.discuss %}- {{ i | tokens: site }}
+{% endfor %}
+{% for f in s.faqs %}Q: {{ f.q }}
+A: {{ f.a }}
+
+{% endfor %}
+{%- endfor %}
+{% endfor %}
+{% for g in blog %}
+# Guide: {{ g.title }}
+URL: {{ site.url }}/pages/seo/blog/{{ g.slug }}/
+Published: {{ g.date }}
+
+{{ g.answer | tokens: site }}
+
+{% for sec in g.sections %}## {{ sec.h }}
+{% for para in sec.p %}{{ para | tokens: site }}
+
+{% endfor %}{% endfor %}
+{% endfor %}
+# Frequently asked questions
+{% for f in faq %}
+Q: {{ f.q | tokens: site }}
+A: {{ f.a | tokens: site }}
+{% endfor %}

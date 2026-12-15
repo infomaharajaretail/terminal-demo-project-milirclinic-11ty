@@ -1,0 +1,30 @@
+---
+layout: layouts/base.liquid
+pageType: gallery
+title: Photo Gallery
+description: "Photos of {name}."
+pagination:
+  data: gallery
+  size: 1000
+  alias: photos
+permalink: pages/photo-gallery/index.html
+---
+{%- comment -%}
+  Generated ONLY when src/_data/gallery.json has photos (empty list = no page, no footer link).
+  gallery.json item: { "src": "images/gallery/clinic-1.webp", "alt": "Reception area", "caption": "optional" }
+{%- endcomment -%}
+{% include "partials/breadcrumbs.liquid" %}
+<section class="container py-4 page-content clinic-gallery-section" aria-labelledby="gallery-heading">
+  <h1 id="gallery-heading">Photo Gallery</h1>
+  <div class="row g-3" id="clinic-gallery">
+    {%- for p in photos %}
+    <div class="col-6 col-md-4 col-lg-3">
+      <a href="{{ site.assetBase }}{{ p.src }}" class="clinic-gallery-item" aria-label="View larger: {{ p.alt | escape }}">
+        <img src="{{ site.assetBase }}{{ p.src }}" alt="{{ p.alt | escape }}" class="clinic-gallery-img" loading="lazy" decoding="async">
+      </a>
+    </div>
+    {%- endfor %}
+  </div>
+</section>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5/dist/photoswipe.css">
+<script type="module" src="{{ site.assetBase }}js/gallery.js"></script>

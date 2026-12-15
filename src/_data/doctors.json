@@ -1,0 +1,31 @@
+[
+  {
+    "slug": "dr-saranya",
+    "name": "Dr. Saranya",
+    "initials": "DS",
+    "qualifications": [
+      "MBBS",
+      "DDVL"
+    ],
+    "specialization": "Dermatologist",
+    "experienceYears": 14,
+    "department": "dermatology-skin-cosmetology",
+    "photo": null,
+    "photoAlt": null,
+    "bio": "Dr. Saranya is a dermatologist (MBBS, DDVL) with 14 years of experience, associated with the Dermatology, Skin & Cosmetology department at {name}."
+  },
+  {
+    "slug": "dr-hariganesh",
+    "name": "Dr. Hariganesh",
+    "initials": "DH",
+    "qualifications": [
+      "MDS"
+    ],
+    "specialization": "Oral Pathologist",
+    "experienceYears": 15,
+    "department": "dental-care-oral-pathology",
+    "photo": null,
+    "photoAlt": null,
+    "bio": "Dr. Hariganesh is an oral pathologist (MDS) with 15 years of experience, associated with the Dental Care & Oral Pathology department at {name}."
+  }
+]

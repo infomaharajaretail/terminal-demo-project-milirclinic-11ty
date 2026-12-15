@@ -1,0 +1,72 @@
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top p-0">
+        <div class="container">
+            <a href="{{ site.productionUrl }}" class="navbar-brand fw-bold"><img data-visualcompletion="media-vc-image"
+                    style="width: 48px;height: 48px; object-fit: contain;border-radius: 4px;"
+                    src="{{ site.siteUrl }}images/jothiclinic-logo.jpg" alt="{{ site.name }} logo">
+                        <span class="brand-text ms-2 d-none d-sm-inline">
+                            {{ site.name }}
+                        </span>
+                        <span class="brand-text ms-2 d-inline d-sm-none">
+                            {{ site.shortName }}
+                        </span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="offcanvas offcanvas-end  w-75" tabindex="-1" id="menu">
+              <div class="offcanvas-header">
+                <h5 class="offcanvas-title text-warning">Menu</h5>
+                <button type="button" class="btn-close bg-warning opacity-100" data-bs-dismiss="offcanvas"></button>
+              </div>
+
+              <div class="offcanvas-body">
+                <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="{{ site.siteUrl }}#about">About</a></li>
+                  <li class="nav-item"><a class="nav-link" href="{{ site.siteUrl }}#services">Services</a></li>
+                  <li class="nav-item"><a class="nav-link" href="{{ site.siteUrl }}#treatments">Treatments</a></li>
+                  <li class="nav-item"><a class="nav-link" href="{{ site.siteUrl }}#doctors">Doctors</a></li>
+                  <li class="nav-item"><a class="nav-link" href="{{ site.siteUrl }}#contact">Location</a></li>
+                </ul>
+                <a href="{{ site.siteUrl }}pages/appointment/" class="fs-6 btn btn-sm btn-custom text-center text-white">Book Appointment</a>
+              </div>
+            </div>
+        </div>
+    </nav>
+
+<style>
+  .btn-custom {
+    position: relative;
+    border-radius: 50px;
+    padding: 10px 25px;
+    background: #5E4358;
+    color: #fff;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    overflow: hidden;
+  }
+
+  .btn-custom:hover::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(135deg, transparent, rgba(255,255,255,0.6), transparent);
+    transform: skewX(-20deg);
+    animation: flashDiagonal 0.6s forwards;
+    pointer-events: none;
+  }
+
+  @keyframes flashDiagonal {
+    from { left: -100%; }
+    to   { left: 100%; }
+  }
+
+  .btn-custom:hover {
+    background: #B993AE;
+    border: 1px solid #fff;
+  }
+</style>

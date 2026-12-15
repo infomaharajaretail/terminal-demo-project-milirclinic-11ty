@@ -1,0 +1,30 @@
+[
+  {
+    "q": "What services does {name} offer?",
+    "a": "{name} offers Dermatology, Skin & Cosmetology services (including peels, laser treatments, injectables, HydraFacial, microneedling, hair treatments and thread treatments) and Dental Care & Oral Pathology services (including root canal treatment, implants, crowns, veneers, aligners, biopsies and digital X-rays)."
+  },
+  {
+    "q": "Who are the doctors at {name}?",
+    "a": "Dr. Saranya (MBBS, DDVL) is a dermatologist with 14 years of experience, and Dr. Hariganesh (MDS) is an oral pathologist with 15 years of experience."
+  },
+  {
+    "q": "Where is {name} located?",
+    "a": "The clinic is at {address}."
+  },
+  {
+    "q": "How can I book an appointment?",
+    "a": "Use the appointment form on this website, call {phone}, or message the clinic on WhatsApp. The clinic team will contact you to confirm your appointment."
+  },
+  {
+    "q": "Does {name} publish treatment prices?",
+    "a": "Prices are not listed on this website. Costs depend on the assessment and the treatment plan, so please contact the clinic for details."
+  },
+  {
+    "q": "Can results be guaranteed?",
+    "a": "No. Skin, hair and dental outcomes vary from person to person, and website information is general. Your doctor will explain what to expect for your case after an examination."
+  },
+  {
+    "q": "How can I contact the clinic by email?",
+    "a": "You can email the clinic at {email}."
+  }
+]

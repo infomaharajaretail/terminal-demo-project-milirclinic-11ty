@@ -1,0 +1,40 @@
+{
+  "name": "MILIR Skin & Dental Care",
+  "shortName": "Milir Care",
+
+  "siteUrl": "https://www.milirclinic.com/",
+  "productionUrl": "https://www.milirclinic.com/",
+  "url": "https://www.milirclinic.com",
+
+  "year": "2026",
+  "phone": "+919361530160",
+  "landline": "",
+  "email22": "saranyac56@gmail.com",
+  "email": "info@milirclinic.com",
+  "address": "No. 84B, Kamarajar Street, Opposite to Government Girls Higher Secondary School",
+  "city": "Kanchipuram",
+  "state": "Tamilnadu",
+  "pincode": "631502",
+  "country": "India",
+  "gstn": "Nil",
+  "language": "en",
+  "locale": "en_IN",
+
+ "facebook": "https://facebook.com/milirclinic",
+  "instagram": "https://instagram.com/milirclinic",
+  "youtube": "https://youtube.com/@milirclinic",
+
+  "latitude": "",
+  "longitude": "",
+
+  "description": "MILIR Skin & Dental Care (Milir Care) offers dermatology, skin & cosmetology, oral pathology and dental care. Meet Dr. Saranya (Dermatologist) and Dr. Hariganesh (Oral Pathologist). Call +91 93615 30160 for an appointment enquiry.",
+
+  "googlemaplink": "https://www.google.com/maps?q=No.+84B,+Kamarajar+Street,+Opposite+to+Government+Girls+Higher+Secondary+School&output=embed",
+  "googledirectionlink": "https://www.google.com/maps/search/?api=1&query=No.+84B,+Kamarajar+Street,+Opposite+to+Government+Girls+Higher+Secondary+School",
+
+  "heroImages": [
+    "images/hero-img-1.jpg",
+    "images/hero-img-2.jpg",
+    "images/hero-img-3.jpg"
+  ]
+}

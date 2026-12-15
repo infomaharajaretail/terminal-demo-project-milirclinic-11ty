@@ -1,0 +1,1301 @@
+<hr class="m-0"> <section id="contactform" class="appointment-section"> <div class="container py-5">
+<div class="row justify-content-center">
+
+  <div class="col-12 col-lg-9 col-xl-8">
+
+    <!-- Appointment Card -->
+    <div class="appointment-card">
+
+      <!-- Header -->
+      <div class="appointment-header">
+
+        <div class="appointment-header-icon">
+          <i class="bi bi-calendar2-check"></i>
+        </div>
+
+        <div>
+          <h2>Book an Appointment</h2>
+          <p>
+            Request a consultation with our clinical team.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Form Body -->
+      <div class="appointment-body">
+
+        <!-- Alert -->
+        <div
+          id="formAlert"
+          class="alert d-none appointment-alert"
+          role="alert"
+          aria-live="polite">
+        </div>
+
+        <form id="clinicForm" novalidate>
+
+          <!-- Existing backend fields - DO NOT REMOVE -->
+          <input
+            type="hidden"
+            name="site"
+            value="jothiheartandskin.com">
+
+          <!-- Honeypot - DO NOT REMOVE -->
+          <input
+            type="text"
+            name="website"
+            class="d-none"
+            autocomplete="off"
+            tabindex="-1">
+
+          <!-- ==========================================
+               PATIENT INFORMATION
+          =========================================== -->
+
+          <div class="form-section">
+
+            <div class="section-title">
+
+              <div class="section-title-icon">
+                <i class="bi bi-person"></i>
+              </div>
+
+              <div>
+                <h3>Patient Information</h3>
+                <p>Basic details about the patient</p>
+              </div>
+
+            </div>
+
+            <div class="row g-3">
+
+              <!-- Patient Name -->
+              <div class="col-12">
+
+                <label
+                  for="patientName"
+                  class="form-label">
+
+                  Patient Name
+                  <span class="required">*</span>
+
+                </label>
+
+                <div class="input-group clinic-input">
+
+                  <span class="input-group-text">
+                    <i class="bi bi-person"></i>
+                  </span>
+
+                  <input
+                    type="text"
+                    id="patientName"
+                    name="name"
+                    class="form-control"
+                    placeholder="Enter patient's full name"
+                    autocomplete="name"
+                    required>
+
+                </div>
+
+              </div>
+
+              <!-- Mobile -->
+              <div class="col-md-6">
+
+                <label
+                  for="patientMobile"
+                  class="form-label">
+
+                  Mobile Number
+                  <span class="required">*</span>
+
+                </label>
+
+                <div class="input-group clinic-input">
+
+                  <span class="input-group-text">
+                    <i class="bi bi-telephone"></i>
+                  </span>
+
+                  <input
+                    type="tel"
+                    id="patientMobile"
+                    name="mobile"
+                    class="form-control"
+                    placeholder="Enter mobile number"
+                    autocomplete="tel"
+                    inputmode="tel"
+                    required>
+
+                </div>
+
+              </div>
+
+              <!-- Email -->
+              <div class="col-md-6">
+
+                <label
+                  for="patientEmail"
+                  class="form-label">
+
+                  Email Address
+
+                </label>
+
+                <div class="input-group clinic-input">
+
+                  <span class="input-group-text">
+                    <i class="bi bi-envelope"></i>
+                  </span>
+
+                  <input
+                    type="email"
+                    id="patientEmail"
+                    name="email"
+                    class="form-control"
+                    placeholder="you@example.com"
+                    autocomplete="email">
+
+                </div>
+
+              </div>
+
+              <!-- Age -->
+              <div class="col-md-6">
+
+                <label
+                  for="patientAge"
+                  class="form-label">
+
+                  Age
+
+                </label>
+
+                <div class="input-group clinic-input">
+
+                  <span class="input-group-text">
+                    <i class="bi bi-person-vcard"></i>
+                  </span>
+
+                  <input
+                    type="number"
+                    id="patientAge"
+                    name="age"
+                    class="form-control"
+                    placeholder="Patient age"
+                    min="0"
+                    max="120"
+                    inputmode="numeric">
+
+                </div>
+
+              </div>
+
+              <!-- Gender -->
+              <div class="col-md-6">
+
+                <label
+                  for="patientGender"
+                  class="form-label">
+
+                  Gender
+
+                </label>
+
+                <div class="input-group clinic-input">
+
+                  <span class="input-group-text">
+                    <i class="bi bi-gender-ambiguous"></i>
+                  </span>
+
+                  <select
+                    id="patientGender"
+                    name="gender"
+                    class="form-select">
+
+                    <option value="">
+                      Select gender
+                    </option>
+
+                    <option value="Male">
+                      Male
+                    </option>
+
+                    <option value="Female">
+                      Female
+                    </option>
+
+                    <option value="Other">
+                      Other
+                    </option>
+
+                    <option value="Prefer not to say">
+                      Prefer not to say
+                    </option>
+
+                  </select>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- Divider -->
+          <div class="section-divider"></div>
+
+          <!-- ==========================================
+               APPOINTMENT DETAILS
+          =========================================== -->
+
+          <div class="form-section">
+
+            <div class="section-title">
+
+              <div class="section-title-icon">
+                <i class="bi bi-calendar-event"></i>
+              </div>
+
+              <div>
+                <h3>Appointment Details</h3>
+                <p>Choose your preferred date and time</p>
+              </div>
+
+            </div>
+
+            <div class="row g-3">
+
+              <!-- Appointment Date -->
+              <div class="col-md-6">
+
+                <label
+                  for="appointmentDate"
+                  class="form-label">
+
+                  Preferred Date
+                  <span class="required">*</span>
+
+                </label>
+
+                <div class="input-group clinic-input">
+
+                  <span class="input-group-text">
+                    <i class="bi bi-calendar3"></i>
+                  </span>
+
+                  <input
+                    type="date"
+                    id="appointmentDate"
+                    name="appoint_date"
+                    class="form-control"
+                    required>
+
+                </div>
+
+              </div>
+
+              <!-- Appointment Time -->
+              <div class="col-md-6">
+
+                <label
+                  for="appointmentTime"
+                  class="form-label">
+
+                  Preferred Time
+
+                </label>
+
+                <div class="input-group clinic-input">
+
+                  <span class="input-group-text">
+                    <i class="bi bi-clock"></i>
+                  </span>
+
+                  <input
+                    type="time"
+                    id="appointmentTime"
+                    name="time"
+                    class="form-control">
+
+                </div>
+
+              </div>
+
+              <!-- Message -->
+              <div class="col-12">
+
+                <label
+                  for="patientMessage"
+                  class="form-label">
+
+                  Reason for Visit
+
+                </label>
+
+                <textarea
+                  id="patientMessage"
+                  name="message"
+                  class="form-control clinic-textarea"
+                  rows="4"
+                  maxlength="500"
+                  placeholder="Briefly tell us how we can help you..."></textarea>
+
+                <div class="form-hint">
+                  Please avoid entering highly sensitive medical information.
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- ==========================================
+               SUBMIT
+          =========================================== -->
+
+          <div class="submit-area">
+
+            <button
+              type="submit"
+              id="appointmentSubmit"
+              class="btn appointment-submit w-100">
+
+              <!-- Normal -->
+              <span
+                id="submitNormal"
+                class="submit-normal">
+
+                <i class="bi bi-calendar2-check me-2"></i>
+                Request Appointment
+
+              </span>
+
+              <!-- Loading -->
+              <span
+                id="submitLoading"
+                class="submit-loading d-none">
+
+                <span
+                  class="spinner-border spinner-border-sm me-2"
+                  aria-hidden="true">
+                </span>
+
+                Sending Request...
+
+              </span>
+
+            </button>
+
+            <div class="appointment-confirmation-note">
+
+              <i class="bi bi-info-circle"></i>
+
+              <span>
+                Your preferred date and time are a request.
+                Our clinic team will contact you to confirm availability.
+              </span>
+
+            </div>
+
+          </div>
+
+          <!-- ==========================================
+               SECURITY NOTE
+          =========================================== -->
+
+          <div class="secure-note">
+
+            <i class="bi bi-shield-lock-fill"></i>
+
+            <span>
+              Your information is submitted securely.
+              Protected by reCAPTCHA.
+
+              <a
+                href="https://policies.google.com/privacy"
+                target="_blank"
+                rel="noopener noreferrer">
+                Privacy
+              </a>
+
+              <span class="secure-dot">·</span>
+
+              <a
+                href="https://policies.google.com/terms"
+                target="_blank"
+                rel="noopener noreferrer">
+                Terms
+              </a>
+            </span>
+
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+</div> </section> <!-- ========================================== GOOGLE reCAPTCHA v3 =========================================== --> <script src="https://www.google.com/recaptcha/api.js?render=6Led3dQsAAAAAJ3gbHohRpri-isc6Y8LcG1RwI4H"></script> <script> document.addEventListener("DOMContentLoaded", function () {
+
+const form = document.getElementById("clinicForm");
+const alertBox = document.getElementById("formAlert");
+const dateInput = document.getElementById("appointmentDate");
+const submitButton = document.getElementById("appointmentSubmit");
+const submitNormal = document.getElementById("submitNormal");
+const submitLoading = document.getElementById("submitLoading");
+
+const RECAPTCHA_SITE_KEY =
+"6Led3dQsAAAAAJ3gbHohRpri-isc6Y8LcG1RwI4H";
+
+const WORKER_URL =
+"https://send.achabazar.com";
+
+/* ==========================================
+SET MINIMUM APPOINTMENT DATE
+=========================================== */
+
+if (dateInput) {
+
+const today = new Date();
+
+const year = today.getFullYear();
+
+const month = String(
+  today.getMonth() + 1
+).padStart(2, "0");
+
+const day = String(
+  today.getDate()
+).padStart(2, "0");
+
+const localToday =
+  `${year}-${month}-${day}`;
+
+dateInput.setAttribute(
+  "min",
+  localToday
+);
+
+
+}
+
+/* ==========================================
+SHOW ALERT
+=========================================== */
+
+function showAlert(type, message) {
+
+alertBox.className =
+  `alert alert-${type} appointment-alert`;
+
+alertBox.innerHTML = message;
+
+alertBox.classList.remove("d-none");
+
+alertBox.scrollIntoView({
+  behavior: "smooth",
+  block: "nearest"
+});
+
+
+}
+
+/* ==========================================
+HIDE ALERT
+=========================================== */
+
+function hideAlert() {
+
+alertBox.className =
+  "alert d-none appointment-alert";
+
+alertBox.innerHTML = "";
+
+
+}
+
+/* ==========================================
+BUTTON LOADING
+=========================================== */
+
+function setLoading(isLoading) {
+
+submitButton.disabled = isLoading;
+
+if (isLoading) {
+
+  submitNormal.classList.add("d-none");
+
+  submitLoading.classList.remove("d-none");
+
+} else {
+
+  submitNormal.classList.remove("d-none");
+
+  submitLoading.classList.add("d-none");
+
+}
+
+
+}
+
+/* ==========================================
+FORM SUBMIT
+=========================================== */
+
+form.addEventListener("submit", async function (e) {
+
+e.preventDefault();
+
+hideAlert();
+
+/* Browser validation */
+
+if (!form.checkValidity()) {
+
+  form.classList.add("was-validated");
+
+  const firstInvalid =
+    form.querySelector(":invalid");
+
+  if (firstInvalid) {
+    firstInvalid.focus();
+  }
+
+  return;
+}
+
+setLoading(true);
+
+try {
+
+  /* ======================================
+     reCAPTCHA
+  ====================================== */
+
+  if (
+    typeof grecaptcha === "undefined"
+  ) {
+
+    throw new Error(
+      "Security verification is unavailable."
+    );
+
+  }
+
+  const token =
+    await new Promise(function (resolve, reject) {
+
+      grecaptcha.ready(function () {
+
+        grecaptcha.execute(
+          RECAPTCHA_SITE_KEY,
+          {
+            action: "submit"
+          }
+        )
+        .then(resolve)
+        .catch(reject);
+
+      });
+
+    });
+
+  /* ======================================
+     FORM DATA
+
+     Existing field names preserved:
+     name
+     email
+     mobile
+     age
+     gender
+     appoint_date
+     time
+     message
+     website
+     site
+     token
+  ====================================== */
+
+  const data = {
+    ...Object.fromEntries(
+      new FormData(form)
+    ),
+
+    token: token,
+
+    /*
+     * Preserve your existing backend behavior.
+     */
+    site: window.location.hostname
+  };
+
+  /* ======================================
+     SEND TO EXISTING WORKER
+  ====================================== */
+
+  const response =
+    await fetch(
+      WORKER_URL,
+      {
+        method: "POST",
+
+        headers: {
+          "Content-Type":
+            "application/json"
+        },
+
+        body: JSON.stringify(data)
+      }
+    );
+
+  let result = {};
+
+  try {
+
+    result = await response.json();
+
+  } catch (jsonError) {
+
+    throw new Error(
+      "Invalid response from server."
+    );
+
+  }
+
+  /* ======================================
+     SERVER ERROR
+  ====================================== */
+
+  if (!response.ok) {
+
+    throw new Error(
+      result.error ||
+      "Unable to send appointment request."
+    );
+
+  }
+
+  /* ======================================
+     SUCCESS
+  ====================================== */
+
+  showAlert(
+    "success",
+    '<i class="bi bi-check-circle-fill me-2"></i>' +
+    '<strong>Appointment request received.</strong> ' +
+    'Our clinic team will contact you to confirm your appointment.'
+  );
+
+  /* Reset form */
+
+  form.reset();
+
+  form.classList.remove(
+    "was-validated"
+  );
+
+  /* Restore date minimum after reset */
+
+  if (dateInput) {
+
+    const today = new Date();
+
+    const year =
+      today.getFullYear();
+
+    const month =
+      String(
+        today.getMonth() + 1
+      ).padStart(2, "0");
+
+    const day =
+      String(
+        today.getDate()
+      ).padStart(2, "0");
+
+    dateInput.min =
+      `${year}-${month}-${day}`;
+  }
+
+} catch (error) {
+
+  console.error(
+    "Appointment submission error:",
+    error
+  );
+
+  showAlert(
+    "danger",
+    '<i class="bi bi-exclamation-triangle-fill me-2"></i>' +
+    '<strong>Unable to send your request.</strong> ' +
+    'Please try again or contact the clinic directly.'
+  );
+
+} finally {
+
+  setLoading(false);
+
+}
+
+
+});
+
+});
+</script>
+
+<style>
+
+/* =====================================================
+APPOINTMENT SECTION
+Bootstrap 5.2.3
+===================================================== */
+
+.appointment-section {
+background:
+linear-gradient(
+180deg,
+#f1fbfe 0%,
+#ffffff 100%
+);
+}
+
+/* =====================================================
+MAIN CARD
+===================================================== */
+
+.appointment-card {
+overflow: hidden;
+
+background: #ffffff;
+
+border: 1px solid
+rgba(7, 72, 142, 0.10);
+
+border-radius: 22px;
+
+box-shadow:
+0 12px 40px
+rgba(7, 72, 142, 0.10);
+}
+
+/* =====================================================
+HEADER
+===================================================== */
+
+.appointment-header {
+display: flex;
+align-items: center;
+
+gap: 15px;
+
+padding: 26px 30px;
+
+color: #ffffff;
+
+background:
+linear-gradient(
+135deg,
+#007cc1 0%,
+#07488e 100%
+);
+}
+
+.appointment-header-icon {
+width: 52px;
+height: 52px;
+
+flex: 0 0 52px;
+
+display: flex;
+align-items: center;
+justify-content: center;
+
+border-radius: 15px;
+
+color: #ffffff;
+
+background:
+rgba(255, 255, 255, 0.15);
+
+font-size: 1.35rem;
+}
+
+.appointment-header h2 {
+margin: 0;
+
+font-size: 1.55rem;
+font-weight: 700;
+}
+
+.appointment-header p {
+margin: 4px 0 0;
+
+color:
+rgba(255, 255, 255, 0.85);
+
+font-size: 0.88rem;
+}
+
+/* =====================================================
+BODY
+===================================================== */
+
+.appointment-body {
+padding: 30px;
+}
+
+/* =====================================================
+ALERT
+===================================================== */
+
+.appointment-alert {
+border: 0;
+
+border-radius: 12px;
+
+font-size: 0.88rem;
+
+text-align: left;
+}
+
+/* =====================================================
+SECTION TITLE
+===================================================== */
+
+.section-title {
+display: flex;
+align-items: center;
+
+gap: 12px;
+
+margin-bottom: 20px;
+}
+
+.section-title-icon {
+width: 39px;
+height: 39px;
+
+flex: 0 0 39px;
+
+display: flex;
+align-items: center;
+justify-content: center;
+
+border-radius: 11px;
+
+color: #007cc1;
+
+background: #e9f7fb;
+
+font-size: 1rem;
+}
+
+.section-title h3 {
+margin: 0;
+
+color: #174b78;
+
+font-size: 1rem;
+
+font-weight: 700;
+}
+
+.section-title p {
+margin: 2px 0 0;
+
+color: #89959e;
+
+font-size: 0.76rem;
+}
+
+/* =====================================================
+DIVIDER
+===================================================== */
+
+.section-divider {
+height: 1px;
+
+margin: 28px 0;
+
+background: #edf1f4;
+}
+
+/* =====================================================
+LABELS
+===================================================== */
+
+.form-label {
+margin-bottom: 7px;
+
+color: #34495e;
+
+font-size: 0.86rem;
+
+font-weight: 600;
+}
+
+.required {
+color: #dc3545;
+}
+
+/* =====================================================
+INPUTS
+===================================================== */
+
+.clinic-input .form-control,
+.clinic-input .form-select,
+.clinic-input .input-group-text {
+
+min-height: 48px;
+
+border-color: #dfe6eb;
+
+font-size: 0.9rem;
+}
+
+.clinic-input .input-group-text {
+
+width: 47px;
+
+justify-content: center;
+
+color: #6d8493;
+
+background: #f8fafb;
+
+border-radius: 10px 0 0 10px;
+}
+
+.clinic-input .form-control,
+.clinic-input .form-select {
+
+border-radius: 0 10px 10px 0;
+}
+
+.clinic-input .form-control:focus,
+.clinic-input .form-select:focus {
+
+border-color: #49afd8;
+
+box-shadow:
+0 0 0 0.2rem
+rgba(0, 124, 193, 0.10);
+}
+
+/* =====================================================
+TEXTAREA
+===================================================== */
+
+.clinic-textarea {
+
+border-color: #dfe6eb;
+
+border-radius: 10px;
+
+font-size: 0.9rem;
+
+resize: vertical;
+}
+
+.clinic-textarea:focus {
+
+border-color: #49afd8;
+
+box-shadow:
+0 0 0 0.2rem
+rgba(0, 124, 193, 0.10);
+}
+
+/* =====================================================
+HINT
+===================================================== */
+
+.form-hint {
+
+margin-top: 5px;
+
+color: #919da5;
+
+font-size: 0.72rem;
+}
+
+/* =====================================================
+SUBMIT
+===================================================== */
+
+.submit-area {
+margin-top: 28px;
+}
+
+.appointment-submit {
+
+min-height: 52px;
+
+border: 0;
+
+border-radius: 11px;
+
+color: #ffffff;
+
+background:
+linear-gradient(
+135deg,
+#007cc1 0%,
+#07488e 100%
+);
+
+font-size: 0.94rem;
+
+font-weight: 700;
+
+box-shadow:
+0 6px 18px
+rgba(0, 124, 193, 0.20);
+
+transition:
+transform 0.2s ease,
+box-shadow 0.2s ease;
+}
+
+.appointment-submit:hover {
+
+color: #ffffff;
+
+transform: translateY(-2px);
+
+box-shadow:
+0 10px 25px
+rgba(0, 124, 193, 0.27);
+}
+
+.appointment-submit:active {
+
+color: #ffffff;
+
+transform: translateY(0);
+}
+
+.appointment-submit:disabled {
+
+color: #ffffff;
+
+opacity: 0.75;
+
+transform: none;
+
+cursor: not-allowed;
+}
+
+/* =====================================================
+CONFIRMATION NOTE
+===================================================== */
+
+.appointment-confirmation-note {
+
+display: flex;
+
+align-items: center;
+justify-content: center;
+
+gap: 6px;
+
+margin-top: 13px;
+
+color: #7d8b94;
+
+font-size: 0.75rem;
+
+line-height: 1.5;
+
+text-align: center;
+}
+
+.appointment-confirmation-note i {
+
+flex: 0 0 auto;
+
+color: #4c9ab8;
+}
+
+/* =====================================================
+SECURITY
+===================================================== */
+
+.secure-note {
+
+display: flex;
+
+align-items: center;
+justify-content: center;
+
+gap: 6px;
+
+margin-top: 22px;
+
+padding-top: 17px;
+
+border-top: 1px solid #edf1f4;
+
+color: #9aa5ad;
+
+font-size: 0.70rem;
+
+line-height: 1.5;
+
+text-align: center;
+}
+
+.secure-note i {
+
+color: #5d9db7;
+}
+
+.secure-note a {
+
+color: #71818c;
+
+text-decoration: underline;
+}
+
+.secure-dot {
+
+margin: 0 2px;
+}
+
+/* =====================================================
+MOBILE
+===================================================== */
+
+@media (max-width: 575.98px) {
+
+.appointment-section {
+padding-top: 35px !important;
+padding-bottom: 35px !important;
+}
+
+.appointment-card {
+border-radius: 18px;
+}
+
+.appointment-header {
+
+padding: 21px 18px;
+
+gap: 12px;
+
+
+}
+
+.appointment-header-icon {
+
+width: 45px;
+height: 45px;
+
+flex-basis: 45px;
+
+border-radius: 13px;
+
+font-size: 1.15rem;
+
+
+}
+
+.appointment-header h2 {
+
+font-size: 1.28rem;
+
+
+}
+
+.appointment-header p {
+
+font-size: 0.76rem;
+
+
+}
+
+.appointment-body {
+
+padding: 22px 16px;
+
+
+}
+
+.section-divider {
+
+margin: 24px 0;
+
+
+}
+
+.section-title {
+
+margin-bottom: 16px;
+
+
+}
+
+.clinic-input .form-control,
+.clinic-input .form-select,
+.clinic-input .input-group-text {
+
+min-height: 46px;
+
+
+}
+
+.appointment-confirmation-note {
+
+align-items: flex-start;
+
+font-size: 0.72rem;
+
+
+}
+
+.secure-note {
+
+align-items: flex-start;
+
+
+}
+
+}
+
+/* =====================================================
+ACCESSIBILITY / REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+.appointment-submit {
+
+transition: none;
+
+
+}
+
+}
+
+</style> <style>
+
+/* Hide Google's floating reCAPTCHA badge.
+Your Privacy / Terms links remain visible. */
+
+.grecaptcha-badge {
+visibility: hidden !important;
+}
+
+</style>

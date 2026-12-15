@@ -1,0 +1,14 @@
+<!-- Footer services: every service page linked from every page (internal linking) -->
+<div class="row footer-services">
+  {%- for dept in departments %}
+  <div class="col-12 col-md-6 mb-3">
+    <h2 class="footer-heading h6"><a href="/pages/seo/services/{{ dept.slug }}/" class="text-warning text-decoration-none">{{ dept.name }}</a></h2>
+    <ul class="footer-service-list">
+      {%- assign deptServices = services | where: "department", dept.slug %}
+      {%- for svc in deptServices %}
+      <li><a href="/pages/{{ svc.slug }}/" class="text-white-50 text-decoration-none">{{ svc.name }}</a></li>
+      {%- endfor %}
+    </ul>
+  </div>
+  {%- endfor %}
+</div>

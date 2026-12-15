@@ -1,0 +1,72 @@
+{
+  "main": [
+    {
+      "label": "About",
+      "href": "/#about"
+    },
+    {
+      "label": "Services",
+      "href": "/#services"
+    },
+    {
+      "label": "Treatments",
+      "href": "/#treatments"
+    },
+    {
+      "label": "Doctors",
+      "href": "/#doctors"
+    },
+    {
+      "label": "Guides",
+      "href": "/pages/seo/blog/"
+    },
+    {
+      "label": "Contact",
+      "href": "/#contact"
+    }
+  ],
+  "cta": {
+    "label": "Book Appointment",
+    "href": "/pages/appointment/"
+  },
+  "footerQuick": [
+    {
+      "label": "About",
+      "href": "/#about"
+    },
+    {
+      "label": "Services",
+      "href": "/#services"
+    },
+    {
+      "label": "Treatments",
+      "href": "/#treatments"
+    },
+    {
+      "label": "Doctors",
+      "href": "/pages/our-doctors/"
+    },
+    {
+      "label": "Health Guides",
+      "href": "/pages/seo/blog/"
+    },
+    {
+      "label": "Book Appointment",
+      "href": "/pages/appointment/"
+    },
+    {
+      "label": "Contact",
+      "href": "/#contact"
+    }
+  ],
+  "footerLegal": [
+    {
+      "label": "Terms and Conditions",
+      "href": "/pages/terms-conditions/"
+    },
+    {
+      "label": "Privacy Policy",
+      "href": "/pages/privacy-policy/"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+---
+permalink: /debug-pages.html
+layout: null
+---
+<ul>
+{% for page in collections.all %}
+  <li>{{ page.url }}</li>
+{% endfor %}
+</ul>
+

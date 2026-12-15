@@ -1,0 +1,20 @@
+{
+  "name": "milirclinic",
+  "version": "1.0.0",
+  "description": "MILIR Skin & Dental Care - static clinic website (Eleventy + Liquid + JSON)",
+  "private": true,
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "npm run clean && eleventy",
+    "clean": "node -e \"require('fs').rmSync('_site',{recursive:true,force:true})\"",
+    "rebuild": "npm run build",
+    "validate": "node scripts/validate-site.js",
+    "check": "npm run rebuild && npm run validate"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^2.0.1"
+  }
+}

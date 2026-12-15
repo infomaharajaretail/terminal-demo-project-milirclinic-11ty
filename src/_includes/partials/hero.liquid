@@ -1,0 +1,41 @@
+<!-- HERO CAROUSEL (Bootstrap carousel; slides come from site.json -> hero.slides) -->
+<section id="hero" class="hero-banner p-0" aria-roledescription="carousel" aria-label="{{ site.name | escape }} highlights">
+  <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="6000" data-bs-pause="hover">
+    <div class="carousel-indicators">
+      {%- for s in site.hero.slides %}
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="{{ forloop.index0 }}"{% if forloop.first %} class="active" aria-current="true"{% endif %} aria-label="Slide {{ forloop.index }}: {{ s.h | escape }}"></button>
+      {%- endfor %}
+    </div>
+    <div class="carousel-inner">
+      {%- for s in site.hero.slides %}
+      <div class="carousel-item hero-slide hero-slide--{{ s.theme }}{% if forloop.first %} active{% endif %}">
+        <div class="container hero-slide__inner">
+          <div class="hero-slide__text">
+            {%- if forloop.first %}
+            <h1 class="hero-title">{{ s.h }}</h1>
+            {%- else %}
+            <p class="hero-title">{{ s.h }}</p>
+            {%- endif %}
+            <p class="hero-sub">{{ s.text | tokens: site }}</p>
+            <div class="hero-actions">
+              <a href="{{ s.ctaUrl }}" class="btn btn-light btn-lg hero-btn">{{ s.ctaLabel }}</a>
+              {%- if forloop.first %}
+              <a href="#services" class="btn btn-outline-light btn-lg hero-btn">Our Services</a>
+              {%- endif %}
+            </div>
+          </div>
+          <i class="bi {{ s.icon }} hero-slide__icon" aria-hidden="true"></i>
+        </div>
+      </div>
+      {%- endfor %}
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous slide</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next slide</span>
+    </button>
+  </div>
+</section>

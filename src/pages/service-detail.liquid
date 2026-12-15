@@ -1,0 +1,96 @@
+---
+layout: layouts/base.liquid
+pageType: service
+pagination:
+  data: services
+  size: 1
+  alias: service
+permalink: "pages/{{ service.slug }}/index.html"
+eleventyComputed:
+  title: "{{ service.seoTitle }}"
+  description: "{{ service.metaDescription }}"
+---
+{%- comment -%}
+  ONE template -> one page per entry in src/_data/services.json (URL: /pages/<slug>/).
+  Title, description, H1, body, FAQs, related links and JSON-LD all come from that entry.
+{%- endcomment -%}
+{%- assign dept = departments | where: "slug", service.department | first -%}
+{%- assign cat = dept.categories | where: "slug", service.category | first -%}
+{% include "partials/breadcrumbs.liquid" %}
+<article class="service-detail page-content">
+  <header class="service-hero">
+    <div class="container">
+      <p class="service-hero__eyebrow"><i class="bi {{ service.icon }} me-1" aria-hidden="true"></i><a href="/pages/seo/services/{{ dept.slug }}/">{{ dept.name }}</a> · {{ cat.name }}</p>
+      <h1>{{ service.name }}</h1>
+      <p class="service-hero__answer">{{ service.answer | tokens: site }}</p>
+      <div class="d-flex flex-wrap gap-2 mt-3">
+        <a href="{{ nav.cta.href }}" class="btn btn-light">{{ nav.cta.label }}</a>
+        {%- include "partials/contact-links.liquid" %}
+        <a href="{{ telUrl }}" class="btn btn-outline-light"><i class="bi bi-telephone me-1" aria-hidden="true"></i>{{ site.contact.phoneDisplay }}</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container py-4 py-lg-5">
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <section aria-labelledby="about-heading" class="content-block">
+          <h2 id="about-heading">About {{ service.name }}</h2>
+          {%- for para in service.about %}
+          <p>{{ para | tokens: site }}</p>
+          {%- endfor %}
+        </section>
+
+        <section aria-labelledby="concerns-heading" class="content-block">
+          <h2 id="concerns-heading">Concerns people commonly discuss</h2>
+          <ul>
+            {%- for item in service.consider %}<li>{{ item }}</li>{% endfor %}
+          </ul>
+        </section>
+
+        <section aria-labelledby="steps-heading" class="content-block">
+          <h2 id="steps-heading">What to expect</h2>
+          <ol>
+            {%- for item in service.steps %}<li>{{ item }}</li>{% endfor %}
+          </ol>
+        </section>
+
+        <section aria-labelledby="discuss-heading" class="content-block">
+          <h2 id="discuss-heading">Points to discuss with your doctor</h2>
+          <ul>
+            {%- for item in service.discuss %}<li>{{ item | tokens: site }}</li>{% endfor %}
+          </ul>
+        </section>
+
+        <aside class="notice-box" aria-label="Important information">
+          <p class="mb-0"><strong>Please note:</strong> this page is general information, not medical advice. Suitability, number of sessions and outcomes differ from person to person and are not guaranteed. A doctor will advise you after an examination.</p>
+        </aside>
+
+        {% include "partials/faq.liquid" %}
+      </div>
+
+      <aside class="col-lg-4" aria-label="Related information">
+        <div class="side-card">
+          <h2 class="side-card__title">Care team</h2>
+          {%- for slug in dept.doctors %}
+          {%- assign dr = doctors | where: "slug", slug | first %}
+          <p class="mb-2"><strong>{{ dr.name }}</strong><br><span class="text-muted">{{ dr.qualifications | join: ", " }} · {{ dr.specialization }}</span></p>
+          {%- endfor %}
+          <p class="small text-muted">{{ dept.name }} department. <a href="/pages/our-doctors/">View doctor profiles</a></p>
+          <a href="{{ nav.cta.href }}" class="btn btn-custom text-white w-100">{{ nav.cta.label }}</a>
+        </div>
+
+        <div class="side-card">
+          <h2 class="side-card__title">Related treatments</h2>
+          <ul class="side-links">
+            {%- for slug in service.related %}
+            {%- assign rel = services | where: "slug", slug | first %}
+            <li><a href="/pages/{{ rel.slug }}/">{{ rel.name }}</a><span>{{ rel.summary }}</span></li>
+            {%- endfor %}
+          </ul>
+          <a href="/pages/seo/services/{{ dept.slug }}/" class="small">All {{ dept.shortName }} services →</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,1454 @@
+[
+  {
+    "id": "botox",
+    "enabled": false,
+    "slug": "botox",
+    "title": "Botox",
+    "seoTitle": "Botox | MILIR Skin & Dental Care",
+    "seoDescription": "Botox treatment at MILIR Skin & Dental Care with Dr. Saranya (Dermatologist). Suitability is decided after an in-person consultation.",
+    "image": "images/small-images/hydrafacial.webp",
+    "imageAlt": "Botox at MILIR Skin & Dental Care",
+    "imageWidth": 900,
+    "imageHeight": 500,
+    "imageLoading": "eager",
+    "category": "Skin Treatments",
+    "specialty": "Dermatology",
+    "shortDescription": "Botox treatment offered at MILIR Skin & Dental Care, planned with Dr. Saranya (Dermatologist).",
+    "introduction": "Botox is an injectable treatment used by a dermatologist to address dynamic facial lines.",
+    "sections": [
+      {
+        "heading": "What it is",
+        "type": "paragraph",
+        "content": "Botox is an injectable treatment used by a dermatologist to address dynamic facial lines. The treatment plan — including which areas are treated — is decided by the doctor for each patient."
+      },
+      {
+        "heading": "What to expect",
+        "type": "list",
+        "items": [
+          "An in-person consultation before any injection is planned.",
+          "The dermatologist assesses the treatment area and explains the options.",
+          "The procedure itself is carried out at the clinic.",
+          "Aftercare guidance is given by the clinic."
+        ]
+      },
+      {
+        "heading": "Suitability",
+        "type": "paragraph",
+        "content": "Suitability of Botox is decided by the doctor after an in-person consultation. This page is general information only and is not a substitute for medical advice."
+      }
+    ],
+    "faqs": [],
+    "relatedServices": [],
+    "appointmentUrl": "/pages/appointment/",
+    "breadcrumbTitle": "Botox",
+    "translations": { "en": {}, "ta": {} }
+  },
+  {
+    "id": "chemical-peels",
+    "enabled": true,
+    "slug": "chemical-peels",
+    "title": "Chemical Peels",
+    "seoTitle": "Chemical Peels | MILIR Skin & Dental Care",
+    "seoDescription": "Chemical peel treatment at MILIR Skin & Dental Care with Dr. Saranya (Dermatologist). Suitability is decided after an in-person consultation.",
+    "image": "images/small-images/chemical-peeling.webp",
+    "imageAlt": "Chemical Peels at MILIR Skin & Dental Care",
+    "imageWidth": 900,
+    "imageHeight": 500,
+    "imageLoading": "eager",
+    "category": "Skin Treatments",
+    "specialty": "Dermatology",
+    "shortDescription": "A professional skin treatment offered at MILIR Skin & Dental Care, planned with Dr. Saranya (Dermatologist).",
+    "introduction": "A chemical peel is a professional skin treatment in which a dermatologist applies a prepared solution to the skin.",
+    "sections": [
+      {
+        "heading": "What it is",
+        "type": "paragraph",
+        "content": "A chemical peel is a professional skin treatment in which a dermatologist applies a prepared solution to the skin to address concerns such as texture, pigmentation or acne. The strength and type of peel are chosen by the doctor for each patient."
+      },
+      {
+        "heading": "What to expect",
+        "type": "list",
+        "items": [
+          "An in-person consultation before any peel is planned.",
+          "The dermatologist assesses your skin and explains the options.",
+          "The procedure itself is carried out at the clinic.",
+          "Aftercare guidance is given by the clinic."
+        ]
+      },
+      {
+        "heading": "Suitability",
+        "type": "paragraph",
+        "content": "Suitability of a chemical peel is decided by the doctor after an in-person consultation. This page is general information only and is not a substitute for medical advice."
+      }
+    ],
+    "faqs": [],
+    "relatedServices": [],
+    "appointmentUrl": "/pages/appointment/",
+    "breadcrumbTitle": "Chemical Peels",
+    "translations": { "en": {}, "ta": {} }
+  },
+  {
+    "id": "hydrafacial",
+    "enabled": true,
+    "slug": "hydrafacial",
+    "title": "HydraFacial",
+    "seoTitle": "HydraFacial | MILIR Skin & Dental Care",
+    "seoDescription": "HydraFacial at MILIR Skin & Dental Care with Dr. Saranya (Dermatologist). Suitability is decided after an in-person consultation.",
+    "image": "images/small-images/hydrafacial.webp",
+    "imageAlt": "HydraFacial at MILIR Skin & Dental Care",
+    "imageWidth": 900,
+    "imageHeight": 500,
+    "imageLoading": "eager",
+    "category": "Skin Treatments",
+    "specialty": "Dermatology",
+    "shortDescription": "HydraFacial offered at MILIR Skin & Dental Care, planned with Dr. Saranya (Dermatologist).",
+    "introduction": "HydraFacial is a gentle facial treatment that cleanses, exfoliates and hydrates for refreshed-looking skin.",
+    "sections": [
+      {
+        "heading": "What it is",
+        "type": "paragraph",
+        "content": "HydraFacial is a gentle facial treatment that cleanses, exfoliates and hydrates for refreshed-looking skin. The treatment plan is decided by the doctor for each patient."
+      },
+      {
+        "heading": "What to expect",
+        "type": "list",
+        "items": [
+          "An in-person consultation before the treatment is planned.",
+          "The dermatologist assesses your skin and explains the options.",
+          "The procedure itself is carried out at the clinic.",
+          "Aftercare guidance is given by the clinic."
+        ]
+      },
+      {
+        "heading": "Suitability",
+        "type": "paragraph",
+        "content": "Suitability of HydraFacial is decided by the doctor after an in-person consultation. This page is general information only and is not a substitute for medical advice."
+      }
+    ],
+    "faqs": [],
+    "relatedServices": [],
+    "appointmentUrl": "/pages/appointment/",
+    "breadcrumbTitle": "HydraFacial",
+    "translations": { "en": {}, "ta": {} }
+  },
+  {
+    "id": "microneedling",
+    "enabled": true,
+    "slug": "microneedling",
+    "title": "Microneedling",
+    "seoTitle": "Microneedling | MILIR Skin & Dental Care",
+    "seoDescription": "Microneedling at MILIR Skin & Dental Care with Dr. Saranya (Dermatologist). Suitability is decided after an in-person consultation.",
+    "image": "images/small-images/microneedling.webp",
+    "imageAlt": "Microneedling at MILIR Skin & Dental Care",
+    "imageWidth": 900,
+    "imageHeight": 500,
+    "imageLoading": "eager",
+    "category": "Skin Treatments",
+    "specialty": "Dermatology",
+    "shortDescription": "Microneedling offered at MILIR Skin & Dental Care, planned with Dr. Saranya (Dermatologist).",
+    "introduction": "Microneedling is a collagen-inducing treatment used by the dermatologist to address concerns such as acne scars, pores and uneven skin texture.",
+    "sections": [
+      {
+        "heading": "What it is",
+        "type": "paragraph",
+        "content": "Microneedling is a collagen-inducing treatment used by the dermatologist to address concerns such as acne scars, pores and uneven skin texture. The treatment plan is decided by the doctor for each patient."
+      },
+      {
+        "heading": "What to expect",
+        "type": "list",
+        "items": [
+          "An in-person consultation before the procedure is planned.",
+          "The dermatologist assesses your skin and explains the options.",
+          "The procedure itself is carried out at the clinic.",
+          "Aftercare guidance is given by the clinic."
+        ]
+      },
+      {
+        "heading": "Suitability",
+        "type": "paragraph",
+        "content": "Suitability of microneedling is decided by the doctor after an in-person consultation. This page is general information only and is not a substitute for medical advice."
+      }
+    ],
+    "faqs": [],
+    "relatedServices": [],
+    "appointmentUrl": "/pages/appointment/",
+    "breadcrumbTitle": "Microneedling",
+    "translations": { "en": {}, "ta": {} }
+  },
+  {
+    "id": "laser-hair-reduction",
+    "enabled": true,
+    "slug": "laser-hair-reduction",
+    "title": "Laser Hair Reduction",
+    "seoTitle": "Laser Hair Reduction | MILIR Skin & Dental Care",
+    "seoDescription": "Laser hair reduction at MILIR Skin & Dental Care with Dr. Saranya (Dermatologist). Suitability is decided after an in-person consultation.",
+    "image": "images/small-images/laser-hair-removal.webp",
+    "imageAlt": "Laser Hair Reduction at MILIR Skin & Dental Care",
+    "imageWidth": 900,
+    "imageHeight": 500,
+    "imageLoading": "eager",
+    "category": "Skin Treatments",
+    "specialty": "Dermatology",
+    "shortDescription": "Laser hair reduction offered at MILIR Skin & Dental Care, planned with Dr. Saranya (Dermatologist).",
+    "introduction": "Laser hair reduction is a dermatological procedure in which focused light energy is used to reduce unwanted hair growth.",
+    "sections": [
+      {
+        "heading": "What it is",
+        "type": "paragraph",
+        "content": "Laser hair reduction is a dermatological procedure in which focused light energy is used to reduce unwanted hair growth. The treatment plan — including the number of sessions — is decided by the doctor for each patient."
+      },
+      {
+        "heading": "What to expect",
+        "type": "list",
+        "items": [
+          "An in-person consultation before the procedure is planned.",
+          "The dermatologist assesses the treatment area and explains the options.",
+          "The procedure itself is carried out at the clinic.",
+          "Aftercare guidance is given by the clinic."
+        ]
+      },
+      {
+        "heading": "Suitability",
+        "type": "paragraph",
+        "content": "Suitability of laser hair reduction is decided by the doctor after an in-person consultation. This page is general information only and is not a substitute for medical advice."
+      }
+    ],
+    "faqs": [],
+    "relatedServices": [],
+    "appointmentUrl": "/pages/appointment/",
+    "breadcrumbTitle": "Laser Hair Reduction",
+    "translations": { "en": {}, "ta": {} }
+  },
+  {
+    "id": "dermal-fillers",
+    "enabled": true,
+    "slug": "dermal-fillers",
+    "title": "Dermal Fillers",
+    "seoTitle": "Dermal Fillers | MILIR Skin & Dental Care",
+    "seoDescription": "Dermal fillers at MILIR Skin & Dental Care with Dr. Saranya (Dermatologist). Suitability is decided after an in-person consultation.",
+    "image": "images/small-images/microneedling.webp",
+    "imageAlt": "Dermal Fillers at MILIR Skin & Dental Care",
+    "imageWidth": 900,
+    "imageHeight": 500,
+    "imageLoading": "eager",
+    "category": "Skin Treatments",
+    "specialty": "Dermatology",
+    "shortDescription": "Dermal fillers offered at MILIR Skin & Dental Care, planned with Dr. Saranya (Dermatologist).",
+    "introduction": "Dermal fillers are injectable treatments used by a dermatologist to address volume and contour concerns.",
+    "sections": [
+      {
+        "heading": "What it is",
+        "type": "paragraph",
+        "content": "Dermal fillers are injectable treatments used by a dermatologist to address volume and contour concerns. The treatment plan — including which areas are treated — is decided by the doctor for each patient."
+      },
+      {
+        "heading": "What to expect",
+        "type": "list",
+        "items": [
+          "An in-person consultation before any injection is planned.",
+          "The dermatologist assesses the treatment area and explains the options.",
+          "The procedure itself is carried out at the clinic.",
+          "Aftercare guidance is given by the clinic."
+        ]
+      },
+      {
+        "heading": "Suitability",
+        "type": "paragraph",
+        "content": "Suitability of dermal fillers is decided by the doctor after an in-person consultation. This page is general information only and is not a substitute for medical advice."
+      }
+    ],
+    "faqs": [],
+    "relatedServices": [],
+    "appointmentUrl": "/pages/appointment/",
+    "breadcrumbTitle": "Dermal Fillers",
+    "translations": { "en": {}, "ta": {} }
+  },
+  {
+    "id": "prp-gfc-treatment",
+    "enabled": true,
+    "slug": "prp-gfc-treatment",
+    "title": "PRP / GFC Treatment",
+    "seoTitle": "PRP / GFC Treatment | MILIR Skin & Dental Care",
+    "seoDescription": "PRP / GFC treatment at MILIR Skin & Dental Care with Dr. Saranya (Dermatologist). Suitability is decided after an in-person consultation.",
+    "image": "images/small-images/prp-hair-treatment.webp",
+    "imageAlt": "PRP / GFC Treatment at MILIR Skin & Dental Care",
+    "imageWidth": 900,
+    "imageHeight": 500,
+    "imageLoading": "eager",
+    "category": "Hair Care & Aesthetics",
+    "specialty": "Dermatology",
+    "shortDescription": "PRP and GFC treatments offered at MILIR Skin & Dental Care, planned with Dr. Saranya (Dermatologist).",
+    "introduction": "PRP (Platelet-Rich Plasma) and GFC (Growth Factor Concentrate) are regenerative treatments used by the dermatologist to support hair growth.",
+    "sections": [
+      {
+        "heading": "What it is",
+        "type": "paragraph",
+        "content": "PRP (Platelet-Rich Plasma) and GFC (Growth Factor Concentrate) are regenerative treatments used by the dermatologist to support hair growth. The treatment plan — including the number of sessions — is decided by the doctor for each patient."
+      },
+      {
+        "heading": "What to expect",
+        "type": "list",
+        "items": [
+          "An in-person consultation before the treatment is planned.",
+          "The dermatologist assesses the concern and explains the options.",
+          "The procedure itself is carried out at the clinic.",
+          "Aftercare guidance is given by the clinic."
+        ]
+      },
+      {
+        "heading": "Suitability",
+        "type": "paragraph",
+        "content": "Suitability of PRP / GFC treatment is decided by the doctor after an in-person consultation. This page is general information only and is not a substitute for medical advice."
+      }
+    ],
+    "faqs": [],
+    "relatedServices": [],
+    "appointmentUrl": "/pages/appointment/",
+    "breadcrumbTitle": "PRP / GFC Treatment",
+    "translations": { "en": {}, "ta": {} }
+  },
+  {
+    "id": "pico-laser",
+    "enabled": true,
+    "slug": "pico-laser",
+    "title": "Pico Laser",
+    "seoTitle": "Pico Laser | MILIR Skin & Dental Care",
+    "seoDescription": "Pico laser treatment at MILIR Skin & Dental Care with Dr. Saranya (Dermatologist). Suitability is decided after an in-person consultation.",
+    "image": "images/small-images/pico-laser-carbon-peel.webp",
+    "imageAlt": "Pico Laser at MILIR Skin & Dental Care",
+    "imageWidth": 900,
+    "imageHeight": 500,
+    "imageLoading": "eager",
+    "category": "Skin Treatments",
+    "specialty": "Dermatology",
+    "shortDescription": "Pico laser treatment offered at MILIR Skin & Dental Care, planned with Dr. Saranya (Dermatologist).",
+    "introduction": "Pico laser is a dermatological laser treatment used to address concerns such as pigmentation and skin tone.",
+    "sections": [
+      {
+        "heading": "What it is",
+        "type": "paragraph",
+        "content": "Pico laser is a dermatological laser treatment used to address concerns such as pigmentation and skin tone. The treatment plan is decided by the doctor for each patient."
+      },
+      {
+        "heading": "What to expect",
+        "type": "list",
+        "items": [
+          "An in-person consultation before the procedure is planned.",
+          "The dermatologist assesses your skin and explains the options.",
+          "The procedure itself is carried out at the clinic.",
+          "Aftercare guidance is given by the clinic."
+        ]
+      },
+      {
+        "heading": "Suitability",
+        "type": "paragraph",
+        "content": "Suitability of pico laser is decided by the doctor after an in-person consultation. This page is general information only and is not a substitute for medical advice."
+      }
+    ],
+    "faqs": [],
+    "relatedServices": [],
+    "appointmentUrl": "/pages/appointment/",
+    "breadcrumbTitle": "Pico Laser",
+    "translations": { "en": {}, "ta": {} }
+  },
+  {
+    "id": "q-switched-laser",
+    "enabled": true,
+    "slug": "q-switched-laser",
+    "title": "Q-Switched Laser",
+    "seoTitle": "Q-Switched Laser | MILIR Skin & Dental Care",
+    "seoDescription": "Q-switched laser treatment at MILIR Skin & Dental Care with Dr. Saranya (Dermatologist). Suitability is decided after an in-person consultation.",
+    "image": "images/small-images/tattoo-mole-removal.webp",
+    "imageAlt": "Q-Switched Laser at MILIR Skin & Dental Care",
+    "imageWidth": 900,
+    "imageHeight": 500,
+    "imageLoading": "eager",
+    "category": "Skin Treatments",
+    "specialty": "Dermatology",
+    "shortDescription": "Q-switched laser treatment offered at MILIR Skin & Dental Care, planned with Dr. Saranya (Dermatologist).",
+    "introduction": "Q-switched laser is a dermatological laser treatment used for concerns such as pigmented lesions and tattoo removal.",
+    "sections": [
+      {
+        "heading": "What it is",
+        "type": "paragraph",
+        "content": "Q-switched laser is a dermatological laser treatment used for concerns such as pigmented lesions and tattoo removal. The treatment plan is decided by the doctor for each patient."
+      },
+      {
+        "heading": "What to expect",
+        "type": "list",
+        "items": [
+          "An in-person consultation before the procedure is planned.",
+          "The dermatologist assesses your skin and explains the options.",
+          "The procedure itself is carried out at the clinic.",
+          "Aftercare guidance is given by the clinic."
+        ]
+      },
+      {
+        "heading": "Suitability",
+        "type": "paragraph",
+        "content": "Suitability of Q-switched laser is decided by the doctor after an in-person consultation. This page is general information only and is not a substitute for medical advice."
+      }
+    ],
+    "faqs": [],
+    "relatedServices": [],
+    "appointmentUrl": "/pages/appointment/",
+    "breadcrumbTitle": "Q-Switched Laser",
+    "translations": { "en": {}, "ta": {} }
+  },
+  {
+    "id": "skin-boosters",
+    "enabled": true,
+    "slug": "skin-boosters",
+    "title": "Skin Boosters",
+    "seoTitle": "Skin Boosters | MILIR Skin & Dental Care",
+    "seoDescription": "Skin boosters at MILIR Skin & Dental Care with Dr. Saranya (Dermatologist). Suitability is decided after an in-person consultation.",
+    "image": "images/small-images/gfc-hair-therapy.webp",
+    "imageAlt": "Skin Boosters at MILIR Skin & Dental Care",
+    "imageWidth": 900,
+    "imageHeight": 500,
+    "imageLoading": "eager",
+    "category": "Skin Treatments",
+    "specialty": "Dermatology",
+    "shortDescription": "Skin boosters offered at MILIR Skin & Dental Care, planned with Dr. Saranya (Dermatologist).",
+    "introduction": "Skin boosters are injectable treatments used by a dermatologist to support skin quality and hydration.",
+    "sections": [
+      {
+        "heading": "What it is",
+        "type": "paragraph",
+        "content": "Skin boosters are injectable treatments used by a dermatologist to support skin quality and hydration. The treatment plan is decided by the doctor for each patient."
+      },
+      {
+        "heading": "What to expect",
+        "type": "list",
+        "items": [
+          "An in-person consultation before any injection is planned.",
+          "The dermatologist assesses the treatment area and explains the options.",
+          "The procedure itself is carried out at the clinic.",
+          "Aftercare guidance is given by the clinic."
+        ]
+      },
+      {
+        "heading": "Suitability",
+        "type": "paragraph",
+        "content": "Suitability of skin boosters is decided by the doctor after an in-person consultation. This page is general information only and is not a substitute for medical advice."
+      }
+    ],
+    "faqs": [],
+    "relatedServices": [],
+    "appointmentUrl": "/pages/appointment/",
+    "breadcrumbTitle": "Skin Boosters",
+    "translations": { "en": {}, "ta": {} }
+  },
+  {
+    "id": "hair-boosters",
+    "enabled": true,
+    "slug": "hair-boosters",
+    "title": "Hair Boosters",
+    "seoTitle": "Hair Boosters | MILIR Skin & Dental Care",
+    "seoDescription": "Hair boosters at MILIR Skin & Dental Care with Dr. Saranya (Dermatologist). Suitability is decided after an in-person consultation.",
+    "image": "images/small-images/gfc-hair-therapy.webp",
+    "imageAlt": "Hair Boosters at MILIR Skin & Dental Care",
+    "imageWidth": 900,
+    "imageHeight": 500,
+    "imageLoading": "eager",
+    "category": "Hair Care & Aesthetics",
+    "specialty": "Dermatology",
+    "shortDescription": "Hair boosters offered at MILIR Skin & Dental Care, planned with Dr. Saranya (Dermatologist).",
+    "introduction": "Hair boosters are injectable hair-support treatments used by the dermatologist after assessment.",
+    "sections": [
+      {
+        "heading": "What it is",
+        "type": "paragraph",
+        "content": "Hair boosters are injectable hair-support treatments used by the dermatologist after assessment. The treatment plan is decided by the doctor for each patient."
+      },
+      {
+        "heading": "What to expect",
+        "type": "list",
+        "items": [
+          "An in-person consultation before the treatment is planned.",
+          "The dermatologist assesses the hair and scalp and explains the options.",
+          "The procedure itself is carried out at the clinic.",
+          "Aftercare guidance is given by the clinic."
+        ]
+      },
+      {
+        "heading": "Suitability",
+        "type": "paragraph",
+        "content": "Suitability of hair boosters is decided by the doctor after an in-person consultation. This page is general information only and is not a substitute for medical advice."
+      }
+    ],
+    "faqs": [],
+    "relatedServices": [],
+    "appointmentUrl": "/pages/appointment/",
+    "breadcrumbTitle": "Hair Boosters",
+    "translations": { "en": {}, "ta": {} }
+  },
+  {
+    "id": "thread-treatments",
+    "enabled": true,
+    "slug": "thread-treatments",
+    "title": "Thread Treatments",
+    "seoTitle": "Thread Treatments | MILIR Skin & Dental Care",
+    "seoDescription": "Thread treatments at MILIR Skin & Dental Care with Dr. Saranya (Dermatologist). Suitability is decided after an in-person consultation.",
+    "image": "images/small-images/microneedling.webp",
+    "imageAlt": "Thread Treatments at MILIR Skin & Dental Care",
+    "imageWidth": 900,
+    "imageHeight": 500,
+    "imageLoading": "eager",
+    "category": "Skin Treatments",
+    "specialty": "Dermatology",
+    "shortDescription": "Thread treatments offered at MILIR Skin & Dental Care, planned with Dr. Saranya (Dermatologist).",
+    "introduction": "Thread treatments are aesthetic procedures discussed with the dermatologist during an in-person consultation.",
+    "sections": [
+      {
+        "heading": "What it is",
+        "type": "paragraph",
+        "content": "Thread treatments are aesthetic procedures discussed with the dermatologist during an in-person consultation. The treatment plan is decided by the doctor for each patient."
+      },
+      {
+        "heading": "What to expect",
+        "type": "list",
+        "items": [
+          "An in-person consultation before the procedure is planned.",
+          "The dermatologist assesses the concern and explains the options.",
+          "The procedure itself is carried out at the clinic.",
+          "Aftercare guidance is given by the clinic."
+        ]
+      },
+      {
+        "heading": "Suitability",
+        "type": "paragraph",
+        "content": "Suitability of thread treatments is decided by the doctor after an in-person consultation. This page is general information only and is not a substitute for medical advice."
+      }
+    ],
+    "faqs": [],
+    "relatedServices": [],
+    "appointmentUrl": "/pages/appointment/",
+    "breadcrumbTitle": "Thread Treatments",
+    "translations": { "en": {}, "ta": {} }
+  },
+  {
+    "id": "hair-related-treatments",
+    "enabled": true,
+    "slug": "hair-related-treatments",
+    "title": "Hair-related Treatments",
+    "seoTitle": "Hair-related Treatments | MILIR Skin & Dental Care",
+    "seoDescription": "Hair-related treatments at MILIR Skin & Dental Care with Dr. Saranya (Dermatologist). Suitability is decided after an in-person consultation.",
+    "image": "images/small-images/prp-hair-treatment.webp",
+    "imageAlt": "Hair-related Treatments at MILIR Skin & Dental Care",
+    "imageWidth": 900,
+    "imageHeight": 500,
+    "imageLoading": "eager",
+    "category": "Hair Care & Aesthetics",
+    "specialty": "Dermatology",
+    "shortDescription": "Hair treatments offered at MILIR Skin & Dental Care, planned with Dr. Saranya (Dermatologist).",
+    "introduction": "Hair-related treatments are consultation-led services for hair and scalp concerns.",
+    "sections": [
+      {
+        "heading": "What it is",
+        "type": "paragraph",
+        "content": "Hair-related treatments are consultation-led services for hair and scalp concerns. The treatment plan is decided by the doctor for each patient."
+      },
+      {
+        "heading": "What to expect",
+        "type": "list",
+        "items": [
+          "An in-person consultation before the treatment is planned.",
+          "The dermatologist assesses the hair and scalp and explains the options.",
+          "Treatment, where applicable, is carried out at the clinic.",
+          "Aftercare guidance is given by the clinic."
+        ]
+      },
+      {
+        "heading": "Suitability",
+        "type": "paragraph",
+        "content": "Suitability of any hair treatment is decided by the doctor after an in-person consultation. This page is general information only and is not a substitute for medical advice."
+      }
+    ],
+    "faqs": [],
+    "relatedServices": [],
+    "appointmentUrl": "/pages/appointment/",
+    "breadcrumbTitle": "Hair-related Treatments",
+    "translations": { "en": {}, "ta": {} }
+  },
+  {
+    "id": "mole-removal",
+    "enabled": true,
+    "slug": "mole-removal",
+    "title": "Mole Removal",
+    "seoTitle": "Mole Removal | MILIR Skin & Dental Care",
+    "seoDescription": "Mole removal at MILIR Skin & Dental Care with Dr. Saranya (Dermatologist). Suitability is decided after an in-person consultation.",
+    "image": "images/small-images/tattoo-mole-removal.webp",
+    "imageAlt": "Mole Removal at MILIR Skin & Dental Care",
+    "imageWidth": 900,
+    "imageHeight": 500,
+    "imageLoading": "eager",
+    "category": "Skin Treatments",
+    "specialty": "Dermatology",
+    "shortDescription": "Mole removal offered at MILIR Skin & Dental Care, planned with Dr. Saranya (Dermatologist).",
+    "introduction": "Mole removal is a procedure for selected pigmented lesions, planned by the dermatologist after examination.",
+    "sections": [
+      {
+        "heading": "What it is",
+        "type": "paragraph",
+        "content": "Mole removal is a procedure for selected pigmented lesions, planned by the dermatologist after examination. The approach is decided by the doctor for each patient."
+      },
+      {
+        "heading": "What to expect",
+        "type": "list",
+        "items": [
+          "An in-person examination before any removal is planned.",
+          "The dermatologist assesses the lesion and explains the options.",
+          "The procedure itself is carried out at the clinic.",
+          "Aftercare guidance is given by the clinic."
+        ]
+      },
+      {
+        "heading": "Suitability",
+        "type": "paragraph",
+        "content": "Suitability of mole removal is decided by the doctor after an in-person consultation. This page is general information only and is not a substitute for medical advice."
+      }
+    ],
+    "faqs": [],
+    "relatedServices": [],
+    "appointmentUrl": "/pages/appointment/",
+    "breadcrumbTitle": "Mole Removal",
+    "translations": { "en": {}, "ta": {} }
+  },
+  {
+    "id": "tattoo-removal",
+    "enabled": true,
+    "slug": "tattoo-removal",
+    "title": "Tattoo Removal",
+    "seoTitle": "Tattoo Removal | MILIR Skin & Dental Care",
+    "seoDescription": "Tattoo removal at MILIR Skin & Dental Care with Dr. Saranya (Dermatologist). Suitability is decided after an in-person consultation.",
+    "image": "images/small-images/tattoo-mole-removal.webp",
+    "imageAlt": "Tattoo Removal at MILIR Skin & Dental Care",
+    "imageWidth": 900,
+    "imageHeight": 500,
+    "imageLoading": "eager",
+    "category": "Skin Treatments",
+    "specialty": "Dermatology",
+    "shortDescription": "Tattoo removal offered at MILIR Skin & Dental Care, planned with Dr. Saranya (Dermatologist).",
+    "introduction": "Tattoo removal is a laser-based treatment designed to gradually fade unwanted tattoos.",
+    "sections": [
+      {
+        "heading": "What it is",
+        "type": "paragraph",
+        "content": "Tattoo removal is a laser-based treatment designed to gradually fade unwanted tattoos. The treatment plan — including the number of sessions — is decided by the doctor for each patient."
+      },
+      {
+        "heading": "What to expect",
+        "type": "list",
+        "items": [
+          "An in-person consultation before the procedure is planned.",
+          "The dermatologist assesses the tattoo and explains the options.",
+          "The procedure itself is carried out at the clinic.",
+          "Aftercare guidance is given by the clinic."
+        ]
+      },
+      {
+        "heading": "Suitability",
+        "type": "paragraph",
+        "content": "Suitability of tattoo removal is decided by the doctor after an in-person consultation. This page is general information only and is not a substitute for medical advice."
+      }
+    ],
+    "faqs": [],
+    "relatedServices": [],
+    "appointmentUrl": "/pages/appointment/",
+    "breadcrumbTitle": "Tattoo Removal",
+    "translations": { "en": {}, "ta": {} }
+  },
+  {
+    "id": "laser-treatments",
+    "enabled": true,
+    "slug": "laser-treatments",
+    "title": "Laser Treatments",
+    "seoTitle": "Laser Treatments | MILIR Skin & Dental Care",
+    "seoDescription": "Laser treatments at MILIR Skin & Dental Care with Dr. Saranya (Dermatologist). Suitability is decided after an in-person consultation.",
+    "image": "images/small-images/laser-hair-removal.webp",
+    "imageAlt": "Laser Treatments at MILIR Skin & Dental Care",
+    "imageWidth": 900,
+    "imageHeight": 500,
+    "imageLoading": "eager",
+    "category": "Skin Treatments",
+    "specialty": "Dermatology",
+    "shortDescription": "Laser-based skin treatments offered at MILIR Skin & Dental Care, planned with Dr. Saranya (Dermatologist).",
+    "introduction": "Laser treatments use focused light energy applied by a dermatologist to address skin concerns such as pigmentation, texture or unwanted hair.",
+    "sections": [
+      {
+        "heading": "What it is",
+        "type": "paragraph",
+        "content": "Laser treatments use focused light energy applied by a dermatologist to address skin concerns such as pigmentation, texture or unwanted hair. The device and settings are chosen by the doctor for each patient."
+      },
+      {
+        "heading": "What to expect",
+        "type": "list",
+        "items": [
+          "An in-person consultation before any laser procedure is planned.",
+          "The dermatologist assesses your skin and explains the options.",
+          "The procedure itself is carried out at the clinic.",
+          "Aftercare guidance is given by the clinic."
+        ]
+      },
+      {
+        "heading": "Suitability",
+        "type": "paragraph",
+        "content": "Suitability of any laser treatment is decided by the doctor after an in-person consultation. This page is general information only and is not a substitute for medical advice."
+      }
+    ],
+    "faqs": [],
+    "relatedServices": [],
+    "appointmentUrl": "/pages/appointment/",
+    "breadcrumbTitle": "Laser Treatments",
+    "translations": { "en": {}, "ta": {} }
+  },
+  {
+    "id": "exosome-treatments",
+    "enabled": true,
+    "slug": "exosome-treatments",
+    "title": "Exosome Treatments",
+    "seoTitle": "Exosome Treatments | MILIR Skin & Dental Care",
+    "seoDescription": "Exosome treatments at MILIR Skin & Dental Care with Dr. Saranya (Dermatologist). Suitability is decided after an in-person consultation.",
+    "image": "images/small-images/prp-hair-treatment.webp",
+    "imageAlt": "Exosome Treatments at MILIR Skin & Dental Care",
+    "imageWidth": 900,
+    "imageHeight": 500,
+    "imageLoading": "eager",
+    "category": "Skin Treatments",
+    "specialty": "Dermatology",
+    "shortDescription": "Exosome treatments offered at MILIR Skin & Dental Care, planned with Dr. Saranya (Dermatologist).",
+    "introduction": "Exosome treatments are a regenerative option used by the dermatologist after an in-person assessment.",
+    "sections": [
+      {
+        "heading": "What it is",
+        "type": "paragraph",
+        "content": "Exosome treatments are a regenerative option used by the dermatologist after an in-person assessment. The treatment plan is decided by the doctor for each patient."
+      },
+      {
+        "heading": "What to expect",
+        "type": "list",
+        "items": [
+          "An in-person consultation before the treatment is planned.",
+          "The dermatologist assesses your concern and explains the options.",
+          "The procedure itself is carried out at the clinic.",
+          "Aftercare guidance is given by the clinic."
+        ]
+      },
+      {
+        "heading": "Suitability",
+        "type": "paragraph",
+        "content": "Suitability of exosome treatments is decided by the doctor after an in-person consultation. This page is general information only and is not a substitute for medical advice."
+      }
+    ],
+    "faqs": [],
+    "relatedServices": [],
+    "appointmentUrl": "/pages/appointment/",
+    "breadcrumbTitle": "Exosome Treatments",
+    "translations": { "en": {}, "ta": {} }
+  },
+  {
+    "id": "cosmetic-dentistry",
+    "enabled": true,
+    "slug": "cosmetic-dentistry",
+    "title": "Cosmetic Dentistry",
+    "seoTitle": "Cosmetic Dentistry | MILIR Skin & Dental Care",
+    "seoDescription": "Cosmetic dentistry at MILIR Skin & Dental Care with Dr. Hariganesh (Oral Pathologist). Suitability is decided after an in-person consultation.",
+    "image": "https://images.unsplash.com/photo-1769559893692-c6d0623bf8e4?q=80&w=1025&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "imageAlt": "Cosmetic dentistry at MILIR Skin & Dental Care",
+    "imageWidth": 1025,
+    "imageHeight": 500,
+    "imageLoading": "eager",
+    "category": "Dental Treatments",
+    "specialty": "Dentistry",
+    "shortDescription": "Cosmetic dentistry offered at MILIR Skin & Dental Care, planned with Dr. Hariganesh (Oral Pathologist).",
+    "introduction": "Cosmetic dentistry covers aesthetic dental treatments.",
+    "sections": [
+      {
+        "heading": "What it is",
+        "type": "paragraph",
+        "content": "Cosmetic dentistry covers aesthetic dental treatments. The plan is decided by the dentist after examination."
+      },
+      {
+        "heading": "What to expect",
+        "type": "list",
+        "items": [
+          "An in-person examination before a plan is made.",
+          "The dentist explains the aesthetic options available.",
+          "Treatment is carried out at the clinic.",
+          "Aftercare guidance is given by the clinic."
+        ]
+      },
+      {
+        "heading": "Suitability",
+        "type": "paragraph",
+        "content": "Suitability of cosmetic dental treatment is decided by the dentist after an in-person consultation. This page is general information only and is not a substitute for medical advice."
+      }
+    ],
+    "faqs": [],
+    "relatedServices": [],
+    "appointmentUrl": "/pages/appointment/",
+    "breadcrumbTitle": "Cosmetic Dentistry",
+    "translations": { "en": {}, "ta": {} }
+  },
+  {
+    "id": "dental-crowns",
+    "enabled": true,
+    "slug": "dental-crowns",
+    "title": "Dental Crowns",
+    "seoTitle": "Dental Crowns | MILIR Skin & Dental Care",
+    "seoDescription": "Dental crowns at MILIR Skin & Dental Care with Dr. Hariganesh (Oral Pathologist). Suitability is decided after an in-person consultation.",
+    "image": "https://placehold.co/1025x500/5E4358/FFFFFF?text=Dental+Crowns",
+    "imageAlt": "Dental crowns at MILIR Skin & Dental Care",
+    "imageWidth": 1025,
+    "imageHeight": 500,
+    "imageLoading": "eager",
+    "category": "Dental Treatments",
+    "specialty": "Dentistry",
+    "shortDescription": "Dental crowns offered at MILIR Skin & Dental Care, planned with Dr. Hariganesh (Oral Pathologist).",
+    "introduction": "Dental crowns are tooth-shaped restorations used to protect or restore a tooth.",
+    "sections": [
+      {
+        "heading": "What it is",
+        "type": "paragraph",
+        "content": "Dental crowns are tooth-shaped restorations used to protect or restore a tooth. The plan is decided by the dentist after examination."
+      },
+      {
+        "heading": "What to expect",
+        "type": "list",
+        "items": [
+          "An in-person examination before a plan is made.",
+          "The dentist explains the options available.",
+          "Treatment is carried out at the clinic.",
+          "Aftercare guidance is given by the clinic."
+        ]
+      },
+      {
+        "heading": "Suitability",
+        "type": "paragraph",
+        "content": "Suitability of dental crowns is decided by the dentist after an in-person consultation. This page is general information only and is not a substitute for medical advice."
+      }
+    ],
+    "faqs": [],
+    "relatedServices": [],
+    "appointmentUrl": "/pages/appointment/",
+    "breadcrumbTitle": "Dental Crowns",
+    "translations": { "en": {}, "ta": {} }
+  },
+  {
+    "id": "dental-implants",
+    "enabled": true,
+    "slug": "dental-implants",
+    "title": "Dental Implants",
+    "seoTitle": "Dental Implants | MILIR Skin & Dental Care",
+    "seoDescription": "Dental implants at MILIR Skin & Dental Care with Dr. Hariganesh (Oral Pathologist). Suitability is decided after an in-person consultation.",
+    "image": "https://images.unsplash.com/photo-1593022356769-11f762e25ed9?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "imageAlt": "Dental implants at MILIR Skin & Dental Care",
+    "imageWidth": 1170,
+    "imageHeight": 500,
+    "imageLoading": "eager",
+    "category": "Dental Treatments",
+    "specialty": "Dentistry",
+    "shortDescription": "Dental implants offered at MILIR Skin & Dental Care, planned with Dr. Hariganesh (Oral Pathologist).",
+    "introduction": "Dental implants are used to replace missing teeth.",
+    "sections": [
+      {
+        "heading": "What it is",
+        "type": "paragraph",
+        "content": "Dental implants are used to replace missing teeth. The treatment plan is decided by the dentist after consultation and assessment."
+      },
+      {
+        "heading": "What to expect",
+        "type": "list",
+        "items": [
+          "An in-person examination and assessment before a plan is made.",
+          "The dentist explains the options and the treatment stages.",
+          "Treatment is carried out at the clinic.",
+          "Aftercare guidance is given by the clinic."
+        ]
+      },
+      {
+        "heading": "Suitability",
+        "type": "paragraph",
+        "content": "Suitability of dental implants is decided by the dentist after an in-person consultation. This page is general information only and is not a substitute for medical advice."
+      }
+    ],
+    "faqs": [],
+    "relatedServices": [],
+    "appointmentUrl": "/pages/appointment/",
+    "breadcrumbTitle": "Dental Implants",
+    "translations": { "en": {}, "ta": {} }
+  },
+  {
+    "id": "dentures",
+    "enabled": true,
+    "slug": "dentures",
+    "title": "Dentures",
+    "seoTitle": "Dentures | MILIR Skin & Dental Care",
+    "seoDescription": "Dentures at MILIR Skin & Dental Care with Dr. Hariganesh (Oral Pathologist). Suitability is decided after an in-person consultation.",
+    "image": "https://images.unsplash.com/photo-1620775997990-ee3c25938b4c?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "imageAlt": "Dentures at MILIR Skin & Dental Care",
+    "imageWidth": 1170,
+    "imageHeight": 500,
+    "imageLoading": "eager",
+    "category": "Dental Treatments",
+    "specialty": "Dentistry",
+    "shortDescription": "Dentures offered at MILIR Skin & Dental Care, planned with Dr. Hariganesh (Oral Pathologist).",
+    "introduction": "Dentures are a removable replacement for missing teeth.",
+    "sections": [
+      {
+        "heading": "What it is",
+        "type": "paragraph",
+        "content": "Dentures are a removable replacement for missing teeth. The plan is decided by the dentist after examination."
+      },
+      {
+        "heading": "What to expect",
+        "type": "list",
+        "items": [
+          "An in-person examination before a plan is made.",
+          "The dentist explains the options available.",
+          "Treatment is carried out at the clinic.",
+          "Aftercare guidance is given by the clinic."
+        ]
+      },
+      {
+        "heading": "Suitability",
+        "type": "paragraph",
+        "content": "Suitability of dentures is decided by the dentist after an in-person consultation. This page is general information only and is not a substitute for medical advice."
+      }
+    ],
+    "faqs": [],
+    "relatedServices": [],
+    "appointmentUrl": "/pages/appointment/",
+    "breadcrumbTitle": "Dentures",
+    "translations": { "en": {}, "ta": {} }
+  },
+  {
+    "id": "digital-x-rays",
+    "enabled": true,
+    "slug": "digital-x-rays",
+    "title": "Digital X-Rays",
+    "seoTitle": "Digital X-Rays | MILIR Skin & Dental Care",
+    "seoDescription": "Digital dental X-rays at MILIR Skin & Dental Care, used for diagnosis and treatment planning.",
+    "image": "https://images.unsplash.com/photo-1777445374290-eedda5be8e5b?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "imageAlt": "Digital dental X-rays at MILIR Skin & Dental Care",
+    "imageWidth": 1074,
+    "imageHeight": 500,
+    "imageLoading": "eager",
+    "category": "Dental Treatments",
+    "specialty": "Dentistry",
+    "shortDescription": "Digital dental X-rays available at MILIR Skin & Dental Care, used for diagnosis and treatment planning.",
+    "introduction": "Digital dental X-rays are imaging used by the dentist to support diagnosis and treatment planning.",
+    "sections": [
+      {
+        "heading": "What it is",
+        "type": "paragraph",
+        "content": "Digital dental X-rays are imaging used by the dentist to support diagnosis and treatment planning."
+      },
+      {
+        "heading": "What to expect",
+        "type": "list",
+        "items": [
+          "The dentist decides whether imaging is needed for your concern.",
+          "The image is taken at the clinic.",
+          "The dentist reviews the image with you.",
+          "Findings are discussed as part of the consultation."
+        ]
+      },
+      {
+        "heading": "Suitability",
+        "type": "paragraph",
+        "content": "Whether a digital X-ray is needed is decided by the dentist after an in-person consultation. This page is general information only and is not a substitute for medical advice."
+      }
+    ],
+    "faqs": [],
+    "relatedServices": [],
+    "appointmentUrl": "/pages/appointment/",
+    "breadcrumbTitle": "Digital X-Rays",
+    "translations": { "en": {}, "ta": {} }
+  },
+  {
+    "id": "full-mouth-rehabilitation",
+    "enabled": true,
+    "slug": "full-mouth-rehabilitation",
+    "title": "Full Mouth Rehabilitation",
+    "seoTitle": "Full Mouth Rehabilitation | MILIR Skin & Dental Care",
+    "seoDescription": "Full mouth rehabilitation at MILIR Skin & Dental Care with Dr. Hariganesh (Oral Pathologist). Suitability is decided after an in-person consultation.",
+    "image": "https://images.unsplash.com/photo-1670250492416-570b5b7343b1?q=80&w=1025&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "imageAlt": "Full mouth rehabilitation at MILIR Skin & Dental Care",
+    "imageWidth": 1025,
+    "imageHeight": 500,
+    "imageLoading": "eager",
+    "category": "Dental Treatments",
+    "specialty": "Dentistry",
+    "shortDescription": "Full mouth rehabilitation offered at MILIR Skin & Dental Care, planned with Dr. Hariganesh (Oral Pathologist).",
+    "introduction": "Full mouth rehabilitation is a comprehensive dental care plan that addresses multiple teeth and function concerns.",
+    "sections": [
+      {
+        "heading": "What it is",
+        "type": "paragraph",
+        "content": "Full mouth rehabilitation is a comprehensive dental care plan that addresses multiple teeth and function concerns. The plan is decided by the dentist after examination."
+      },
+      {
+        "heading": "What to expect",
+        "type": "list",
+        "items": [
+          "An in-person examination before a plan is made.",
+          "The dentist assesses the teeth and explains the options.",
+          "Treatment is carried out at the clinic.",
+          "Aftercare guidance is given by the clinic."
+        ]
+      },
+      {
+        "heading": "Suitability",
+        "type": "paragraph",
+        "content": "Suitability of full mouth rehabilitation is decided by the dentist after an in-person consultation. This page is general information only and is not a substitute for medical advice."
+      }
+    ],
+    "faqs": [],
+    "relatedServices": [],
+    "appointmentUrl": "/pages/appointment/",
+    "breadcrumbTitle": "Full Mouth Rehabilitation",
+    "translations": { "en": {}, "ta": {} }
+  },
+  {
+    "id": "gum-surgeries",
+    "enabled": true,
+    "slug": "gum-surgeries",
+    "title": "Gum Surgeries",
+    "seoTitle": "Gum Surgeries | MILIR Skin & Dental Care",
+    "seoDescription": "Gum surgeries at MILIR Skin & Dental Care with Dr. Hariganesh (Oral Pathologist). Suitability is decided after an in-person consultation.",
+    "image": "https://placehold.co/1025x500/5E4358/FFFFFF?text=Gum+Surgeries",
+    "imageAlt": "Gum surgeries at MILIR Skin & Dental Care",
+    "imageWidth": 1025,
+    "imageHeight": 500,
+    "imageLoading": "eager",
+    "category": "Dental Treatments",
+    "specialty": "Dentistry",
+    "shortDescription": "Gum surgeries offered at MILIR Skin & Dental Care, planned with Dr. Hariganesh (Oral Pathologist).",
+    "introduction": "Gum surgeries are dental procedures for gum concerns.",
+    "sections": [
+      {
+        "heading": "What it is",
+        "type": "paragraph",
+        "content": "Gum surgeries are dental procedures for gum concerns. The plan is decided by the dentist after clinical assessment."
+      },
+      {
+        "heading": "What to expect",
+        "type": "list",
+        "items": [
+          "An in-person examination before a plan is made.",
+          "The dentist explains the options available.",
+          "The procedure is carried out at the clinic.",
+          "Aftercare guidance is given by the clinic."
+        ]
+      },
+      {
+        "heading": "Suitability",
+        "type": "paragraph",
+        "content": "Suitability of gum surgery is decided by the dentist after an in-person consultation. This page is general information only and is not a substitute for medical advice."
+      }
+    ],
+    "faqs": [],
+    "relatedServices": [],
+    "appointmentUrl": "/pages/appointment/",
+    "breadcrumbTitle": "Gum Surgeries",
+    "translations": { "en": {}, "ta": {} }
+  },
+  {
+    "id": "histopathological-reports",
+    "enabled": true,
+    "slug": "histopathological-reports",
+    "title": "Histopathological Reports",
+    "seoTitle": "Histopathological Reports | MILIR Skin & Dental Care",
+    "seoDescription": "Histopathological reports at MILIR Skin & Dental Care, prepared by Dr. Hariganesh (Oral Pathologist).",
+    "image": "https://plus.unsplash.com/premium_photo-1670624653564-315212ff1e50?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "imageAlt": "Histopathological reports at MILIR Skin & Dental Care",
+    "imageWidth": 687,
+    "imageHeight": 500,
+    "imageLoading": "eager",
+    "category": "Dental Treatments",
+    "specialty": "Oral Pathology",
+    "shortDescription": "Histopathological reporting at MILIR Skin & Dental Care, prepared by Dr. Hariganesh (Oral Pathologist).",
+    "introduction": "Histopathological reports are laboratory reports prepared from tissue samples taken during a biopsy.",
+    "sections": [
+      {
+        "heading": "What it is",
+        "type": "paragraph",
+        "content": "Histopathological reports are laboratory reports prepared from tissue samples taken during a biopsy. Reporting at the clinic is handled by the oral pathologist."
+      },
+      {
+        "heading": "What to expect",
+        "type": "list",
+        "items": [
+          "The tissue sample is processed and examined.",
+          "The oral pathologist prepares the report.",
+          "The report is shared with the treating doctor.",
+          "The next step is discussed with the patient."
+        ]
+      },
+      {
+        "heading": "Suitability",
+        "type": "paragraph",
+        "content": "Whether a histopathological report is needed depends on the clinical situation and is decided by the doctor. This page is general information only and is not a substitute for medical advice."
+      }
+    ],
+    "faqs": [],
+    "relatedServices": [],
+    "appointmentUrl": "/pages/appointment/",
+    "breadcrumbTitle": "Histopathological Reports",
+    "translations": { "en": {}, "ta": {} }
+  },
+  {
+    "id": "impacted-tooth-procedures",
+    "enabled": true,
+    "slug": "impacted-tooth-procedures",
+    "title": "Impacted Tooth Procedures",
+    "seoTitle": "Impacted Tooth Procedures | MILIR Skin & Dental Care",
+    "seoDescription": "Impacted tooth procedures at MILIR Skin & Dental Care with Dr. Hariganesh (Oral Pathologist). Suitability is decided after an in-person consultation.",
+    "image": "https://images.unsplash.com/photo-1664530837411-0c2e8a3d4dca?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "imageAlt": "Impacted tooth procedures at MILIR Skin & Dental Care",
+    "imageWidth": 1170,
+    "imageHeight": 500,
+    "imageLoading": "eager",
+    "category": "Dental Treatments",
+    "specialty": "Dentistry",
+    "shortDescription": "Impacted tooth procedures offered at MILIR Skin & Dental Care, planned with Dr. Hariganesh (Oral Pathologist).",
+    "introduction": "Impacted tooth procedures are dental procedures for teeth that have not fully erupted.",
+    "sections": [
+      {
+        "heading": "What it is",
+        "type": "paragraph",
+        "content": "Impacted tooth procedures are dental procedures for teeth that have not fully erupted. The plan is decided after clinical and radiographic assessment."
+      },
+      {
+        "heading": "What to expect",
+        "type": "list",
+        "items": [
+          "An in-person examination and imaging before a plan is made.",
+          "The dentist explains the options available.",
+          "The procedure is carried out at the clinic.",
+          "Aftercare guidance is given by the clinic."
+        ]
+      },
+      {
+        "heading": "Suitability",
+        "type": "paragraph",
+        "content": "Suitability of an impacted tooth procedure is decided by the dentist after an in-person consultation. This page is general information only and is not a substitute for medical advice."
+      }
+    ],
+    "faqs": [],
+    "relatedServices": [],
+    "appointmentUrl": "/pages/appointment/",
+    "breadcrumbTitle": "Impacted Tooth Procedures",
+    "translations": { "en": {}, "ta": {} }
+  },
+  {
+    "id": "jaw-fracture-management",
+    "enabled": true,
+    "slug": "jaw-fracture-management",
+    "title": "Jaw Fracture Management",
+    "seoTitle": "Jaw Fracture Management | MILIR Skin & Dental Care",
+    "seoDescription": "Jaw fracture management at MILIR Skin & Dental Care with Dr. Hariganesh (Oral Pathologist). Suitability is decided after an in-person consultation.",
+    "image": "https://images.unsplash.com/photo-1593022356269-609ed284b3c3?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "imageAlt": "Jaw fracture management at MILIR Skin & Dental Care",
+    "imageWidth": 687,
+    "imageHeight": 500,
+    "imageLoading": "eager",
+    "category": "Dental Treatments",
+    "specialty": "Oral Pathology",
+    "shortDescription": "Jaw fracture management offered at MILIR Skin & Dental Care, planned with Dr. Hariganesh (Oral Pathologist).",
+    "introduction": "Jaw fracture management covers the assessment and management of jaw fractures.",
+    "sections": [
+      {
+        "heading": "What it is",
+        "type": "paragraph",
+        "content": "Jaw fracture management covers the assessment and management of jaw fractures. The plan is decided by the oral pathologist after clinical and radiographic assessment."
+      },
+      {
+        "heading": "What to expect",
+        "type": "list",
+        "items": [
+          "An in-person assessment and imaging before a plan is made.",
+          "The doctor explains the options available.",
+          "Management is carried out at the clinic or via referral where appropriate.",
+          "Aftercare guidance is given by the clinic."
+        ]
+      },
+      {
+        "heading": "Suitability",
+        "type": "paragraph",
+        "content": "How a jaw fracture is managed is decided by the doctor after in-person assessment. This page is general information only and is not a substitute for medical advice. For a suspected jaw fracture following injury, seek urgent medical attention."
+      }
+    ],
+    "faqs": [],
+    "relatedServices": [],
+    "appointmentUrl": "/pages/appointment/",
+    "breadcrumbTitle": "Jaw Fracture Management",
+    "translations": { "en": {}, "ta": {} }
+  },
+  {
+    "id": "orthodontic-aligners",
+    "enabled": true,
+    "slug": "orthodontic-aligners",
+    "title": "Orthodontic Aligners",
+    "seoTitle": "Orthodontic Aligners | MILIR Skin & Dental Care",
+    "seoDescription": "Orthodontic aligners at MILIR Skin & Dental Care with Dr. Hariganesh (Oral Pathologist). Suitability is decided after an in-person consultation.",
+    "image": "https://images.unsplash.com/photo-1777793636393-a0fec488f3fb?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "imageAlt": "Orthodontic aligners at MILIR Skin & Dental Care",
+    "imageWidth": 1074,
+    "imageHeight": 500,
+    "imageLoading": "eager",
+    "category": "Dental Treatments",
+    "specialty": "Dentistry",
+    "shortDescription": "Orthodontic aligners offered at MILIR Skin & Dental Care, planned with Dr. Hariganesh (Oral Pathologist).",
+    "introduction": "Orthodontic aligners are clear aligner treatment for selected orthodontic concerns.",
+    "sections": [
+      {
+        "heading": "What it is",
+        "type": "paragraph",
+        "content": "Orthodontic aligners are clear aligner treatment for selected orthodontic concerns. The plan is decided by the dentist after examination."
+      },
+      {
+        "heading": "What to expect",
+        "type": "list",
+        "items": [
+          "An in-person examination before a plan is made.",
+          "The dentist explains the options available.",
+          "Treatment is carried out at the clinic.",
+          "Aftercare and follow-up guidance is given by the clinic."
+        ]
+      },
+      {
+        "heading": "Suitability",
+        "type": "paragraph",
+        "content": "Suitability of orthodontic aligners is decided by the dentist after an in-person consultation. This page is general information only and is not a substitute for medical advice."
+      }
+    ],
+    "faqs": [],
+    "relatedServices": [],
+    "appointmentUrl": "/pages/appointment/",
+    "breadcrumbTitle": "Orthodontic Aligners",
+    "translations": { "en": {}, "ta": {} }
+  },
+  {
+    "id": "pediatric-dental-procedures",
+    "enabled": true,
+    "slug": "pediatric-dental-procedures",
+    "title": "Pediatric Dental Procedures",
+    "seoTitle": "Pediatric Dental Procedures | MILIR Skin & Dental Care",
+    "seoDescription": "Pediatric dental procedures at MILIR Skin & Dental Care with Dr. Hariganesh (Oral Pathologist). Suitability is decided after an in-person consultation.",
+    "image": "https://plus.unsplash.com/premium_photo-1663958034026-2d6311bc344c?q=80&w=688&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "imageAlt": "Pediatric dental procedures at MILIR Skin & Dental Care",
+    "imageWidth": 688,
+    "imageHeight": 500,
+    "imageLoading": "eager",
+    "category": "Dental Treatments",
+    "specialty": "Dentistry",
+    "shortDescription": "Pediatric dental procedures offered at MILIR Skin & Dental Care, planned with Dr. Hariganesh (Oral Pathologist).",
+    "introduction": "Pediatric dental procedures are dental care for children.",
+    "sections": [
+      {
+        "heading": "What it is",
+        "type": "paragraph",
+        "content": "Pediatric dental procedures are dental care for children. The plan is decided by the dentist after examination."
+      },
+      {
+        "heading": "What to expect",
+        "type": "list",
+        "items": [
+          "An in-person examination before a plan is made.",
+          "The dentist explains the options available.",
+          "Treatment is carried out at the clinic.",
+          "Aftercare guidance is given by the clinic."
+        ]
+      },
+      {
+        "heading": "Suitability",
+        "type": "paragraph",
+        "content": "Suitability of pediatric dental procedures is decided by the dentist after an in-person consultation. This page is general information only and is not a substitute for medical advice."
+      }
+    ],
+    "faqs": [],
+    "relatedServices": [],
+    "appointmentUrl": "/pages/appointment/",
+    "breadcrumbTitle": "Pediatric Dental Procedures",
+    "translations": { "en": {}, "ta": {} }
+  },
+  {
+    "id": "biopsies",
+    "enabled": true,
+    "slug": "biopsies",
+    "title": "Biopsies",
+    "seoTitle": "Biopsies | MILIR Skin & Dental Care",
+    "seoDescription": "Oral biopsies at MILIR Skin & Dental Care with Dr. Hariganesh (Oral Pathologist). Suitability is decided after an in-person consultation.",
+    "image": "https://images.unsplash.com/photo-1652549210860-890825de4f9a?q=80&w=627&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "imageAlt": "Oral biopsies at MILIR Skin & Dental Care",
+    "imageWidth": 627,
+    "imageHeight": 500,
+    "imageLoading": "eager",
+    "category": "Dental Treatments",
+    "specialty": "Oral Pathology",
+    "shortDescription": "Oral biopsies offered at MILIR Skin & Dental Care, planned with Dr. Hariganesh (Oral Pathologist).",
+    "introduction": "An oral biopsy is a procedure to sample oral tissue for examination.",
+    "sections": [
+      {
+        "heading": "What it is",
+        "type": "paragraph",
+        "content": "An oral biopsy is a procedure to sample oral tissue for examination. The decision to perform a biopsy is made by the oral pathologist after clinical assessment."
+      },
+      {
+        "heading": "What to expect",
+        "type": "list",
+        "items": [
+          "An in-person assessment before a biopsy is planned.",
+          "The oral pathologist explains the procedure and the reason.",
+          "The procedure is carried out at the clinic.",
+          "The sample is examined and a report is prepared."
+        ]
+      },
+      {
+        "heading": "Suitability",
+        "type": "paragraph",
+        "content": "Whether a biopsy is appropriate is decided by the doctor after an in-person consultation. This page is general information only and is not a substitute for medical advice."
+      }
+    ],
+    "faqs": [],
+    "relatedServices": [],
+    "appointmentUrl": "/pages/appointment/",
+    "breadcrumbTitle": "Biopsies",
+    "translations": { "en": {}, "ta": {} }
+  },
+  {
+    "id": "root-canal-treatment",
+    "enabled": true,
+    "slug": "root-canal-treatment",
+    "title": "Root Canal Treatment",
+    "seoTitle": "Root Canal Treatment | MILIR Skin & Dental Care",
+    "seoDescription": "Root canal treatment at MILIR Skin & Dental Care with Dr. Hariganesh (Oral Pathologist). Suitability is decided after an in-person consultation.",
+    "image": "https://images.unsplash.com/photo-1777793389944-f7165259a05c?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "imageAlt": "Root canal treatment at MILIR Skin & Dental Care",
+    "imageWidth": 1074,
+    "imageHeight": 500,
+    "imageLoading": "eager",
+    "category": "Dental Treatments",
+    "specialty": "Dentistry",
+    "shortDescription": "Root canal treatment offered at MILIR Skin & Dental Care, planned with Dr. Hariganesh (Oral Pathologist).",
+    "introduction": "Root canal treatment is a dental procedure used to manage infection and preserve a natural tooth.",
+    "sections": [
+      {
+        "heading": "What it is",
+        "type": "paragraph",
+        "content": "Root canal treatment is a dental procedure used to manage infection and preserve a natural tooth. The treatment plan is decided by the dentist after examination."
+      },
+      {
+        "heading": "What to expect",
+        "type": "list",
+        "items": [
+          "An in-person examination before treatment is planned.",
+          "The dentist assesses the tooth and explains the options.",
+          "The procedure itself is carried out at the clinic.",
+          "Aftercare guidance is given by the clinic."
+        ]
+      },
+      {
+        "heading": "Suitability",
+        "type": "paragraph",
+        "content": "Suitability of root canal treatment is decided by the dentist after an in-person consultation. This page is general information only and is not a substitute for medical advice."
+      }
+    ],
+    "faqs": [],
+    "relatedServices": [],
+    "appointmentUrl": "/pages/appointment/",
+    "breadcrumbTitle": "Root Canal Treatment",
+    "translations": { "en": {}, "ta": {} }
+  },
+  {
+    "id": "teeth-jewellery",
+    "enabled": true,
+    "slug": "teeth-jewellery",
+    "title": "Teeth Jewellery",
+    "seoTitle": "Teeth Jewellery | MILIR Skin & Dental Care",
+    "seoDescription": "Teeth jewellery at MILIR Skin & Dental Care with Dr. Hariganesh (Oral Pathologist). Suitability is decided after an in-person consultation.",
+    "image": "https://images.unsplash.com/photo-1578057287201-3812f175e204?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "imageAlt": "Teeth jewellery at MILIR Skin & Dental Care",
+    "imageWidth": 1170,
+    "imageHeight": 500,
+    "imageLoading": "eager",
+    "category": "Dental Treatments",
+    "specialty": "Dentistry",
+    "shortDescription": "Teeth jewellery offered at MILIR Skin & Dental Care, planned with Dr. Hariganesh (Oral Pathologist).",
+    "introduction": "Teeth jewellery is a cosmetic dental accessory placed by the dentist.",
+    "sections": [
+      {
+        "heading": "What it is",
+        "type": "paragraph",
+        "content": "Teeth jewellery is a cosmetic dental accessory placed by the dentist. The option is discussed after consultation."
+      },
+      {
+        "heading": "What to expect",
+        "type": "list",
+        "items": [
+          "An in-person consultation before the procedure is planned.",
+          "The dentist explains the options available.",
+          "The procedure is carried out at the clinic.",
+          "Aftercare guidance is given by the clinic."
+        ]
+      },
+      {
+        "heading": "Suitability",
+        "type": "paragraph",
+        "content": "Suitability of teeth jewellery is decided by the dentist after an in-person consultation. This page is general information only and is not a substitute for medical advice."
+      }
+    ],
+    "faqs": [],
+    "relatedServices": [],
+    "appointmentUrl": "/pages/appointment/",
+    "breadcrumbTitle": "Teeth Jewellery",
+    "translations": { "en": {}, "ta": {} }
+  },
+  {
+    "id": "veneers",
+    "enabled": true,
+    "slug": "veneers",
+    "title": "Veneers",
+    "seoTitle": "Veneers | MILIR Skin & Dental Care",
+    "seoDescription": "Veneers at MILIR Skin & Dental Care with Dr. Hariganesh (Oral Pathologist). Suitability is decided after an in-person consultation.",
+    "image": "https://images.unsplash.com/photo-1670250492416-570b5b7343b1?q=80&w=1025&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "imageAlt": "Veneers at MILIR Skin & Dental Care",
+    "imageWidth": 1025,
+    "imageHeight": 500,
+    "imageLoading": "eager",
+    "category": "Dental Treatments",
+    "specialty": "Dentistry",
+    "shortDescription": "Veneers offered at MILIR Skin & Dental Care, planned with Dr. Hariganesh (Oral Pathologist).",
+    "introduction": "Veneers are thin tooth-coloured restorations used in cosmetic dental treatment.",
+    "sections": [
+      {
+        "heading": "What it is",
+        "type": "paragraph",
+        "content": "Veneers are thin tooth-coloured restorations used in cosmetic dental treatment. The plan is decided by the dentist after examination."
+      },
+      {
+        "heading": "What to expect",
+        "type": "list",
+        "items": [
+          "An in-person examination before a plan is made.",
+          "The dentist explains the options available.",
+          "Treatment is carried out at the clinic.",
+          "Aftercare guidance is given by the clinic."
+        ]
+      },
+      {
+        "heading": "Suitability",
+        "type": "paragraph",
+        "content": "Suitability of veneers is decided by the dentist after an in-person consultation. This page is general information only and is not a substitute for medical advice."
+      }
+    ],
+    "faqs": [],
+    "relatedServices": [],
+    "appointmentUrl": "/pages/appointment/",
+    "breadcrumbTitle": "Veneers",
+    "translations": { "en": {}, "ta": {} }
+  }
+]

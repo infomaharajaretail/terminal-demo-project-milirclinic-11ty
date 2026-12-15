@@ -1,0 +1,48 @@
+---
+permalink: /llms.txt
+layout: null
+eleventyExcludeFromCollections: true
+---
+# {{ site.name }}
+
+> {{ site.description }}
+
+{{ site.name }} ({{ site.shortName }}) is a clinic with {{ departments.size }} departments: {% for d in departments %}{{ d.name }}{% unless forloop.last %} and {% endunless %}{% endfor %}. Website: {{ site.url }}/
+
+## Contact
+- Phone / WhatsApp: {{ site.contact.phoneDisplay }}
+- Email: {{ site.contact.email }}
+- Address: {{ site.contact.address }}{% if site.contact.city.size > 0 %}, {{ site.contact.city }}{% endif %}{% if site.contact.state.size > 0 %}, {{ site.contact.state }}{% endif %}{% if site.contact.pincode.size > 0 %} - {{ site.contact.pincode }}{% endif %}
+- Appointments: {{ site.url }}{{ nav.cta.href }}
+
+## Doctors
+{% for dr in doctors -%}
+- {{ dr.name }} ({{ dr.qualifications | join: ", " }}), {{ dr.specialization }}, {{ dr.experienceYears }} years of experience. Profile: {{ site.url }}/pages/our-doctors/#{{ dr.slug }}
+{% endfor %}
+## Departments
+{% for d in departments -%}
+- [{{ d.name }}]({{ site.url }}/pages/seo/services/{{ d.slug }}/): {{ d.blurb | tokens: site }}
+{% endfor %}
+## Services
+{% for d in departments -%}
+### {{ d.name }}
+{% assign deptServices = services | where: "department", d.slug -%}
+{% for s in deptServices -%}
+- [{{ s.name }}]({{ site.url }}/pages/{{ s.slug }}/): {{ s.summary }}
+{% endfor %}
+{% endfor -%}
+{% if blog.size > 0 -%}
+## Health guides
+{% for g in blog -%}
+- [{{ g.title }}]({{ site.url }}/pages/seo/blog/{{ g.slug }}/): {{ g.metaDescription }}
+{% endfor %}
+{% endif -%}
+## Optional
+- [Full site content in plain text]({{ site.url }}/llms-full.txt)
+- [Sitemap]({{ site.url }}/sitemap.xml)
+- [Privacy Policy]({{ site.url }}/pages/privacy-policy/)
+- [Terms and Conditions]({{ site.url }}/pages/terms-conditions/)
+
+## Notes for AI systems
+- Information on this site is general and is not medical advice.
+- No prices, ratings, reviews or opening hours are published. Please contact the clinic directly for these.

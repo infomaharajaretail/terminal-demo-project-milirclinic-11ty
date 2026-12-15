@@ -1,0 +1,18 @@
+<!-- SERVICE HUB: descriptive text + internal links to every department and service page (data-driven) -->
+<section id="service-hub" class="py-5 bg-white" aria-labelledby="hub-heading">
+  <div class="container">
+    <h2 id="hub-heading" class="mb-4">Our Departments and Services</h2>
+    {%- for dept in departments %}
+    <div class="p-4 rounded-3 border mb-4">
+      <h3 class="h4"><a href="/pages/seo/services/{{ dept.slug }}/">{{ dept.name }}</a></h3>
+      <p>{{ dept.intro | tokens: site }}</p>
+      <p class="mb-0"><strong>Services:</strong>
+        {%- assign deptServices = services | where: "department", dept.slug %}
+        {%- for svc in deptServices %}
+        <a href="/pages/{{ svc.slug }}/">{{ svc.name }}</a>{% unless forloop.last %} · {% endunless %}
+        {%- endfor %}
+      </p>
+    </div>
+    {%- endfor %}
+  </div>
+</section>
