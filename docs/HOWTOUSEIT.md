@@ -1,0 +1,372 @@
+# HOWTOUSEIT — MILIR Website Administrator Guide
+
+**For non-technical website administrators.**
+
+This guide explains how to manage the MILIR Skin & Dental Care website using JSON files. No programming knowledge is required.
+
+## 📋 Overview
+
+The website content is stored in simple JSON files in the `src/_data/` folder. These are the **content management interface**. Liquid templates control how the content looks — you should not need to edit templates.
+
+**Files you will edit:**
+| File | Controls |
+|------|----------|
+| `src/_data/site.json` | Clinic name, phone, email, address, hours, social media, SEO |
+| `src/_data/services.json` | Treatments and services |
+| `src/_data/doctors.json` | Doctors and their profiles |
+| `src/_data/departments.json` | Departments (Dermatology, Dental Care) |
+| `src/_data/locations.json` | Service areas (Kanchipuram, Walajabad, Enathur) |
+| `src/_data/testimonials.json` | Patient testimonials |
+| `src/_data/gallery.json` | Gallery photos |
+| `src/_data/blog.json` | Health guides/blog posts |
+
+**Files you should NOT edit:**
+- Templates in `src/_includes/` and `src/pages/` (control layout/design)
+- `.eleventy.js` (controls site generation)
+- `src/css/` and `src/js/` (control styling and interactivity)
+
+---
+
+## 📝 Before You Start
+
+1. Make a copy of any file before editing it (so you can undo changes).
+2. Edit JSON files in a plain text editor (Notepad, TextEdit, VS Code).
+3. **Important:** JSON must be valid. Always use double quotes `"` around keys and string values. Never use trailing commas.
+4. After editing, run a production build (`npm run build`) to see changes on the website.
+
+---
+
+## 🏥 Editing Clinic Details
+
+**File:** `src/_data/site.json`
+
+### Change Phone Number
+Find the `contact` section:
+```json
+"contact": {
+  "phone": "+919361530160",
+  "phoneDisplay": "+91 93615 30160",
+  ...
+}
+```
+Edit `phone` (raw number) and `phoneDisplay` (how it appears on the site).
+
+### Change Email
+Edit the `email` field in the `contact` section.
+
+### Change Address
+Edit `address`, `street`, `landmark`, `city`, `state`, `pincode`, `country` in the `contact` section.
+
+### Change Google Maps Link
+Edit `googleMapLink` and `googleDirectionLink` in the `contact` section. Leave as `null` if you don't have one.
+
+### Change Social Media Links
+Edit the `social` array:
+```json
+"social": [
+  { "name": "Facebook", "url": "https://facebook.com/milirclinic", "icon": "bi-facebook" },
+  { "name": "Instagram", "url": null, "icon": "bi-instagram" },
+  { "name": "YouTube", "url": null, "icon": "bi-youtube" }
+]
+```
+Set `url` to `null` to hide a social icon.
+
+### Change Clinic Name
+Edit `name` and `shortName` at the top of `site.json`.
+
+---
+
+## 💉 Managing Treatments
+
+**File:** `src/_data/services.json`
+
+Each treatment is one record in the array. Example:
+```json
+{
+  "slug": "chemical-peels",
+  "name": "Chemical Peels",
+  "department": "dermatology-skin-cosmetology",
+  "category": "skin-treatments-cosmetology",
+  "enabled": true,
+  "seoTitle": "Chemical Peels for Skin Renewal",
+  "metaDescription": "Learn how chemical peels work...",
+  "summary": "Exfoliating peels selected after a skin assessment.",
+  "answer": "A chemical peel applies an exfoliating solution...",
+  "image": "images/treatments/chemical-peeling.webp",
+  "imageAlt": "Chemical Peels at MILIR Skin & Dental Care"
+}
+```
+
+### Add a New Treatment
+1. Copy an existing treatment record
+2. Change the `slug` (must be unique, lowercase, hyphens only)
+3. Change `name`, `seoTitle`, `metaDescription`, `summary`, `answer`
+4. Set `department` to match a department slug from `departments.json`
+5. Set `category` to match a category within that department
+6. Set `enabled: true` to publish, `enabled: false` to hide
+7. Add an image file to `src/images/treatments/` and reference it in `image`
+
+### Enable or Disable a Treatment
+Change the `enabled` field:
+- `true` = treatment appears on the website (cards, listings, sitemap, chatbot)
+- `false` = treatment is hidden everywhere but stays in the data for future use
+
+**When you disable a treatment:** It disappears from treatment cards, department listings, footer links, chatbot recommendations, sitemap, and its page is no longer generated.
+
+**When you re-enable a treatment:** Everything returns automatically on the next build.
+
+---
+
+## 👨‍⚕️ Managing Doctors
+
+**File:** `src/_data/doctors.json`
+
+Each doctor is one record:
+```json
+{
+  "id": "dr-saranya",
+  "enabled": true,
+  "slug": "dr-saranya",
+  "name": "Dr. Saranya",
+  "initials": "DS",
+  "qualifications": ["MBBS", "DDVL"],
+  "specialization": "Dermatologist",
+  "experienceYears": 14,
+  "department": "dermatology-skin-cosmetology",
+  "photo": null,
+  "bio": "Dr. Saranya is a dermatologist..."
+}
+```
+
+### Add a New Doctor
+1. Copy an existing doctor record
+2. Change `id`, `slug` (must be unique)
+3. Change `name`, `initials`, `qualifications`, `specialization`, `experienceYears`
+4. Set `department` to match a department slug from `departments.json`
+5. Set `enabled: true` to publish
+
+### Disable a Doctor
+Set `enabled: false`. The doctor is removed from all public pages.
+
+---
+
+## 🏥 Managing Departments
+
+**File:** `src/_data/departments.json`
+
+Each department groups services and doctors. Example:
+```json
+{
+  "id": "dept-dermatology-skin-cosmetology",
+  "enabled": true,
+  "slug": "dermatology-skin-cosmetology",
+  "name": "Dermatology, Skin & Cosmetology",
+  "shortName": "Dermatology & Skin",
+  "icon": "bi-stars",
+  "doctors": ["dr-saranya"],
+  "categories": [
+    { "slug": "skin-treatments-cosmetology", "name": "Skin Treatments & Cosmetology", "icon": "bi-stars" }
+  ]
+}
+```
+
+### Add a New Department
+1. Copy an existing department record
+2. Change `id`, `slug` (must be unique)
+3. Change `name`, `shortName`, `icon`
+4. Add doctor slugs to `doctors[]` (must match slugs in doctors.json)
+5. Add categories with slugs, names, and icons
+6. Set `enabled: true` to publish
+
+---
+
+## 📍 Managing Service-Area Locations
+
+**File:** `src/_data/locations.json`
+
+**Important:** Locations are SEO service areas, NOT physical clinic branches. Do not describe them as places where MILIR has a physical clinic.
+
+Each location:
+```json
+{
+  "id": "loc-kanchipuram",
+  "enabled": false,
+  "name": "Kanchipuram",
+  "slug": "kanchipuram",
+  "title": "Kanchipuram - Skin & Dental Care | MILIR",
+  "description": "Dermatology, skin & cosmetology, oral pathology and dental care services in Kanchipuram, Tamil Nadu.",
+  "appointmentUrl": "/pages/appointment/"
+}
+```
+
+### Add a New Location
+1. Copy an existing location record
+2. Change `id`, `slug` (must be unique)
+3. Change `name`, `title`, `description`, `seoTitle`, `seoDescription`
+4. Set `enabled: false` by default (draft)
+5. Enable only after reviewing the content
+
+### Location vs. Physical Branch
+- **Location (SEO service area):** An area the clinic serves. No physical presence.
+- **Physical branch:** An actual clinic location with address, phone, doctors. (Not yet implemented — create `branches.json` when needed.)
+
+---
+
+## 💬 Managing Testimonials
+
+**File:** `src/_data/testimonials.json`
+
+**Important:** Do not invent patient testimonials. Use placeholder text.
+
+```json
+{
+  "id": "testimonial-1",
+  "enabled": false,
+  "approved": false,
+  "name": "PLACEHOLDER — replace with an approved genuine testimonial",
+  "text": "PLACEHOLDER — replace with an approved genuine testimonial.",
+  "rating": null
+}
+```
+
+### Add a Genuine Testimonial
+1. Only add testimonials you have explicit permission to publish
+2. Use real patient names, ratings, and text (with permission)
+3. Set `enabled: true` and `approved: true`
+4. Set `displayOrder` to control display sequence
+
+Placeholder records are disabled by default and will never appear publicly.
+
+---
+
+## 🖼️ Managing Gallery Photos
+
+**File:** `src/_data/gallery.json`
+
+```json
+{
+  "id": "gallery-1",
+  "enabled": false,
+  "title": "PLACEHOLDER — replace with an approved genuine clinic photograph",
+  "description": "...",
+  "image": null,
+  "imageAlt": null,
+  "category": "clinic",
+  "displayOrder": 1
+}
+```
+
+### Add a Gallery Photo
+1. Place the image file in `src/images/` (or a subfolder)
+2. Add a record to `gallery.json` with `image` pointing to the file
+3. Use genuine clinic photos only
+4. Set `enabled: false` by default; enable after approval
+
+---
+
+## 📝 Managing Blog Posts (Health Guides)
+
+**File:** `src/_data/blog.json`
+
+Each blog post:
+```json
+{
+  "slug": "first-dermatology-consultation",
+  "title": "What to Expect at a First Dermatology Consultation",
+  "date": "2026-12-09",
+  "department": "dermatology-skin-cosmetology",
+  "metaDescription": "...",
+  "answer": "...",
+  "enabled": true
+}
+```
+
+### Add a Blog Post
+1. Copy an existing blog record
+2. Change `slug` (unique), `title`, `date`, `department`
+3. Write the `answer` (quick answer) and `sections[]` (detailed content)
+4. Set `enabled: true` to publish
+
+Blog posts appear at `/pages/seo/blog/<slug>/` and on the health guides index page.
+
+---
+
+## 🖼️ Adding Treatment Images
+
+1. Save the image as WebP (recommended) or JPG/PNG
+2. Place it in `src/images/treatments/`
+3. In `services.json`, set the treatment's `image` field to: `images/treatments/<filename>.webp`
+4. Set `imageAlt` to describe the image
+5. Optionally set `imageWidth` and `imageHeight`
+
+---
+
+## ❓ Writing FAQs
+
+**File:** `src/_data/faq.json` (site-wide) or inside service/department records (`faqs[]` array)
+
+Each FAQ:
+```json
+{ "q": "Question text?", "a": "Answer text." }
+```
+
+Use `{name}` in answers to auto-insert the clinic name.
+
+---
+
+## 🔍 Changing SEO Titles and Descriptions
+
+Each service, department, doctor, and location has `seoTitle` and `metaDescription` (or `seoDescription`) fields. Edit these to control how pages appear in search results.
+
+Global SEO settings are in `site.json` → `seo` section.
+
+---
+
+## 🏗️ Running a Production Build
+
+After editing JSON files:
+
+```bash
+npm run build
+```
+
+This regenerates the `_site/` folder with all changes.
+
+### Validate the Site
+```bash
+npm run validate
+```
+
+This checks for broken links, missing tags, sitemap errors, and other issues.
+
+---
+
+## 📄 Which Template Controls What
+
+| Website Section | Template File |
+|-----------------|---------------|
+| Home page | `src/index.liquid` + partials in `src/_includes/partials/` |
+| Treatment pages | `src/pages/service-detail.liquid` |
+| Department pages | `src/pages/seo/services.liquid` |
+| Location pages | `src/pages/seo/locations.liquid` |
+| Blog pages | `src/pages/seo/blog.liquid` |
+| Doctors page | `src/pages/our-doctors.liquid` |
+| Appointment page | `src/pages/appointment.liquid` |
+| Header/navigation | `src/_includes/partials/navbar.liquid` |
+| Footer | `src/_includes/partials/footer.liquid` |
+| Chatbot | `src/_includes/partials/chatbot.liquid` + `src/js/chatbot.js` |
+| Appointment form | `src/_includes/partials/contactus-form-cfworker.liquid` + `src/js/appointment-form.js` |
+| Page `<head>` / SEO meta | `src/_includes/partials/head.liquid` |
+| Structured data (JSON-LD) | `src/_includes/partials/schema.liquid` |
+
+---
+
+## ⚠️ Important Reminders
+
+1. **Always back up before editing.** Copy the file first.
+2. **JSON must be valid.** Use double quotes, no trailing commas.
+3. **`enabled: false` hides content everywhere** — cards, listings, pages, sitemap, chatbot.
+4. **Locations are service areas, not branches.** Don't claim physical presence.
+5. **No fake testimonials.** Only publish genuine, approved reviews.
+6. **Run `npm run build` and `npm run validate`** after making changes.
+7. **Ask a developer** before editing template files or `.eleventy.js`.

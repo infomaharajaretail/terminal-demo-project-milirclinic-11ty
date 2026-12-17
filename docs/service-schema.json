@@ -1,0 +1,164 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MILIR Service Schema",
+  "description": "Enhanced unified service schema for V2 services.json. Merges V2 structured content with useful V1 fields.",
+  "type": "object",
+  "required": ["slug", "name"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier for the service. Preserved from V1 `id` field."
+    },
+    "enabled": {
+      "type": "boolean",
+      "description": "Global publishing control. When false, the service is excluded from all public pages, listings, sitemap, and llms.txt."
+    },
+    "slug": {
+      "type": "string",
+      "description": "URL slug. Must be unique. V1 `prp-gfc-treatment` mapped to V2 `prp-gfc-hair-treatment`."
+    },
+    "name": {
+      "type": "string",
+      "description": "Display name of the treatment/service."
+    },
+    "title": {
+      "type": "string",
+      "description": "Alternative display title. Kept for V1 compatibility; `name` is canonical."
+    },
+    "department": {
+      "type": "string",
+      "description": "Reference to departments.json slug. Controls which department panel the service appears under."
+    },
+    "category": {
+      "type": "string",
+      "description": "Reference to department category slug. Groups services within a department."
+    },
+    "specialty": {
+      "type": "string",
+      "description": "Imported from V1 `specialty` field (e.g., 'Dermatology', 'Dentistry')."
+    },
+    "icon": {
+      "type": "string",
+      "description": "Bootstrap Icons class name (e.g., 'bi-droplet')."
+    },
+    "seoTitle": {
+      "type": "string",
+      "description": "HTML <title> for the service page."
+    },
+    "metaDescription": {
+      "type": "string",
+      "description": "Meta description for SEO."
+    },
+    "summary": {
+      "type": "string",
+      "description": "Short one-line summary used in treatment cards."
+    },
+    "shortDescription": {
+      "type": "string",
+      "description": "Imported from V1 `shortDescription` field."
+    },
+    "answer": {
+      "type": "string",
+      "description": "Direct answer to 'what is this treatment?' shown in the service hero."
+    },
+    "introduction": {
+      "type": "string",
+      "description": "Imported from V1 `introduction` field."
+    },
+    "image": {
+      "type": "string",
+      "description": "Local image path under src/images/ (e.g., 'images/treatments/chemical-peeling.webp'). V1 external URLs (Unsplash, placehold.co) are not hotlinked."
+    },
+    "imageAlt": {
+      "type": "string",
+      "description": "Alt text for the treatment image."
+    },
+    "imageWidth": {
+      "type": "integer",
+      "description": "Image width in pixels (from V1)."
+    },
+    "imageHeight": {
+      "type": "integer",
+      "description": "Image height in pixels (from V1)."
+    },
+    "imageLoading": {
+      "type": "string",
+      "enum": ["eager", "lazy"],
+      "description": "Loading attribute for the img tag. Defaults to 'lazy'."
+    },
+    "about": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Paragraphs describing the treatment. Supports {name} token replacement."
+    },
+    "consider": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Concerns people commonly discuss before this treatment."
+    },
+    "steps": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "What to expect during the treatment."
+    },
+    "discuss": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Points to discuss with the doctor. Supports {name} token replacement."
+    },
+    "sections": {
+      "type": "array",
+      "description": "Imported from V1 `sections` structured content (heading/type/content)."
+    },
+    "faqs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["q", "a"],
+        "properties": {
+          "q": { "type": "string" },
+          "a": { "type": "string" }
+        }
+      },
+      "description": "Frequently asked questions for this treatment."
+    },
+    "related": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Related service slugs. Must reference existing services.json slugs."
+    },
+    "relatedServices": {
+      "type": "array",
+      "description": "Imported from V1 `relatedServices` field."
+    },
+    "appointmentUrl": {
+      "type": "string",
+      "description": "Appointment page URL. Defaults to /pages/appointment/."
+    },
+    "breadcrumbTitle": {
+      "type": "string",
+      "description": "Title used in breadcrumbs."
+    },
+    "translations": {
+      "type": "object",
+      "description": "Imported from V1 `translations` field (locale-keyed content)."
+    },
+    "noindex": {
+      "type": "boolean",
+      "description": "When true, adds noindex robots meta to the service page."
+    },
+    "canonicalUrl": {
+      "type": "string",
+      "description": "Override canonical URL for SEO."
+    }
+  },
+  "compatibilityNotes": [
+    "V2 `services.json` remains the ONLY treatment/service database. V1 `autopagecreateservices.json` is NOT imported into V2.",
+    "V1 `id` field preserved as `id`. V2 did not have an `id` field previously.",
+    "V1 `enabled` field controls page generation globally across all templates.",
+    "V1 `title` field is preserved but `name` is canonical in V2.",
+    "V1 external image URLs (Unsplash, placehold.co) are NOT hotlinked; only local images are copied.",
+    "V1 `sections` array is preserved but V2 uses `about`/`consider`/`steps`/`discuss` as the canonical structured content.",
+    "No field is blindly renamed or removed. V2-specific fields (summary, answer, consider, steps, discuss, related) are retained."
+  ]
+}

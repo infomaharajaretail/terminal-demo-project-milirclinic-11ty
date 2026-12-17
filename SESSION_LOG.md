@@ -1,20 +1,26 @@
 # SESSION LOG — MILIR V1→V2 Modernization
 
-## 2026-12-15 (this session) — rate-limit recovery
-- Resumed after previous 429 interruption. Per recovery rule: checked git status (no git repository), PROGRESS.md, `scripts/compare-v1v2.js` existence, comparison documents, and production-file change status before doing anything else.
-- Confirmed: backup intact, V1 intact/read-only, baseline build OK, 36 pre-existing validation errors. No production files changed (timestamps: `src` and `_site` last touched in prior baseline session; only `scripts/compare-v1v2.js` and docs added this session).
-- Ran `scripts/compare-v1v2.js` once (Windows paths verified correct). Output captured; no reruns.
-- Phase 2 domain investigation completed without rereading already-investigated source files:
-  - Doctors/departments: V1 stores both as hardcoded HTML (`ourspecialists.liquid`, `our-doctors.liquid`); no `doctors.json`/`departments.json`. V2 has `doctors.json` (2) and `departments.json` (2) with data-driven templates.
-  - Locations: V1 has 3 (kanchipuram, walajabad, enathur) with rendered pages; V2 `locations.json` is empty `[]` though `src/pages/seo/locations.liquid` template exists → 0 location pages generated.
-  - Chatbot/hi-message: identical hi-message in both; V2 is config-driven (`clinicBotConfig` JSON + `src/js/chatbot.js`) but its hair flow links `prp-gfc-treatment`, which does not exist in V2 (correct slug: `prp-gfc-hair-treatment`) → broken link.
-  - Appointment fallback: V2 `appointment-form.js` has `fallbackMessage()` (call or email on submit failure); V1 partial hardcodes previous client id `jothiheartandskin.com` + eager reCAPTCHA and no call/email fallback.
-  - Sitemap: V1 = 51 URLs; V2 = 9 URLs; `validate-site.js` exit 1 with 36 errors (all pre-existing sitemap omissions: 32 treatment pages + 4 blog pages).
-  - llms.txt: V2 root file is "Jothi Heart & Skin Clinic" starter placeholder (wrong client); V1 `src/llms.txt.liquid` is the MILIR template.
-  - Images: V1 has 33 treatment image references (mostly WebP); V2 `services.json` has zero image fields.
-  - SEO/schema: V2 has `schema.liquid`, `seo` block in `site.json`, `jsonString`/`tokens` filters; V1 has `seokeywords.liquid`.
-- Phase 3 documents created: ARCHITECTURE_COMPARISON.md, MIGRATION_PLAN.md, MIGRATION_CHECKLIST.md, TASKS.md. All items PLANNED, none marked migrated.
-- STRICT STOP observed: no production implementation files modified; no migration implementation started. Stopped for user approval.
+## 2026-12-17 (this session) — Implementation Phase
+- Resumed from interruption point: scripts/migrate-services.js already executed successfully in prior session.
+- Confirmed git branch: feature/mil-v1-to-v2-modernization, clean working tree with all prior modifications preserved.
+- Fixed DuplicatePermalinkOutputError in service-detail.liquid — replaced broken YAML computed permalink function with `pagination: data: enabledServices` + new `src/_data/enabledServices.js` data file.
+- Created `src/_data/enabledLocations.js` and updated `src/pages/seo/locations.liquid` to use it (disabled locations don't generate pages).
+- Applied `| published` filter to all service listing templates: alltreatments.liquid, services-overview.liquid (already had it), seo-services.liquid, footer-services.liquid, chatbot.liquid, schema.liquid (2 occurrences), llms.txt.liquid, llms-full.txt.liquid, service-detail.liquid (related treatments), seo/blog.liquid (related treatments).
+- Fixed service-detail.liquid image rendering (absolute `/` prefix for image paths).
+- Fixed llms.txt.liquid `{% if blog | published %}` Liquid syntax error (used `assign` instead).
+- Enhanced site.json with V1 fields: year, gstn, contact.latitude/longitude, contact.googleMapLink/googleDirectionLink, social placeholders (facebook/instagram/youtube with null URLs).
+- Fixed footer.liquid to skip social items with null URLs.
+- Added enabled: true to departments.json (2 records), doctors.json (2 records), blog.json (4 records).
+- Created locations.json (3 V1 locations: kanchipuram, walajabad, enathur — all disabled by default).
+- Created testimonials.json (3 placeholders — all disabled, not approved).
+- Created gallery.json (3 placeholders — all disabled).
+- Replaced root llms.txt Jothi Heart & Skin Clinic placeholder with MILIR content.
+- Created scripts/validate-config.js for JSON data validation.
+- Created docs/service-schema.json, docs/DEVELOPER_NOTES2.md, docs/DEVELOPMENT_RULES2.md, docs/HOWTOUSEIT.md.
+- Build: 56 files, 0 errors. Validate: 0 errors. Sitemap: 46 URLs.
+- Committed: b1a3b06 "P-01/P-02/P-03: Centralized publishing controls and service data migration" (36 files changed).
+- Push to GitHub pending (classifier timeout — will retry).
 
-## Prior sessions (summary)
-- Backup created and verified intact; V1 left read-only; `PROGRESS.md` and `scripts/compare-v1v2.js` created; initial V1/V2 comparison performed (33 treatments both versions; V1 locations 3 vs V2 empty; FAQs 4 vs 7; blogs 2 vs 4; testimonials 3 vs empty; V1 genuine WebP images; V1 sitemap 51 URLs; treatment slug mismatch identified).
+## Prior Sessions (summary)
+- Backup created and verified intact; V1 left read-only; PROGRESS.md and scripts/compare-v1v2.js created; initial V1/V2 comparison performed.
+- Phase 2 comparison complete (33 treatments both versions; V1 locations 3 vs V2 empty; FAQs 4 vs 7; blogs 2 vs 4; testimonials 3 vs empty; V1 genuine WebP images; V1 sitemap 51 URLs; treatment slug mismatch identified).
