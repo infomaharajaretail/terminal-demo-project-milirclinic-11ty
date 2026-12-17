@@ -18,6 +18,7 @@
         <li><i class="bi bi-hospital me-1" aria-hidden="true"></i><a href="/pages/seo/services/{{ drDept.slug }}/">{{ drDept.name }}</a></li>
       </ul>
       <p class="doctor-bio">{{ dr.bio | tokens: site }}</p>
+      <a href="/pages/doctors/{{ dr.slug }}/" class="btn btn-outline-primary btn-sm">View profile</a>
       <a href="{{ nav.cta.href }}" class="btn btn-custom btn-sm">Book with {{ dr.name }}</a>
     </div>
   </article>

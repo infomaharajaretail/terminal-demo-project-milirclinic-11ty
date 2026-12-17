@@ -16,8 +16,8 @@ eleventyExcludeFromCollections: true
 - Appointments: {{ site.url }}{{ nav.cta.href }}
 
 ## Doctors
-{% for dr in doctors -%}
-- {{ dr.name }} ({{ dr.qualifications | join: ", " }}), {{ dr.specialization }}, {{ dr.experienceYears }} years of experience. Profile: {{ site.url }}/pages/our-doctors/#{{ dr.slug }}
+{% for dr in enabledDoctors -%}
+- {{ dr.name }} ({{ dr.qualifications | join: ", " }}), {{ dr.specialization }}, {{ dr.experienceYears }} years of experience. Profile: {{ site.url }}/pages/doctors/{{ dr.slug }}/
 {% endfor %}
 ## Departments
 {% for d in departments -%}

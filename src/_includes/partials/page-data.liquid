@@ -22,6 +22,10 @@
   {%- assign crumbCurrentName = post.title -%}
 {%- elsif pageType == "location" -%}
   {%- assign crumbCurrentName = location.name -%}
+{%- elsif pageType == "doctor" -%}
+  {%- assign crumbParentName = "Our Doctors" -%}
+  {%- assign crumbParentUrl = "/pages/our-doctors/" -%}
+  {%- assign crumbCurrentName = doctor.name -%}
 {%- elsif pageType == "home" -%}
   {%- assign faqItems = faq -%}
 {%- else -%}

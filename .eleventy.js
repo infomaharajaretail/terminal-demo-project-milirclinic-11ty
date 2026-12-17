@@ -138,6 +138,11 @@ module.exports = function (eleventyConfig) {
       .filter((l) => l.enabled !== false)
       .map((l) => ({ url: `/pages/seo/location/${l.slug}/`, data: l }))
   );
+  eleventyConfig.addCollection("allDoctors", () =>
+    readData("doctors.json", [])
+      .filter((d) => d.enabled !== false)
+      .map((d) => ({ url: `/pages/doctors/${d.slug}/`, data: d }))
+  );
 
   return {
     dir: {

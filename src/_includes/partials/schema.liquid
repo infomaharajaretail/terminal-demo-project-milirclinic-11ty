@@ -10,7 +10,7 @@
 {%- assign websiteId = site.url | append: "/#website" -%}
 {%- assign doctorsUrl = site.url | append: "/pages/our-doctors/" -%}
 {%- assign webPageType = "WebPage" -%}
-{%- if pageType == "service" or pageType == "department" or pageType == "guide" -%}{%- assign webPageType = "MedicalWebPage" -%}{%- endif -%}
+{%- if pageType == "service" or pageType == "department" or pageType == "guide" or pageType == "doctor" -%}{%- assign webPageType = "MedicalWebPage" -%}{%- endif -%}
 {%- if pageType == "appointment" -%}{%- assign webPageType = "ContactPage" -%}{%- endif -%}
 {%- if pageType == "doctors" -%}{%- assign webPageType = "AboutPage" -%}{%- endif -%}
 {%- if pageType == "guides-index" or pageType == "gallery" -%}{%- assign webPageType = "CollectionPage" -%}{%- endif -%}
@@ -68,6 +68,12 @@
 ,{"@type":"ItemList","@id":{{ pageAbs | append: "#services" | jsonString }},"name":{{ department.name | append: " services" | jsonString }},"numberOfItems":{{ deptServices.size }},"itemListElement":[
 {%- for s in deptServices -%}{%- unless forloop.first -%},{%- endunless -%}{"@type":"ListItem","position":{{ forloop.index }},"name":{{ s.name | jsonString }},"url":{{ site.url | append: "/pages/" | append: s.slug | append: "/" | jsonString }}}{%- endfor -%}
 ]}
+{%- endif -%}
+{%- if pageType == "doctor" -%}
+,{"@type":"Person","@id":{{ pageAbs | append: "#doctor" | jsonString }},"name":{{ doctor.name | jsonString }},"jobTitle":{{ doctor.specialization | jsonString }},"description":{{ doctor.bio | tokens: site | jsonString }},"url":{{ pageAbs | jsonString }},"worksFor":{"@id":{{ clinicId | jsonString }}},"hasCredential":[
+{%- for q in doctor.qualifications -%}{%- unless forloop.first -%},{%- endunless -%}{"@type":"EducationalOccupationalCredential","credentialCategory":"degree","name":{{ q | jsonString }}}{%- endfor -%}
+]{%- if doctor.profileImage.size > 0 -%},"image":{{ site.url | append: "/" | append: doctor.profileImage | jsonString }}{%- endif -%}}
+,{"@type":"Physician","@id":{{ pageAbs | append: "#physician" | jsonString }},"name":{{ doctor.name | jsonString }},"jobTitle":{{ doctor.specialization | jsonString }},"description":{{ doctor.bio | tokens: site | jsonString }},"url":{{ pageAbs | jsonString }},"worksFor":{"@id":{{ clinicId | jsonString }}},"specialty":[{% assign firstSpec = true -%}{%- for d in departments -%}{%- if d.slug == doctor.department -%}{%- for sp in d.schemaSpecialty -%}{%- unless firstSpec -%},{%- endunless -%}{{ "https://schema.org/" | append: sp | jsonString }}{%- assign firstSpec = false -%}{%- endfor -%}{%- endif -%}{%- endfor -%}]}
 {%- endif -%}
 {%- if pageType == "guide" -%}
 ,{"@type":"Article","@id":{{ pageAbs | append: "#article" | jsonString }},"headline":{{ post.title | jsonString }},"description":{{ post.metaDescription | jsonString }},"datePublished":{{ post.date | jsonString }},"dateModified":{{ post.date | jsonString }},"inLanguage":{{ site.language | jsonString }},"image":{{ site.url | append: "/" | append: ogImg | jsonString }},"author":{"@id":{{ clinicId | jsonString }}},"publisher":{"@id":{{ clinicId | jsonString }}},"mainEntityOfPage":{"@id":{{ pageAbs | append: "#webpage" | jsonString }}}}

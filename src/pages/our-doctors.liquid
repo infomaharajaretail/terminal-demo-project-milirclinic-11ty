@@ -8,10 +8,10 @@ description: "Meet the doctors at {name}: Dr. Saranya, Dermatologist (MBBS, DDVL
 {% include "partials/breadcrumbs.liquid" %}
 <section class="container py-4 page-content" aria-labelledby="doctors-page-heading">
   <h1 id="doctors-page-heading">Our Doctors</h1>
-  <p class="lead">{{ site.name }} has {{ doctors.size }} doctors across {{ departments.size }} departments. Each doctor's qualifications, specialization and experience are listed below.</p>
+  <p class="lead">{{ site.name }} has {{ enabledDoctors.size }} doctors across {{ departments.size }} departments. Each doctor's qualifications, specialization and experience are listed below.</p>
   <h2 class="visually-hidden">Doctor profiles</h2>
   <div class="row g-4 mt-1">
-    {%- for dr in doctors %}
+    {%- for dr in enabledDoctors %}
     {%- include "partials/doctor-card.liquid" %}
     {%- endfor %}
   </div>

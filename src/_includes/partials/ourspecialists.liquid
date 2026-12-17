@@ -6,7 +6,7 @@
       <p class="text-muted mb-0">Consultations by qualified specialists in dermatology and oral pathology.</p>
     </header>
     <div class="row g-4">
-      {%- for dr in doctors %}
+      {%- for dr in enabledDoctors %}
       {%- include "partials/doctor-card.liquid" %}
       {%- endfor %}
     </div>

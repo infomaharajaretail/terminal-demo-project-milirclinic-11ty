@@ -1,0 +1,109 @@
+---
+layout: layouts/base.liquid
+pageType: doctor
+pagination:
+  data: enabledDoctors
+  size: 1
+  alias: doctor
+permalink: "pages/doctors/{{ doctor.slug }}/index.html"
+eleventyComputed:
+  title: "{{ doctor.name }} | {{ site.seo.titleSuffix | default: site.shortName }}"
+  description: "{{ doctor.seoDescription | default: doctor.bio | tokens: site }}"
+  robots: "{% if doctor.noindex %}noindex, follow{% else %}{{ site.seo.robotsDefault }}{% endif %}"
+  canonical: "/pages/doctors/{{ doctor.slug }}/"
+  ogImage: "{{ doctor.profileImage | default: site.branding.ogImage }}"
+  ogImageAlt: "{{ doctor.imageAlt | default: site.branding.ogImageAlt }}"
+  ogImageWidth: "{{ doctor.imageWidth | default: site.branding.ogImageWidth }}"
+  ogImageHeight: "{{ doctor.imageHeight | default: site.branding.ogImageHeight }}"
+---
+{%- comment -%}
+  Doctor profile page. Generated only for enabled doctors.
+  Shows doctor details, their services (enabled only), branch placeholders,
+  and an appointment form.
+  Branch data is placeholder-only until branches.json is implemented.
+{%- endcomment -%}
+{%- assign drDept = departments | where: "slug", doctor.department | first -%}
+{%- assign doctorServices = services | published | where: "department", doctor.department | first %}{% comment %}filter by department%}{% endcomment %}
+{%- assign allDoctorServices = services | published -%}
+{%- assign drServices = [] -%}
+{%- for s in allDoctorServices -%}
+  {%- if s.department == doctor.department -%}
+    {%- assign drServices = drServices | push: s -%}
+  {%- endif -%}
+{%- endfor -%}
+{% include "partials/breadcrumbs.liquid" %}
+<article class="container py-4 py-lg-5 page-content">
+  <header class="service-hero">
+    <div class="container">
+      {%- if doctor.profileImage -%}
+      <img src="/{{ doctor.profileImage }}" alt="{{ doctor.imageAlt | default: doctor.name | escape }}" class="service-hero__image" loading="lazy" aria-hidden="{%- if not doctor.imageAlt -%}true{%- else -%}false{%- endif -%}">
+      {%- else -%}
+      <div class="doctor-avatar" role="img" aria-label="{{ doctor.name | escape }}">{{ doctor.initials }}</div>
+      {%- endif -%}
+      <h1>{{ doctor.name }}</h1>
+      <p class="doctor-quals">{{ doctor.qualifications | join: ", " }}</p>
+      <p class="doctor-role">{{ doctor.specialization }}</p>
+      {%- if drDept -%}
+      <p><i class="bi bi-hospital me-1" aria-hidden="true"></i> {{ drDept.name }}</p>
+      {%- endif -%}
+    </div>
+  </header>
+
+  <div class="container py-4">
+    <section class="mb-5">
+      <h2>About {{ doctor.name }}</h2>
+      <p>{{ doctor.bio | tokens: site }}</p>
+    </section>
+
+    {%- if drServices.size > 0 -%}
+    <section class="mb-5">
+      <h2>Services</h2>
+      <p class="text-muted small">Treatments in {{ drDept.name }} that {{ doctor.name }} may be involved with.</p>
+      <div class="row g-3">
+        {%- for s in drServices %}
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body">
+              <h5 class="card-title">{{ s.name }}</h5>
+              <p class="card-text small">{{ s.summary }}</p>
+              <a href="/pages/{{ s.slug }}/" class="btn btn-sm btn-outline-primary">View treatment</a>
+            </div>
+          </div>
+        </div>
+        {%- endfor %}
+      </div>
+    </section>
+    {%- endif -%}
+
+    {%- comment -%}
+      Branch placeholders. branches.json is not implemented yet (see
+      docs/DEVELOPER_NOTES2.md Section 15). When a doctor has branchIds,
+      render them here. Until branches.json exists, show a clearly-marked
+      placeholder.
+    {%- endcomment -%}
+    {%- if doctor.branchIds and doctor.branchIds.size > 0 -%}
+    <section class="mb-5 border-top pt-3">
+      <h2>Practice locations</h2>
+      <p class="text-muted small">Placeholder until branches.json is implemented.</p>
+      <ul class="list-unstyled">
+        {%- for branchId in doctor.branchIds %}
+        <li class="mb-2">
+          <strong class="text-warning">PLACEHOLDER — replace with verified branch information</strong><br>
+          <span class="text-muted">Branch ID: {{ branchId }} (enabled:false by default until reviewed)</span>
+        </li>
+        {%- endfor %}
+      </ul>
+    </section>
+    {%- else -%}
+    <section class="mb-5 border-top pt-3">
+      <h2>Practice locations</h2>
+      <p class="text-muted small">No branch information recorded. Contact the clinic for practice locations.</p>
+    </section>
+    {%- endif -%}
+
+    <section class="mb-5 border-top pt-3">
+      <h2>Book an appointment with {{ doctor.name }}</h2>
+      {% include "partials/contactus-form-cfworker.liquid" %}
+    </section>
+  </div>
+</article>

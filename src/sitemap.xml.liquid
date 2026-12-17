@@ -35,6 +35,11 @@ eleventyExcludeFromCollections: true
   {%- assign urls = urls | push: loc.url -%}
 {%- endfor -%}
 
+{%- comment -%} Add enabled doctor profile pages {%- endcomment -%}
+{%- for dr in collections.allDoctors -%}
+  {%- assign urls = urls | push: dr.url -%}
+{%- endfor -%}
+
 {%- comment -%} Deduplicate URLs {%- endcomment -%}
 {%- assign urls = urls | uniq -%}
 
