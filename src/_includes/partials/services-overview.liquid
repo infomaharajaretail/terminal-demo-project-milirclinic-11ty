@@ -14,7 +14,7 @@
           {%- for cat in dept.categories %}
           {%- assign catServices = services | published | where: "category", cat.slug %}
           {%- if catServices.size > 0 %}
-          <h4 class="dept-panel__category">{{ cat.name }}</h4>
+          <h4 class="dept-panel__category">{{ cat.name }} {%- if catServices.size == 1 %}<span class="text-muted small">( 1 service )</span>{%- else %}<span class="text-muted small">( {{ catServices.size }} services )</span>{%- endif %}</h4>
           <ul class="dept-panel__list">
             {%- for svc in catServices %}
             <li><a href="/pages/{{ svc.slug }}/">{{ svc.name }}</a></li>
