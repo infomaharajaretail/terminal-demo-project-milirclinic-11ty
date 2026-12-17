@@ -1,1 +1,50 @@
-[]
+[
+  {
+    "id": "gallery-1",
+    "enabled": false,
+    "title": "PLACEHOLDER — replace with an approved genuine clinic photograph",
+    "description": "PLACEHOLDER — replace with an approved genuine clinic photograph.",
+    "image": null,
+    "imageAlt": null,
+    "imageWidth": null,
+    "imageHeight": null,
+    "imageLoading": "lazy",
+    "category": "clinic",
+    "displayOrder": 1,
+    "caption": null,
+    "noindex": false,
+    "_note": "PLACEHOLDER — Use genuine clinic images only when available and approved. Do not invent clinic photographs."
+  },
+  {
+    "id": "gallery-2",
+    "enabled": false,
+    "title": "PLACEHOLDER — replace with an approved genuine clinic photograph",
+    "description": "PLACEHOLDER — replace with an approved genuine clinic photograph.",
+    "image": null,
+    "imageAlt": null,
+    "imageWidth": null,
+    "imageHeight": null,
+    "imageLoading": "lazy",
+    "category": "clinic",
+    "displayOrder": 2,
+    "caption": null,
+    "noindex": false,
+    "_note": "PLACEHOLDER — Use genuine clinic images only when available and approved. Do not invent clinic photographs."
+  },
+  {
+    "id": "gallery-3",
+    "enabled": false,
+    "title": "PLACEHOLDER — replace with an approved genuine clinic photograph",
+    "description": "PLACEHOLDER — replace with an approved genuine clinic photograph.",
+    "image": null,
+    "imageAlt": null,
+    "imageWidth": null,
+    "imageHeight": null,
+    "imageLoading": "lazy",
+    "category": "clinic",
+    "displayOrder": 3,
+    "caption": null,
+    "noindex": false,
+    "_note": "PLACEHOLDER — Use genuine clinic images only when available and approved. Do not invent clinic photographs."
+  }
+]

@@ -27,7 +27,7 @@ URL: {{ site.url }}/pages/seo/services/{{ d.slug }}/
 A: {{ f.a | tokens: site }}
 
 {% endfor %}
-{%- assign deptServices = services | where: "department", d.slug -%}
+{%- assign deptServices = services | published | where: "department", d.slug -%}
 {%- for s in deptServices %}
 ## {{ s.name }}
 URL: {{ site.url }}/pages/{{ s.slug }}/

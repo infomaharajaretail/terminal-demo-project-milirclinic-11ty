@@ -1,1 +1,47 @@
-[]
+[
+  {
+    "id": "testimonial-1",
+    "enabled": false,
+    "name": "PLACEHOLDER — replace with an approved genuine testimonial",
+    "rating": null,
+    "location": null,
+    "text": "PLACEHOLDER — replace with an approved genuine testimonial.",
+    "image": null,
+    "imageAlt": null,
+    "date": null,
+    "approved": false,
+    "displayOrder": 1,
+    "noindex": false,
+    "_note": "PLACEHOLDER — Do not publish invented reviews as real customer experiences. Do not invent patient names, ratings, medical outcomes or quotations."
+  },
+  {
+    "id": "testimonial-2",
+    "enabled": false,
+    "name": "PLACEHOLDER — replace with an approved genuine testimonial",
+    "rating": null,
+    "location": null,
+    "text": "PLACEHOLDER — replace with an approved genuine testimonial.",
+    "image": null,
+    "imageAlt": null,
+    "date": null,
+    "approved": false,
+    "displayOrder": 2,
+    "noindex": false,
+    "_note": "PLACEHOLDER — Do not publish invented reviews as real customer experiences. Do not invent patient names, ratings, medical outcomes or quotations."
+  },
+  {
+    "id": "testimonial-3",
+    "enabled": false,
+    "name": "PLACEHOLDER — replace with an approved genuine testimonial",
+    "rating": null,
+    "location": null,
+    "text": "PLACEHOLDER — replace with an approved genuine testimonial.",
+    "image": null,
+    "imageAlt": null,
+    "date": null,
+    "approved": false,
+    "displayOrder": 3,
+    "noindex": false,
+    "_note": "PLACEHOLDER — Do not publish invented reviews as real customer experiences. Do not invent patient names, ratings, medical outcomes or quotations."
+  }
+]

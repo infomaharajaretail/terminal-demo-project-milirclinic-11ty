@@ -33,7 +33,8 @@
       "chemical-peels",
       "laser-treatments",
       "hair-related-treatments"
-    ]
+    ],
+    "enabled": true
   },
   {
     "slug": "mouth-ulcer-not-healing",
@@ -70,7 +71,8 @@
       "histopathological-reports",
       "digital-x-rays"
     ],
-    "seoTitle": "Mouth Ulcer Not Healing? When to Get It Checked"
+    "seoTitle": "Mouth Ulcer Not Healing? When to Get It Checked",
+    "enabled": true
   },
   {
     "slug": "dental-implant-questions",
@@ -106,7 +108,8 @@
       "dental-implants",
       "digital-x-rays",
       "dentures"
-    ]
+    ],
+    "enabled": true
   },
   {
     "slug": "laser-hair-reduction-guide",
@@ -143,6 +146,7 @@
       "laser-treatments",
       "pico-laser"
     ],
-    "seoTitle": "Laser Hair Reduction: Before Your First Session"
+    "seoTitle": "Laser Hair Reduction: Before Your First Session",
+    "enabled": true
   }
 ]

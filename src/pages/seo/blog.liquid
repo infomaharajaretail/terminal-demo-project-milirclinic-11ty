@@ -40,7 +40,7 @@ eleventyComputed:
           <h2 id="related-heading">Related treatments</h2>
           <ul class="side-links">
             {%- for slug in post.related %}
-            {%- assign rel = services | where: "slug", slug | first %}
+            {%- assign rel = services | published | where: "slug", slug | first %}
             <li><a href="/pages/{{ rel.slug }}/">{{ rel.name }}</a><span>{{ rel.summary }}</span></li>
             {%- endfor %}
           </ul>

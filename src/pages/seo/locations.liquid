@@ -2,7 +2,7 @@
 layout: layouts/base.liquid
 pageType: location
 pagination:
-  data: locations
+  data: enabledLocations
   size: 1
   alias: location
 permalink: "pages/seo/location/{{ location.slug }}/index.html"
@@ -11,7 +11,8 @@ eleventyComputed:
   description: "{{ location.metaDescription }}"
 ---
 {%- comment -%}
-  Generated ONLY when src/_data/locations.json has entries (empty for Milir: the clinic's town/city was not supplied).
+  Generated ONLY for enabled locations from locations.json. Disabled locations (enabled: false)
+  are excluded from the enabledLocations data file and never generate public pages.
   locations.json item: { "slug": "town-name", "name": "Town name", "title": "...", "metaDescription": "...", "intro": "..." }
 {%- endcomment -%}
 {% include "partials/breadcrumbs.liquid" %}

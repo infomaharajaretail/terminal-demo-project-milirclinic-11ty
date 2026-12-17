@@ -45,7 +45,7 @@ eleventyComputed:
     <section aria-labelledby="dept-services-heading" class="content-block">
       <h2 id="dept-services-heading">Services in {{ department.shortName }}</h2>
       {%- for cat in department.categories %}
-      {%- assign catServices = services | where: "category", cat.slug %}
+      {%- assign catServices = services | published | where: "category", cat.slug %}
       {%- if catServices.size > 0 %}
       <h3 class="h5 mt-4"><i class="bi {{ cat.icon }} me-1" aria-hidden="true"></i>{{ cat.name }}</h3>
       <div class="row g-3 g-md-4 treatments-section-inline">

@@ -32,7 +32,7 @@
 {%- for d in departments -%}{%- unless forloop.first -%},{%- endunless -%}
 {"name":{{ d.name | jsonString }},"shortName":{{ d.shortName | jsonString }},"icon":{{ d.icon | jsonString }},"url":{{ "/pages/seo/services/" | append: d.slug | append: "/" | jsonString }},"categories":[
 {%- for c in d.categories -%}{%- unless forloop.first -%},{%- endunless -%}
-{%- assign catServices = services | where: "category", c.slug -%}
+{%- assign catServices = services | published | where: "category", c.slug -%}
 {"name":{{ c.name | jsonString }},"icon":{{ c.icon | jsonString }},"services":[
 {%- for s in catServices -%}{%- unless forloop.first -%},{%- endunless -%}{"name":{{ s.name | jsonString }},"icon":{{ s.icon | jsonString }},"url":{{ "/pages/" | append: s.slug | append: "/" | jsonString }}}{%- endfor -%}
 ]}

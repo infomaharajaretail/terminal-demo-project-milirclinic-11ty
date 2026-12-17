@@ -9,7 +9,7 @@
     <div class="treatment-group mb-5">
       <h3 class="treatment-group__title"><i class="bi {{ dept.icon }} me-2" aria-hidden="true"></i><a href="/pages/seo/services/{{ dept.slug }}/">{{ dept.name }}</a></h3>
       {%- for cat in dept.categories %}
-      {%- assign catServices = services | where: "category", cat.slug %}
+      {%- assign catServices = services | published | where: "category", cat.slug %}
       {%- if catServices.size > 0 %}
       <h4 class="treatment-group__category">{{ cat.name }}</h4>
       <div class="row g-3 g-md-4 mb-4">

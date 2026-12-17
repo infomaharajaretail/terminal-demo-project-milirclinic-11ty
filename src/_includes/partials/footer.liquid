@@ -47,7 +47,9 @@
     <hr class="footer-rule">
     <div class="text-center mb-3 social-icons">
       {%- for s in site.social %}
+      {%- if s.url %}
       <a href="{{ s.url }}" target="_blank" rel="noopener noreferrer me" class="text-white fs-3 me-3" aria-label="{{ site.shortName | escape }} on {{ s.name | escape }}"><i class="bi {{ s.icon }}" aria-hidden="true"></i></a>
+      {%- endif %}
       {%- endfor %}
     </div>
     {%- endif %}

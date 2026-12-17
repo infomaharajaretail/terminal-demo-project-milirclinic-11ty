@@ -96,6 +96,14 @@ module.exports = function (eleventyConfig) {
       .replace(/\u2029/g, "\\u2029");
   });
 
+  // ---------- Filter: published (centralized visibility control) ----------
+  // Removes items whose `enabled` is false. Used by templates for cards, listings,
+  // footer links, related treatments and chatbot recommendations so there is a
+  // single, consistent enabled/disabled check across the whole site.
+  eleventyConfig.addFilter("published", function (arr) {
+    return (arr || []).filter((item) => item.enabled !== false);
+  });
+
   // ---------- Filter: uniqueUrls (unchanged behaviour from Client A) ----------
   eleventyConfig.addFilter("uniqueUrls", function (urls) {
     const seen = new Set();
@@ -108,17 +116,27 @@ module.exports = function (eleventyConfig) {
 
   // ---------- Collections derived from JSON (used by llms.txt, llms-full.txt, internal linking) ----------
   // URL patterns here MUST match the permalinks of the paginated templates in src/pages/.
+  // Every collection respects the `enabled` publishing control: disabled items are excluded
+  // from public listings, generated pages, sitemap.xml and llms.txt.
   eleventyConfig.addCollection("allServices", () =>
-    readData("services.json", []).map((s) => ({ url: `/pages/${s.slug}/`, data: s }))
+    readData("services.json", [])
+      .filter((s) => s.enabled !== false)
+      .map((s) => ({ url: `/pages/${s.slug}/`, data: s }))
   );
   eleventyConfig.addCollection("allDepartments", () =>
-    readData("departments.json", []).map((d) => ({ url: `/pages/seo/services/${d.slug}/`, data: d }))
+    readData("departments.json", [])
+      .filter((d) => d.enabled !== false)
+      .map((d) => ({ url: `/pages/seo/services/${d.slug}/`, data: d }))
   );
   eleventyConfig.addCollection("allGuides", () =>
-    readData("blog.json", []).map((b) => ({ url: `/pages/seo/blog/${b.slug}/`, data: b }))
+    readData("blog.json", [])
+      .filter((b) => b.enabled !== false)
+      .map((b) => ({ url: `/pages/seo/blog/${b.slug}/`, data: b }))
   );
   eleventyConfig.addCollection("allLocations", () =>
-    readData("locations.json", []).map((l) => ({ url: `/pages/seo/location/${l.slug}/`, data: l }))
+    readData("locations.json", [])
+      .filter((l) => l.enabled !== false)
+      .map((l) => ({ url: `/pages/seo/location/${l.slug}/`, data: l }))
   );
 
   return {

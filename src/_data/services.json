@@ -43,7 +43,15 @@
       "microneedling",
       "hydrafacial",
       "laser-treatments"
-    ]
+    ],
+    "enabled": true,
+    "id": "chemical-peels",
+    "specialty": "Dermatology",
+    "image": "images/treatments/chemical-peeling.webp",
+    "imageAlt": "Chemical Peels at MILIR Skin & Dental Care",
+    "imageWidth": 900,
+    "imageHeight": 500,
+    "imageLoading": "eager"
   },
   {
     "slug": "laser-treatments",
@@ -89,7 +97,15 @@
       "laser-hair-reduction",
       "pico-laser",
       "q-switched-laser"
-    ]
+    ],
+    "enabled": true,
+    "id": "laser-treatments",
+    "specialty": "Dermatology",
+    "image": "images/treatments/laser-hair-removal.webp",
+    "imageAlt": "Laser Treatments at MILIR Skin & Dental Care",
+    "imageWidth": 900,
+    "imageHeight": 500,
+    "imageLoading": "eager"
   },
   {
     "slug": "laser-hair-reduction",
@@ -134,7 +150,15 @@
       "laser-treatments",
       "pico-laser",
       "tattoo-removal"
-    ]
+    ],
+    "enabled": true,
+    "id": "laser-hair-reduction",
+    "specialty": "Dermatology",
+    "image": "images/treatments/laser-hair-removal.webp",
+    "imageAlt": "Laser Hair Reduction at MILIR Skin & Dental Care",
+    "imageWidth": 900,
+    "imageHeight": 500,
+    "imageLoading": "eager"
   },
   {
     "slug": "botox",
@@ -179,7 +203,15 @@
       "dermal-fillers",
       "skin-boosters",
       "thread-treatments"
-    ]
+    ],
+    "enabled": true,
+    "id": "botox",
+    "specialty": "Dermatology",
+    "image": "images/treatments/hydrafacial.webp",
+    "imageAlt": "Botox at MILIR Skin & Dental Care",
+    "imageWidth": 900,
+    "imageHeight": 500,
+    "imageLoading": "eager"
   },
   {
     "slug": "pico-laser",
@@ -224,7 +256,15 @@
       "q-switched-laser",
       "tattoo-removal",
       "chemical-peels"
-    ]
+    ],
+    "enabled": true,
+    "id": "pico-laser",
+    "specialty": "Dermatology",
+    "image": "images/treatments/pico-laser-carbon-peel.webp",
+    "imageAlt": "Pico Laser at MILIR Skin & Dental Care",
+    "imageWidth": 900,
+    "imageHeight": 500,
+    "imageLoading": "eager"
   },
   {
     "slug": "q-switched-laser",
@@ -269,7 +309,15 @@
       "pico-laser",
       "tattoo-removal",
       "mole-removal"
-    ]
+    ],
+    "enabled": true,
+    "id": "q-switched-laser",
+    "specialty": "Dermatology",
+    "image": "images/treatments/tattoo-mole-removal.webp",
+    "imageAlt": "Q-Switched Laser at MILIR Skin & Dental Care",
+    "imageWidth": 900,
+    "imageHeight": 500,
+    "imageLoading": "eager"
   },
   {
     "slug": "dermal-fillers",
@@ -314,7 +362,15 @@
       "botox",
       "skin-boosters",
       "thread-treatments"
-    ]
+    ],
+    "enabled": true,
+    "id": "dermal-fillers",
+    "specialty": "Dermatology",
+    "image": "images/treatments/microneedling.webp",
+    "imageAlt": "Dermal Fillers at MILIR Skin & Dental Care",
+    "imageWidth": 900,
+    "imageHeight": 500,
+    "imageLoading": "eager"
   },
   {
     "slug": "skin-boosters",
@@ -359,7 +415,15 @@
       "dermal-fillers",
       "microneedling",
       "exosome-treatments"
-    ]
+    ],
+    "enabled": true,
+    "id": "skin-boosters",
+    "specialty": "Dermatology",
+    "image": "images/treatments/gfc-hair-therapy.webp",
+    "imageAlt": "Skin Boosters at MILIR Skin & Dental Care",
+    "imageWidth": 900,
+    "imageHeight": 500,
+    "imageLoading": "eager"
   },
   {
     "slug": "exosome-treatments",
@@ -404,7 +468,15 @@
       "microneedling",
       "skin-boosters",
       "hair-boosters"
-    ]
+    ],
+    "enabled": true,
+    "id": "exosome-treatments",
+    "specialty": "Dermatology",
+    "image": "images/treatments/prp-hair-treatment.webp",
+    "imageAlt": "Exosome Treatments at MILIR Skin & Dental Care",
+    "imageWidth": 900,
+    "imageHeight": 500,
+    "imageLoading": "eager"
   },
   {
     "slug": "mole-removal",
@@ -449,7 +521,15 @@
       "histopathological-reports",
       "q-switched-laser",
       "laser-treatments"
-    ]
+    ],
+    "enabled": true,
+    "id": "mole-removal",
+    "specialty": "Dermatology",
+    "image": "images/treatments/tattoo-mole-removal.webp",
+    "imageAlt": "Mole Removal at MILIR Skin & Dental Care",
+    "imageWidth": 900,
+    "imageHeight": 500,
+    "imageLoading": "eager"
   },
   {
     "slug": "tattoo-removal",
@@ -493,7 +573,15 @@
       "q-switched-laser",
       "pico-laser",
       "laser-treatments"
-    ]
+    ],
+    "enabled": true,
+    "id": "tattoo-removal",
+    "specialty": "Dermatology",
+    "image": "images/treatments/tattoo-mole-removal.webp",
+    "imageAlt": "Tattoo Removal at MILIR Skin & Dental Care",
+    "imageWidth": 900,
+    "imageHeight": 500,
+    "imageLoading": "eager"
   },
   {
     "slug": "hydrafacial",
@@ -538,7 +626,15 @@
       "chemical-peels",
       "microneedling",
       "skin-boosters"
-    ]
+    ],
+    "enabled": true,
+    "id": "hydrafacial",
+    "specialty": "Dermatology",
+    "image": "images/treatments/hydrafacial.webp",
+    "imageAlt": "HydraFacial at MILIR Skin & Dental Care",
+    "imageWidth": 900,
+    "imageHeight": 500,
+    "imageLoading": "eager"
   },
   {
     "slug": "microneedling",
@@ -583,7 +679,15 @@
       "exosome-treatments",
       "chemical-peels",
       "skin-boosters"
-    ]
+    ],
+    "enabled": true,
+    "id": "microneedling",
+    "specialty": "Dermatology",
+    "image": "images/treatments/microneedling.webp",
+    "imageAlt": "Microneedling at MILIR Skin & Dental Care",
+    "imageWidth": 900,
+    "imageHeight": 500,
+    "imageLoading": "eager"
   },
   {
     "slug": "prp-gfc-hair-treatment",
@@ -627,7 +731,15 @@
       "hair-boosters",
       "hair-related-treatments",
       "exosome-treatments"
-    ]
+    ],
+    "enabled": true,
+    "id": "prp-gfc-treatment",
+    "specialty": "Dermatology",
+    "image": "images/treatments/prp-hair-treatment.webp",
+    "imageAlt": "PRP / GFC Treatment at MILIR Skin & Dental Care",
+    "imageWidth": 900,
+    "imageHeight": 500,
+    "imageLoading": "eager"
   },
   {
     "slug": "hair-boosters",
@@ -672,7 +784,15 @@
       "prp-gfc-hair-treatment",
       "hair-related-treatments",
       "exosome-treatments"
-    ]
+    ],
+    "enabled": true,
+    "id": "hair-boosters",
+    "specialty": "Dermatology",
+    "image": "images/treatments/gfc-hair-therapy.webp",
+    "imageAlt": "Hair Boosters at MILIR Skin & Dental Care",
+    "imageWidth": 900,
+    "imageHeight": 500,
+    "imageLoading": "eager"
   },
   {
     "slug": "hair-related-treatments",
@@ -717,7 +837,15 @@
       "prp-gfc-hair-treatment",
       "hair-boosters",
       "exosome-treatments"
-    ]
+    ],
+    "enabled": true,
+    "id": "hair-related-treatments",
+    "specialty": "Dermatology",
+    "image": "images/treatments/prp-hair-treatment.webp",
+    "imageAlt": "Hair-related Treatments at MILIR Skin & Dental Care",
+    "imageWidth": 900,
+    "imageHeight": 500,
+    "imageLoading": "eager"
   },
   {
     "slug": "thread-treatments",
@@ -761,7 +889,15 @@
       "dermal-fillers",
       "botox",
       "skin-boosters"
-    ]
+    ],
+    "enabled": true,
+    "id": "thread-treatments",
+    "specialty": "Dermatology",
+    "image": "images/treatments/microneedling.webp",
+    "imageAlt": "Thread Treatments at MILIR Skin & Dental Care",
+    "imageWidth": 900,
+    "imageHeight": 500,
+    "imageLoading": "eager"
   },
   {
     "slug": "root-canal-treatment",
@@ -806,7 +942,10 @@
       "dental-crowns",
       "digital-x-rays",
       "dental-implants"
-    ]
+    ],
+    "enabled": true,
+    "id": "root-canal-treatment",
+    "specialty": "Dentistry"
   },
   {
     "slug": "full-mouth-rehabilitation",
@@ -851,7 +990,10 @@
       "dental-implants",
       "dental-crowns",
       "dentures"
-    ]
+    ],
+    "enabled": true,
+    "id": "full-mouth-rehabilitation",
+    "specialty": "Dentistry"
   },
   {
     "slug": "dental-implants",
@@ -896,7 +1038,10 @@
       "digital-x-rays",
       "dental-crowns",
       "dentures"
-    ]
+    ],
+    "enabled": true,
+    "id": "dental-implants",
+    "specialty": "Dentistry"
   },
   {
     "slug": "cosmetic-dentistry",
@@ -941,7 +1086,10 @@
       "veneers",
       "orthodontic-aligners",
       "teeth-jewellery"
-    ]
+    ],
+    "enabled": true,
+    "id": "cosmetic-dentistry",
+    "specialty": "Dentistry"
   },
   {
     "slug": "teeth-jewellery",
@@ -985,7 +1133,10 @@
       "cosmetic-dentistry",
       "veneers",
       "orthodontic-aligners"
-    ]
+    ],
+    "enabled": true,
+    "id": "teeth-jewellery",
+    "specialty": "Dentistry"
   },
   {
     "slug": "veneers",
@@ -1030,7 +1181,10 @@
       "dental-crowns",
       "cosmetic-dentistry",
       "orthodontic-aligners"
-    ]
+    ],
+    "enabled": true,
+    "id": "veneers",
+    "specialty": "Dentistry"
   },
   {
     "slug": "dental-crowns",
@@ -1075,7 +1229,10 @@
       "root-canal-treatment",
       "veneers",
       "dental-implants"
-    ]
+    ],
+    "enabled": true,
+    "id": "dental-crowns",
+    "specialty": "Dentistry"
   },
   {
     "slug": "dentures",
@@ -1120,7 +1277,10 @@
       "dental-implants",
       "full-mouth-rehabilitation",
       "dental-crowns"
-    ]
+    ],
+    "enabled": true,
+    "id": "dentures",
+    "specialty": "Dentistry"
   },
   {
     "slug": "gum-surgeries",
@@ -1165,7 +1325,10 @@
       "digital-x-rays",
       "dental-implants",
       "full-mouth-rehabilitation"
-    ]
+    ],
+    "enabled": true,
+    "id": "gum-surgeries",
+    "specialty": "Dentistry"
   },
   {
     "slug": "pediatric-dental-procedures",
@@ -1210,7 +1373,10 @@
       "digital-x-rays",
       "dental-crowns",
       "cosmetic-dentistry"
-    ]
+    ],
+    "enabled": true,
+    "id": "pediatric-dental-procedures",
+    "specialty": "Dentistry"
   },
   {
     "slug": "biopsies",
@@ -1255,7 +1421,10 @@
       "histopathological-reports",
       "digital-x-rays",
       "impacted-tooth-procedures"
-    ]
+    ],
+    "enabled": true,
+    "id": "biopsies",
+    "specialty": "Oral Pathology"
   },
   {
     "slug": "histopathological-reports",
@@ -1300,7 +1469,10 @@
       "biopsies",
       "mole-removal",
       "impacted-tooth-procedures"
-    ]
+    ],
+    "enabled": true,
+    "id": "histopathological-reports",
+    "specialty": "Oral Pathology"
   },
   {
     "slug": "impacted-tooth-procedures",
@@ -1345,7 +1517,10 @@
       "digital-x-rays",
       "jaw-fracture-management",
       "biopsies"
-    ]
+    ],
+    "enabled": true,
+    "id": "impacted-tooth-procedures",
+    "specialty": "Dentistry"
   },
   {
     "slug": "jaw-fracture-management",
@@ -1390,7 +1565,10 @@
       "digital-x-rays",
       "impacted-tooth-procedures",
       "biopsies"
-    ]
+    ],
+    "enabled": true,
+    "id": "jaw-fracture-management",
+    "specialty": "Oral Pathology"
   },
   {
     "slug": "digital-x-rays",
@@ -1435,7 +1613,10 @@
       "root-canal-treatment",
       "dental-implants",
       "impacted-tooth-procedures"
-    ]
+    ],
+    "enabled": true,
+    "id": "digital-x-rays",
+    "specialty": "Dentistry"
   },
   {
     "slug": "orthodontic-aligners",
@@ -1480,6 +1661,9 @@
       "cosmetic-dentistry",
       "veneers",
       "dental-crowns"
-    ]
+    ],
+    "enabled": true,
+    "id": "orthodontic-aligners",
+    "specialty": "Dentistry"
   }
 ]

@@ -1,5 +1,7 @@
 [
   {
+    "id": "dept-dermatology-skin-cosmetology",
+    "enabled": true,
     "slug": "dermatology-skin-cosmetology",
     "name": "Dermatology, Skin & Cosmetology",
     "shortName": "Dermatology & Skin",
@@ -52,6 +54,8 @@
     ]
   },
   {
+    "id": "dept-dental-care-oral-pathology",
+    "enabled": true,
     "slug": "dental-care-oral-pathology",
     "name": "Dental Care & Oral Pathology",
     "shortName": "Dental & Oral Pathology",

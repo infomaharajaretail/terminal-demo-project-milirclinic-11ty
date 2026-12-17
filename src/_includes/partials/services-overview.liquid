@@ -12,7 +12,7 @@
           <h3 class="dept-panel__title"><i class="bi {{ dept.icon }} me-2" aria-hidden="true"></i>{{ dept.name }}</h3>
           <p class="dept-panel__blurb">{{ dept.blurb | tokens: site }}</p>
           {%- for cat in dept.categories %}
-          {%- assign catServices = services | where: "category", cat.slug %}
+          {%- assign catServices = services | published | where: "category", cat.slug %}
           {%- if catServices.size > 0 %}
           <h4 class="dept-panel__category">{{ cat.name }}</h4>
           <ul class="dept-panel__list">

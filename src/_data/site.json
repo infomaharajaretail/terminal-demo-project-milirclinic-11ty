@@ -11,6 +11,8 @@
     "Dental Care"
   ],
   "url": "https://milirclinic.com",
+  "year": null,
+  "gstn": null,
   "assetBase": "/",
   "language": "en",
   "locale": "en_IN",
@@ -38,6 +40,10 @@
     "country": null,
     "directionsUrl": null,
     "mapEmbedUrl": null,
+    "googleMapLink": null,
+    "googleDirectionLink": null,
+    "latitude": null,
+    "longitude": null,
     "hours": [],
     "hoursNote": "Consultation timings are not listed online. Please call or WhatsApp the clinic to confirm availability before visiting."
   },
@@ -64,7 +70,11 @@
     },
     "logoPng": "icon-512.png"
   },
-  "social": [],
+  "social": [
+    { "name": "Facebook", "url": null, "icon": "bi-facebook" },
+    { "name": "Instagram", "url": null, "icon": "bi-instagram" },
+    { "name": "YouTube", "url": null, "icon": "bi-youtube" }
+  ],
   "seo": {
     "homeTitle": "MILIR Skin & Dental Care – Dermatology & Dental Clinic",
     "titleSuffix": "Milir Care",

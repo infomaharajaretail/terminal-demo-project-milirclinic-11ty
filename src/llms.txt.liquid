@@ -26,14 +26,15 @@ eleventyExcludeFromCollections: true
 ## Services
 {% for d in departments -%}
 ### {{ d.name }}
-{% assign deptServices = services | where: "department", d.slug -%}
+{% assign deptServices = services | published | where: "department", d.slug -%}
 {% for s in deptServices -%}
 - [{{ s.name }}]({{ site.url }}/pages/{{ s.slug }}/): {{ s.summary }}
 {% endfor %}
 {% endfor -%}
-{% if blog.size > 0 -%}
+{% assign publishedBlog = blog | published -%}
+{% if publishedBlog.size > 0 -%}
 ## Health guides
-{% for g in blog -%}
+{% for g in publishedBlog -%}
 - [{{ g.title }}]({{ site.url }}/pages/seo/blog/{{ g.slug }}/): {{ g.metaDescription }}
 {% endfor %}
 {% endif -%}

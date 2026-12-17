@@ -1,5 +1,7 @@
 [
   {
+    "id": "dr-saranya",
+    "enabled": true,
     "slug": "dr-saranya",
     "name": "Dr. Saranya",
     "initials": "DS",
@@ -15,6 +17,8 @@
     "bio": "Dr. Saranya is a dermatologist (MBBS, DDVL) with 14 years of experience, associated with the Dermatology, Skin & Cosmetology department at {name}."
   },
   {
+    "id": "dr-hariganesh",
+    "enabled": true,
     "slug": "dr-hariganesh",
     "name": "Dr. Hariganesh",
     "initials": "DH",

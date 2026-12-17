@@ -7,7 +7,7 @@
       <h3 class="h4"><a href="/pages/seo/services/{{ dept.slug }}/">{{ dept.name }}</a></h3>
       <p>{{ dept.intro | tokens: site }}</p>
       <p class="mb-0"><strong>Services:</strong>
-        {%- assign deptServices = services | where: "department", dept.slug %}
+        {%- assign deptServices = services | published | where: "department", dept.slug %}
         {%- for svc in deptServices %}
         <a href="/pages/{{ svc.slug }}/">{{ svc.name }}</a>{% unless forloop.last %} · {% endunless %}
         {%- endfor %}

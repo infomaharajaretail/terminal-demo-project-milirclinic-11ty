@@ -35,7 +35,7 @@
 ,"hasOfferCatalog":{"@type":"OfferCatalog","name":{{ "Services" | jsonString }},"itemListElement":[
 {%- for d in departments -%}{%- unless forloop.first -%},{%- endunless -%}
 {"@type":"OfferCatalog","name":{{ d.name | jsonString }},"url":{{ site.url | append: "/pages/seo/services/" | append: d.slug | append: "/" | jsonString }},"itemListElement":[
-{%- assign deptServices = services | where: "department", d.slug -%}
+{%- assign deptServices = services | published | where: "department", d.slug -%}
 {%- for s in deptServices -%}{%- unless forloop.first -%},{%- endunless -%}{"@type":"Offer","itemOffered":{"@type":"Service","name":{{ s.name | jsonString }},"url":{{ site.url | append: "/pages/" | append: s.slug | append: "/" | jsonString }}}}{%- endfor -%}
 ]}
 {%- endfor -%}
@@ -62,7 +62,7 @@
 ,{"@type":"Service","@id":{{ pageAbs | append: "#service" | jsonString }},"name":{{ service.name | jsonString }},"serviceType":{{ service.name | jsonString }},"description":{{ service.answer | tokens: site | jsonString }},"url":{{ pageAbs | jsonString }},"category":{{ serviceDept.name | jsonString }},"provider":{"@id":{{ clinicId | jsonString }}}}
 {%- endif -%}
 {%- if pageType == "department" -%}
-{%- assign deptServices = services | where: "department", department.slug -%}
+{%- assign deptServices = services | published | where: "department", department.slug -%}
 ,{"@type":"ItemList","@id":{{ pageAbs | append: "#services" | jsonString }},"name":{{ department.name | append: " services" | jsonString }},"numberOfItems":{{ deptServices.size }},"itemListElement":[
 {%- for s in deptServices -%}{%- unless forloop.first -%},{%- endunless -%}{"@type":"ListItem","position":{{ forloop.index }},"name":{{ s.name | jsonString }},"url":{{ site.url | append: "/pages/" | append: s.slug | append: "/" | jsonString }}}{%- endfor -%}
 ]}

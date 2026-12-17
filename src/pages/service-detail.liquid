@@ -2,7 +2,7 @@
 layout: layouts/base.liquid
 pageType: service
 pagination:
-  data: services
+  data: enabledServices
   size: 1
   alias: service
 permalink: "pages/{{ service.slug }}/index.html"
@@ -11,8 +11,10 @@ eleventyComputed:
   description: "{{ service.metaDescription }}"
 ---
 {%- comment -%}
-  ONE template -> one page per entry in src/_data/services.json (URL: /pages/<slug>/).
-  Title, description, H1, body, FAQs, related links and JSON-LD all come from that entry.
+  ONE template -> one page per entry in collections.allServices (enabled services only).
+  Disabled services (enabled: false) do not generate a page because they are excluded
+  from the allServices collection in .eleventy.js.
+  Title, description, H1, body, FAQs, related links, image and JSON-LD all come from that entry.
 {%- endcomment -%}
 {%- assign dept = departments | where: "slug", service.department | first -%}
 {%- assign cat = dept.categories | where: "slug", service.category | first -%}
@@ -20,6 +22,9 @@ eleventyComputed:
 <article class="service-detail page-content">
   <header class="service-hero">
     <div class="container">
+      {%- if service.image -%}
+      <img src="/{{ service.image }}" alt="{{ service.imageAlt | default: service.name }}" {%- if service.imageWidth -%}width="{{ service.imageWidth }}" {%- endif -%}{%- if service.imageHeight -%}height="{{ service.imageHeight }}" {%- endif -%}loading="{{ service.imageLoading | default: 'lazy' }}" class="service-hero__image" aria-hidden="{%- if not service.imageAlt -%}true{%- else -%}false{%- endif -%}">
+      {%- endif -%}
       <p class="service-hero__eyebrow"><i class="bi {{ service.icon }} me-1" aria-hidden="true"></i><a href="/pages/seo/services/{{ dept.slug }}/">{{ dept.name }}</a> · {{ cat.name }}</p>
       <h1>{{ service.name }}</h1>
       <p class="service-hero__answer">{{ service.answer | tokens: site }}</p>
@@ -84,7 +89,7 @@ eleventyComputed:
           <h2 class="side-card__title">Related treatments</h2>
           <ul class="side-links">
             {%- for slug in service.related %}
-            {%- assign rel = services | where: "slug", slug | first %}
+            {%- assign rel = services | published | where: "slug", slug | first %}
             <li><a href="/pages/{{ rel.slug }}/">{{ rel.name }}</a><span>{{ rel.summary }}</span></li>
             {%- endfor %}
           </ul>
