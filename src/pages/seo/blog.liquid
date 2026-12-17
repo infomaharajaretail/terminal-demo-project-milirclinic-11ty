@@ -10,6 +10,12 @@ permalink: "pages/seo/blog/{{ post.slug }}/index.html"
 eleventyComputed:
   title: "{{ post.seoTitle | default: post.title }}"
   description: "{{ post.metaDescription }}"
+  robots: "{% if post.noindex %}noindex, follow{% else %}{{ site.seo.robotsDefault }}{% endif %}"
+  canonical: "/pages/seo/blog/{{ post.slug }}/"
+  ogImage: "{{ site.branding.ogImage }}"
+  ogImageAlt: "{{ site.branding.ogImageAlt }}"
+  ogImageWidth: "{{ site.branding.ogImageWidth }}"
+  ogImageHeight: "{{ site.branding.ogImageHeight }}"
 ---
 {%- comment -%} One page per entry in src/_data/blog.json (URL: /pages/seo/blog/<slug>/). {%- endcomment -%}
 {%- assign dept = departments | where: "slug", post.department | first -%}

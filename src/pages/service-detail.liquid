@@ -9,6 +9,12 @@ permalink: "pages/{{ service.slug }}/index.html"
 eleventyComputed:
   title: "{{ service.seoTitle }}"
   description: "{{ service.metaDescription }}"
+  robots: "{% if service.noindex %}noindex, follow{% else %}{{ site.seo.robotsDefault }}{% endif %}"
+  canonical: "/pages/{{ service.slug }}/"
+  ogImage: "{{ service.image | default: site.branding.ogImage }}"
+  ogImageAlt: "{{ service.imageAlt | default: site.branding.ogImageAlt }}"
+  ogImageWidth: "{{ service.imageWidth | default: site.branding.ogImageWidth }}"
+  ogImageHeight: "{{ service.imageHeight | default: site.branding.ogImageHeight }}"
 ---
 {%- comment -%}
   ONE template -> one page per entry in collections.allServices (enabled services only).

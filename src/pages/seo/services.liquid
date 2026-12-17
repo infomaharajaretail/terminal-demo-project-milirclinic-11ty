@@ -9,6 +9,12 @@ permalink: "pages/seo/services/{{ department.slug }}/index.html"
 eleventyComputed:
   title: "{{ department.seoTitle }}"
   description: "{{ department.metaDescription }}"
+  robots: "{% if department.noindex %}noindex, follow{% else %}{{ site.seo.robotsDefault }}{% endif %}"
+  canonical: "/pages/seo/services/{{ department.slug }}/"
+  ogImage: "{{ site.branding.ogImage }}"
+  ogImageAlt: "{{ site.branding.ogImageAlt }}"
+  ogImageWidth: "{{ site.branding.ogImageWidth }}"
+  ogImageHeight: "{{ site.branding.ogImageHeight }}"
 ---
 {%- comment -%} One page per entry in src/_data/departments.json (URL: /pages/seo/services/<slug>/). {%- endcomment -%}
 {% include "partials/breadcrumbs.liquid" %}

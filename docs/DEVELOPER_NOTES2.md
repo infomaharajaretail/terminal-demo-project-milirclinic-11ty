@@ -280,3 +280,53 @@ Disabled/excluded content never appears.
 | llms.txt | MILIR template | MILIR content (replaced Jothi placeholder) |
 | Chatbot | Hardcoded flows | Config-driven + chatbot.js |
 | Appointment | Hardcoded client id | Data-driven from site.json |
+
+---
+
+## 15. Future Physical Branch Model
+
+This section documents a planned (not yet implemented) extension for managing physical clinic branches. No `branches.json` file or branch templates exist yet — this is documentation only.
+
+### Separate Data Source
+
+Physical branches must be kept separate from SEO service-area locations (`locations.json`). Service areas describe regions the clinic serves; branches are actual physical premises with addresses, phone numbers, and on-site doctors.
+
+Create `src/_data/branches.json` when needed. Each branch record:
+
+```json
+{
+  "id": "branch-kanchipuram-main",
+  "enabled": true,
+  "name": "MILIR Kanchipuram Main Clinic",
+  "address": "No. 84B, Kamarajar Street",
+  "city": "Kanchipuram",
+  "state": "Tamilnadu",
+  "pincode": "631502",
+  "latitude": 12.8333,
+  "longitude": 79.7000,
+  "phone": "+919361530160",
+  "googleMapLink": "https://www.google.com/maps/...",
+  "googleDirectionLink": "https://www.google.com/maps/search/?api=1&query=...",
+  "doctors": ["dr-saranya"],
+  "departments": ["dermatology-skin-cosmetology"],
+  "services": ["chemical-peels", "hydrafacial"],
+  "appointmentUrl": "/pages/appointment/"
+}
+```
+
+### Relationship Model
+
+- **`branches.json`** — branch records with `doctors[]`, `departments[]`, `services[]` as ID references (slugs/IDs from other JSON files). No data duplication.
+- **`doctors.json`** — can reference a branch ID via a `branchId` field (optional) when a doctor practices at a specific physical branch.
+- **`locations.json`** — remains SERVICE AREAS (SEO only). Never describes a physical branch. Never contains addresses, phone numbers, or doctor assignments that imply physical presence.
+
+### Page Generation
+
+When implemented, branch pages would be generated via Eleventy pagination over an `enabledBranches` collection (filtering by `enabled !== false`), analogous to `enabledServices` and `enabledLocations`.
+
+### Rules
+
+1. **Never infer a physical branch from a service-area entry.** A location in `locations.json` is an SEO service area, not a clinic branch.
+2. **Never duplicate branch information across doctors.** Use IDs/references to connect records.
+3. **Only publish verified physical branch information.** Placeholder or draft branches must have `enabled: false`.
+4. **Do not create `branches.json` or branch templates until an actual physical branch requirement exists.** Avoid building unnecessary complexity before it is justified.

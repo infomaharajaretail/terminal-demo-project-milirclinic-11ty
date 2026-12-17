@@ -195,7 +195,12 @@ Each location:
   "slug": "kanchipuram",
   "title": "Kanchipuram - Skin & Dental Care | MILIR",
   "description": "Dermatology, skin & cosmetology, oral pathology and dental care services in Kanchipuram, Tamil Nadu.",
-  "appointmentUrl": "/pages/appointment/"
+  "seoTitle": "Kanchipuram - MILIR Skin & Dental Care",
+  "seoDescription": "MILIR Skin & Dental Care serves the Kanchipuram area with dermatology, skin & cosmetology, dental care and oral pathology services.",
+  "contentStatus": "draft",
+  "noindex": false,
+  "appointmentUrl": "/pages/appointment/",
+  "_note": "PLACEHOLDER — SEO service area, not a physical clinic branch. Review content before enabling."
 }
 ```
 

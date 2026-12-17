@@ -25,6 +25,8 @@
 {%- if site.contact.pincode.size > 0 -%},"postalCode":{{ site.contact.pincode | jsonString }}{%- endif -%}
 {%- if site.contact.country.size > 0 -%},"addressCountry":{{ site.contact.country | jsonString }}{%- endif -%}
 }
+{%- if site.contact.latitude or site.contact.longitude -%},"geo":{"@type":"GeoCoordinates"{%- if site.contact.latitude -%},"latitude":{{ site.contact.latitude }}{%- endif -%}{%- if site.contact.longitude -%},"longitude":{{ site.contact.longitude }}{%- endif -%}}{%- endif -%}
+{%- if site.contact.googleMapLink.size > 0 -%},"hasMap":{{ site.contact.googleMapLink | jsonString }}{%- endif -%}
 {%- if site.contact.phone.size > 0 -%},"contactPoint":[{"@type":"ContactPoint","contactType":"appointments","telephone":{{ site.contact.phone | jsonString }}{%- if site.contact.email.size > 0 -%},"email":{{ site.contact.email | jsonString }}{%- endif -%},"availableLanguage":{{ site.language | jsonString }}}]{%- endif -%}
 ,"medicalSpecialty":[
 {%- assign firstSpec = true -%}
@@ -79,6 +81,15 @@
 ,{"@type":"FAQPage","@id":{{ pageAbs | append: "#faq" | jsonString }},"isPartOf":{"@id":{{ pageAbs | append: "#webpage" | jsonString }}},"mainEntity":[
 {%- for f in faqItems -%}{%- unless forloop.first -%},{%- endunless -%}{"@type":"Question","name":{{ f.q | tokens: site | jsonString }},"acceptedAnswer":{"@type":"Answer","text":{{ f.a | tokens: site | jsonString }}}}{%- endfor -%}
 ]}
+{%- endif -%}
+{%- comment -%}
+  LocationPage / ServiceArea schema for SEO service-area pages (/pages/seo/location/<slug>/).
+  This page is a SERVICE AREA, NOT a physical clinic location. It must NOT emit a
+  LocalBusiness with the location name/address. Pattern: WebPage with about = Service
+  (the clinic) and areaServed = Place (name only, no address), plus a distinguishing note.
+{%- endcomment -%}
+{%- if pageType == "location" -%}
+,{"@type":"WebPage","@id":{{ pageAbs | append: "#locationpage" | jsonString }},"url":{{ pageAbs | jsonString }},"name":{{ location.name | jsonString }},"description":{{ location.description | tokens: site | jsonString }},"isPartOf":{"@id":{{ websiteId | jsonString }}},"about":{"@type":"Service","@id":{{ clinicId | jsonString }}},"areaServed":{"@type":"Place","name":{{ location.name | jsonString }}}}
 {%- endif -%}
 ]}
 </script>

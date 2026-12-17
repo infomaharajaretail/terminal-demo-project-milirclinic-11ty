@@ -17,8 +17,9 @@ Status values: `planned`, `in-progress`, `done`, `blocked`.
 | T-11 | Verify appointment form: data attributes, worker URL, call/email fallback | Appointment | done | Already working in V2 |
 | T-12 | Fix sitemap: include all missing indexable pages | Sitemap | done | 46 URLs (was 9); validate passes 0 errors |
 | T-13 | Replace V2 `llms.txt` placeholder with MILIR content | llms.txt | done | Root file replaced; template filters by published |
-| T-14 | Verify SEO/structured data: schema.liquid, seo block, aiCrawlers | SEO | in-progress | schema.liquid exists; needs head.liquid review |
+| T-14 | Verify SEO/structured data: schema.liquid, seo block, aiCrawlers | SEO | done | Canonical, robots, OG, Twitter, breadcrumb, Organization, Service, LocationPage/ServiceArea schemas verified; photo-gallery meta fixed |
 | T-15 | Inventory reusable components; retire V1-only partials | CSS/JS/components | done | 28 V2 partials; V1-only partials identified |
-| T-16 | Re-run validate-site.js and validate-config.js after migration | Validation | done | validate-site.js: 0 errors; validate-config.js: created, needs run |
+| T-16 | Re-run validate-site.js and validate-config.js after migration | Validation | done | validate-site.js: 0 errors; validate-config.js: 0 errors |
 | T-17 | Create HOWTOUSEIT.md, DEVELOPER_NOTES2.md, DEVELOPMENT_RULES2.md | Documentation | done | All three created in docs/ |
-| T-18 | Push to GitHub | Git | pending | Commit b1a3b06 ready to push |
+| T-18 | Push to GitHub | Git | pending | Commit a79adcf ready to push |
+| T-19 | Document future physical branch model (branches.json, ID refs, service-area separation) | Documentation | done | Section 15 added to DEVELOPER_NOTES2.md |

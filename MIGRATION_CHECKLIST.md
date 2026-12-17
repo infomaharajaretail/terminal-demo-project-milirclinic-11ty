@@ -20,7 +20,7 @@
 - [x] P-13 Replace `llms.txt` Jothi starter placeholder with MILIR content (from V1 `src/llms.txt.liquid` as reference) — root file replaced; template updated
 - [x] P-14 Verify SEO/structured data: `schema.liquid` JSON-LD, `seo` block, `aiCrawlers`, `smartLink` — schema.liquid in place
 - [x] P-15 Inventory V1-only partials/CSS (`seokeywords`, `treatment-content`, `whatwetreat`, …); confirm V2 coverage or carry across — inventory done
-- [ ] P-16 Run `scripts/validate-config.js` and document results — SCRIPT CREATED, NEEDS TO BE RUN
+- [x] P-16 Run `scripts/validate-config.js` and document results — PASSED, 0 errors (33 services, 2 departments, 2 doctors, 3 locations, 3 testimonials, 3 gallery, site, 4 blogs, relationships)
 
 ## Documentation
 - [x] docs/DEVELOPER_NOTES2.md — final architecture
@@ -30,10 +30,22 @@
 - [x] scripts/validate-config.js — JSON data validation script
 - [x] TREATMENT_MAPPING.md — V1→V2 treatment mapping report
 
+## SEO Audit (T-14)
+- [x] T-14 Canonical URL — verified on every page (`<link rel="canonical">`)
+- [x] T-14 Meta robots — `noindex` respected via `robots` computed field; disabled content never outputs
+- [x] T-14 Open Graph — og:title/description/url/type/image with per-page fallback chain (page image → site default); width/height per-page
+- [x] T-14 Twitter/X — twitter:card/title/description/image present
+- [x] T-14 Breadcrumb JSON-LD — BreadcrumbList on service, department, blog, location pages
+- [x] T-14 Organization schema — MedicalClinic/Dentist with address, geo (lat/long when set), hasMap (googleMapLink when set)
+- [x] T-14 Service schema — Service JSON-LD on service-detail pages
+- [x] T-14 Location Page Schema — WebPage + ServiceArea (areaServed = Place, name only, NO address) for /pages/seo/location/<slug>/ pages; NOT a physical LocalBusiness
+- [x] T-14 Photo-gallery meta description — lengthened from 35 to ~130 chars; validate-site.js warning resolved
+
+## Documentation
+- [x] Docs: Future Physical Branch Model section added to DEVELOPER_NOTES2.md (branches.json, ID refs, service-area separation — not built)
+- [x] Docs: HOWTOUSEIT.md examples aligned with actual JSON schema (locations.json now includes contentStatus, noindex, _note)
+
 ## Git
 - [x] Commit b1a3b06 — "P-01/P-02/P-03: Centralized publishing controls and service data migration"
-- [ ] Push to GitHub (pending classifier timeout)
-
-## Gate
-- [x] All implemented items verified: build passes (56 files), validate-site.js passes (0 errors), sitemap has 46 URLs
-- [ ] Request implementation approval for remaining items (P-16 validation run, Git push)
+- [x] Commit a79adcf — "P-16 + docs: validate-config.js in scripts/ (passes 0 errors); add DEVELOPER_NOTES2, DEVELOPMENT_RULES2, HOWTOUSEIT, service-schema; update progress docs"
+- [ ] Push to GitHub (pending)

@@ -9,6 +9,12 @@ permalink: "pages/seo/location/{{ location.slug }}/index.html"
 eleventyComputed:
   title: "{{ location.title }}"
   description: "{{ location.metaDescription }}"
+  robots: "{% if location.noindex %}noindex, follow{% else %}{{ site.seo.robotsDefault }}{% endif %}"
+  canonical: "/pages/seo/location/{{ location.slug }}/"
+  ogImage: "{{ location.image | default: site.branding.ogImage }}"
+  ogImageAlt: "{{ location.imageAlt | default: site.branding.ogImageAlt }}"
+  ogImageWidth: "{{ location.imageWidth | default: site.branding.ogImageWidth }}"
+  ogImageHeight: "{{ location.imageHeight | default: site.branding.ogImageHeight }}"
 ---
 {%- comment -%}
   Generated ONLY for enabled locations from locations.json. Disabled locations (enabled: false)

@@ -1,5 +1,31 @@
 # SESSION LOG — MILIR V1→V2 Modernization
 
+## 2026-12-18 (this session) — Final Stages (T-14, docs, final report)
+
+### T-14 SEO Audit — COMPLETE
+- Inspected head.liquid, schema.liquid, breadcrumbs.liquid, service-detail.liquid, seo/services.liquid, seo/blog.liquid, seo/locations.liquid, photo-gallery.liquid
+- Added `robots` (noindex support), `canonical`, `ogImage`, `ogImageAlt`, `ogImageWidth`, `ogImageHeight` computed fields to service, department, guide, and location page templates
+- head.liquid: added per-page ogImageWidth/ogImageHeight variables; og:image now uses per-page image with fallback to site default
+- schema.liquid: added `geo` (latitude/longitude) and `hasMap` (googleMapLink) to Organization schema with null guards; added LocationPage/ServiceArea schema for location pages (areaServed = Place, name only, NO address — NOT a physical LocalBusiness)
+- photo-gallery.liquid: meta description lengthened from 35 to ~130 chars; validate-site.js warning resolved
+- Build: 56 files, 0 errors. Validate: 0 errors, 0 warnings.
+
+### TASK 2 — Future Physical Branch Model Documentation — COMPLETE
+- Added section 15 to DEVELOPER_NOTES2.md: branches.json (not created), ID reference model, service-area separation rules
+
+### TASK 3 — HOWTOUSEIT.md Drift Check — COMPLETE
+- Aligned locations.json example with actual schema (added contentStatus, noindex, _note fields)
+- Verified all other examples match actual JSON files
+
+### Toggle Test Matrix — ALL PASSED
+1. Service enabled=false: page NOT generated, NOT in sitemap, NOT in llms.txt, NOT in index.html. Revert: page returns. PASSED.
+2. Location enabled=true: page generated at /pages/seo/location/kanchipuram/, in sitemap. Revert: page + sitemap entry gone. PASSED.
+3. Placeholder leak test: PASSED (no PLACEHOLDER matches in _site)
+
+### Git
+- Commit b1a3b06 (implementation) and a79adcf (P-16 + docs) on feature/mil-v1-to-v2-modernization
+- Push to GitHub pending
+
 ## 2026-12-17 (this session) — Implementation Phase
 - Resumed from interruption point: scripts/migrate-services.js already executed successfully in prior session.
 - Confirmed git branch: feature/mil-v1-to-v2-modernization, clean working tree with all prior modifications preserved.

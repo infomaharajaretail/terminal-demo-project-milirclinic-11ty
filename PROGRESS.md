@@ -30,25 +30,36 @@
 - blog.json — added enabled: true to all 4 entries
 - Documentation — DEVELOPER_NOTES2.md, DEVELOPMENT_RULES2.md, HOWTOUSEIT.md, docs/service-schema.json, scripts/validate-config.js
 
-## Remaining Tasks (P-04 through P-16)
-- P-04: Doctors data extraction — DONE (doctors.json already has data)
-- P-05: Departments — DONE
-- P-06: Locations — DONE (created, disabled)
+## All Migration Tasks Complete (P-01 through P-16, T-14, T-19)
+- P-01: Treatment data mapping — 33 V1 records merged into V2 services.json with enhanced schema
+- P-02: Slug reconciliation — prp-gfc-treatment → prp-gfc-hair-treatment
+- P-03: Treatment images — 8 local V1 WebP images copied; image rendering in service-detail.liquid
+- P-04: Doctors — doctors.json with id, enabled fields
+- P-05: Departments — departments.json with id, enabled fields; cross-reference validation
+- P-06: Locations — locations.json created with 3 V1 locations, disabled by default
 - P-07: FAQ — V2 has 7 FAQs
-- P-08: Testimonials — DONE (created)
-- P-09: Blog — DONE (4 entries)
-- P-10: Chatbot — DONE (broken slug fixed)
-- P-11: Appointment — DONE (already working)
-- P-12: Sitemap — DONE (0 errors)
-- P-13: llms.txt — DONE
-- P-14: SEO — schema.liquid already in place; needs review
-- P-15: Components — inventory done
-- P-16: JSON validation — script created (validate-config.js), needs to be run
-- Remaining: Push to GitHub, run validate-config.js, test enabled/disabled scenarios, create remaining docs
+- P-08: Testimonials — 3 placeholders, disabled, not approved
+- P-09: Blog — 4 entries with enabled: true
+- P-10: Chatbot — broken slug fixed; hi-message unchanged
+- P-11: Appointment — data-driven from site.json; call/email fallback
+- P-12: Sitemap — 46 URLs (was 9), 0 errors
+- P-13: llms.txt — MILIR content (replaced Jothi placeholder)
+- P-14: SEO audit — canonical, robots, OG, Twitter, breadcrumb, Organization, Service, LocationPage/ServiceArea schemas verified; photo-gallery meta fixed
+- P-15: Components — 28 V2 partials inventory done
+- P-16: JSON validation — validate-config.js passes 0 errors
+- T-19: Branch model — documented in DEVELOPER_NOTES2.md section 15 (not built)
 
-## Next Steps
-1. Push commit b1a3b06 to GitHub (push pending)
-2. Run scripts/validate-config.js to validate JSON data
-3. Test enabled/disabled scenarios (set a service to enabled:false, verify it disappears)
-4. Review SEO/schema.liquid and head.liquid
-5. Update MIGRATION_CHECKLIST.md and TASKS.md
+## Verified State
+- Build: 56 files, 0 errors
+- npm run validate (validate-site.js): PASSED, 0 errors, 0 warnings
+- node scripts/validate-config.js: PASSED, 0 errors
+- Sitemap: 46 URLs
+- Toggle test matrix: ALL PASSED (service enabled=false removes page/sitemap/listing; location enabled=true generates page+sitemap; placeholder leak test PASSED)
+- Git: commits b1a3b06 and a79adcf on feature/mil-v1-to-v2-modernization (push pending)
+
+## Documentation Complete
+- docs/DEVELOPER_NOTES2.md — full architecture + section 15 Future Physical Branch Model
+- docs/DEVELOPMENT_RULES2.md — developer rules
+- docs/HOWTOUSEIT.md — administrator guide (examples aligned with actual JSON)
+- docs/service-schema.json — enhanced services schema reference
+- TREATMENT_MAPPING.md — V1→V2 treatment mapping report
