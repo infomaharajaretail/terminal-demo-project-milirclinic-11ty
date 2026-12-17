@@ -1,52 +1,65 @@
 # SESSION LOG — MILIR V1→V2 Modernization
 
-## 2026-12-18 (this session) — Final Stages (T-14, docs, final report)
+## 2026-12-18 (this session) — Final Stages Complete
 
-### T-14 SEO Audit — COMPLETE
-- Inspected head.liquid, schema.liquid, breadcrumbs.liquid, service-detail.liquid, seo/services.liquid, seo/blog.liquid, seo/locations.liquid, photo-gallery.liquid
-- Added `robots` (noindex support), `canonical`, `ogImage`, `ogImageAlt`, `ogImageWidth`, `ogImageHeight` computed fields to service, department, guide, and location page templates
-- head.liquid: added per-page ogImageWidth/ogImageHeight variables; og:image now uses per-page image with fallback to site default
-- schema.liquid: added `geo` (latitude/longitude) and `hasMap` (googleMapLink) to Organization schema with null guards; added LocationPage/ServiceArea schema for location pages (areaServed = Place, name only, NO address — NOT a physical LocalBusiness)
-- photo-gallery.liquid: meta description lengthened from 35 to ~130 chars; validate-site.js warning resolved
-- Build: 56 files, 0 errors. Validate: 0 errors, 0 warnings.
+### PART A: Placeholder Leak Test Fix — COMPLETE
+- FIX-1: Created src/_data/enabledTestimonials.js (filters enabled !== false AND approved === true)
+- FIX-2: Created src/_data/enabledGallery.js (filters enabled !== false)
+- FIX-3: Updated testimonials.liquid, photo-gallery.liquid, footer.liquid to use filtered data
+- VERIFIED: grep found ZERO "PLACEHOLDER —" matches in _site (previously 3 disabled testimonials were leaking)
+- Build: 55 files, 0 errors. Validate: 0 errors. validate-config: 0 errors.
+- Commit: ab81526 "Fix: disabled testimonials/gallery leaking publicly"
 
-### TASK 2 — Future Physical Branch Model Documentation — COMPLETE
-- Added section 15 to DEVELOPER_NOTES2.md: branches.json (not created), ID reference model, service-area separation rules
+### FEATURE-2+3: Enable locations + non-thin content — COMPLETE
+- All 3 locations enabled (enabled=true, noindex=false, contentStatus=published)
+- Unique content per location: sections[] (3 each), faqs[] (3 each), relatedServices[] (5 each)
+- locations.liquid rewritten to render sections, related service cards, FAQs accordion, service-area notice
+- Commit: 80ea2ba "Feature: enable locations + non-thin location content"
 
-### TASK 3 — HOWTOUSEIT.md Drift Check — COMPLETE
-- Aligned locations.json example with actual schema (added contentStatus, noindex, _note fields)
-- Verified all other examples match actual JSON files
+### FEATURE-4: Department service counts — COMPLETE
+- Auto-computed counts on alltreatments.liquid, services-overview.liquid, seo-services.liquid, seo/services.liquid
+- Singular/plural: "1 service" vs "13 services"
+- Computed dynamically from services | published | where: category
+- Commit: 4bcbaca "Feature: department service counts (auto-computed)"
 
-### Toggle Test Matrix — ALL PASSED
-1. Service enabled=false: page NOT generated, NOT in sitemap, NOT in llms.txt, NOT in index.html. Revert: page returns. PASSED.
-2. Location enabled=true: page generated at /pages/seo/location/kanchipuram/, in sitemap. Revert: page + sitemap entry gone. PASSED.
-3. Placeholder leak test: PASSED (no PLACEHOLDER matches in _site)
+### FEATURE-5: blog.json image fields — COMPLETE
+- Added image, imageAlt, imageWidth, imageHeight, imageLoading to all 4 blog entries
+- Empty/null defaults; templates handle empty gracefully
+- Commit: a67e466 "Feature: blog.json image fields"
 
-### Git
-- Commit b1a3b06 (implementation) and a79adcf (P-16 + docs) on feature/mil-v1-to-v2-modernization
-- Push to GitHub pending
+### FEATURE-1: Doctor profile pages — COMPLETE
+- Created src/_data/enabledDoctors.js
+- Created src/pages/doctor-detail.liquid at /pages/doctors/<slug>/
+- Added View profile link on doctor cards
+- Doctor pages in sitemap.xml and llms.txt
+- Person + Physician JSON-LD in schema.liquid
+- Commit: eb0dbe0 "Feature: doctor profile pages + branch placeholders"
 
-## 2026-12-17 (this session) — Implementation Phase
-- Resumed from interruption point: scripts/migrate-services.js already executed successfully in prior session.
-- Confirmed git branch: feature/mil-v1-to-v2-modernization, clean working tree with all prior modifications preserved.
-- Fixed DuplicatePermalinkOutputError in service-detail.liquid — replaced broken YAML computed permalink function with `pagination: data: enabledServices` + new `src/_data/enabledServices.js` data file.
-- Created `src/_data/enabledLocations.js` and updated `src/pages/seo/locations.liquid` to use it (disabled locations don't generate pages).
-- Applied `| published` filter to all service listing templates: alltreatments.liquid, services-overview.liquid (already had it), seo-services.liquid, footer-services.liquid, chatbot.liquid, schema.liquid (2 occurrences), llms.txt.liquid, llms-full.txt.liquid, service-detail.liquid (related treatments), seo/blog.liquid (related treatments).
-- Fixed service-detail.liquid image rendering (absolute `/` prefix for image paths).
-- Fixed llms.txt.liquid `{% if blog | published %}` Liquid syntax error (used `assign` instead).
-- Enhanced site.json with V1 fields: year, gstn, contact.latitude/longitude, contact.googleMapLink/googleDirectionLink, social placeholders (facebook/instagram/youtube with null URLs).
-- Fixed footer.liquid to skip social items with null URLs.
-- Added enabled: true to departments.json (2 records), doctors.json (2 records), blog.json (4 records).
-- Created locations.json (3 V1 locations: kanchipuram, walajabad, enathur — all disabled by default).
-- Created testimonials.json (3 placeholders — all disabled, not approved).
-- Created gallery.json (3 placeholders — all disabled).
-- Replaced root llms.txt Jothi Heart & Skin Clinic placeholder with MILIR content.
-- Created scripts/validate-config.js for JSON data validation.
-- Created docs/service-schema.json, docs/DEVELOPER_NOTES2.md, docs/DEVELOPMENT_RULES2.md, docs/HOWTOUSEIT.md.
-- Build: 56 files, 0 errors. Validate: 0 errors. Sitemap: 46 URLs.
-- Committed: b1a3b06 "P-01/P-02/P-03: Centralized publishing controls and service data migration" (36 files changed).
-- Push to GitHub pending (classifier timeout — will retry).
+### FEATURE-6: links.json smart-link mapping — COMPLETE
+- Enhanced links.json schema: id, enabled, keyword, url, title, nofollow, priority
+- Updated smartLink filter in .eleventy.js (enabled filter, keywords[] expansion, nofollow/title)
+- Applied smartLink to FAQ answers, service content, department intro/approach, location content
+- Added links.json validation to validate-config.js
+- Commit: c571191 "Feature: links.json smart-link mapping (V1 parity)"
+
+### Documentation — COMPLETE
+- docs/DEVELOPER_NOTES2.md — added doctor pages, smart links sections; updated migration summary
+- docs/DEVELOPMENT_RULES2.md — added doctor profile rules, smart links rules
+- docs/HOWTOUSEIT.md — added doctor admin steps, smart links admin steps, blog image steps, auto counts note
+- Commit: included in FEATURE commits above
+
+### ALL CHECKS PASSED
+- npm run build: 60 files, 0 errors
+- npm run validate (validate-site.js): PASSED, 0 errors
+- node scripts/validate-config.js: PASSED, 0 errors
+- Placeholder leak test: ZERO matches
+- All 7 commits pushed to origin/feature/mil-v1-to-v2-modernization
 
 ## Prior Sessions (summary)
-- Backup created and verified intact; V1 left read-only; PROGRESS.md and scripts/compare-v1v2.js created; initial V1/V2 comparison performed.
-- Phase 2 comparison complete (33 treatments both versions; V1 locations 3 vs V2 empty; FAQs 4 vs 7; blogs 2 vs 4; testimonials 3 vs empty; V1 genuine WebP images; V1 sitemap 51 URLs; treatment slug mismatch identified).
+- Backup created and verified intact; V1 left read-only
+- Phase 2 comparison complete (33 treatments both versions; slug mismatch identified)
+- Phase 3 planning complete (all documents created)
+- P-01/P-02/P-03: Treatment data mapping, slug reconciliation, image migration
+- Centralized publishing controls (enabled/disabled) across all content types
+- Sitemap fixed from 9 → 60 URLs; llms.txt placeholder replaced
+- site.json enhanced with V1 fields (year, gstn, lat/long, googleMapLink, social)

@@ -133,7 +133,8 @@ Each doctor is one record:
   "specialization": "Dermatologist",
   "experienceYears": 14,
   "department": "dermatology-skin-cosmetology",
-  "photo": null,
+  "profileImage": null,
+  "imageAlt": null,
   "bio": "Dr. Saranya is a dermatologist..."
 }
 ```
@@ -144,9 +145,48 @@ Each doctor is one record:
 3. Change `name`, `initials`, `qualifications`, `specialization`, `experienceYears`
 4. Set `department` to match a department slug from `departments.json`
 5. Set `enabled: true` to publish
+6. A doctor profile page is auto-generated at `/pages/doctors/<slug>/`
 
 ### Disable a Doctor
-Set `enabled: false`. The doctor is removed from all public pages.
+Set `enabled: false`. The doctor is removed from all public pages and their profile
+page is no longer generated.
+
+### View Doctor Profile
+Each doctor card on the homepage has a "View profile" link that opens the doctor's
+profile page with their details, services, and an appointment form.
+
+---
+
+## 🔗 Managing Smart Links (Keyword → URL)
+
+**File:** `src/_data/links.json`
+
+Smart links turn keywords in content into internal links automatically.
+
+```json
+{
+  "id": "link-hydrafacial",
+  "enabled": true,
+  "keyword": "HydraFacial",
+  "url": "/pages/hydrafacial/",
+  "title": "HydraFacial",
+  "nofollow": false,
+  "priority": 9
+}
+```
+
+### Add a New Link Mapping
+1. Copy an existing link record
+2. Change `id`, `keyword` (must be unique)
+3. Change `url` (the page to link to)
+4. Set `enabled: true` to activate, `enabled: false` to disable
+5. Set `nofollow: true` for external links
+
+### How It Works
+When a keyword appears in blog posts, FAQ answers, service descriptions, or location
+pages, the first occurrence is automatically turned into a link. Each URL is linked
+only once per page. Links are never inserted inside existing links or headings.
+
 
 ---
 
@@ -177,6 +217,11 @@ Each department groups services and doctors. Example:
 4. Add doctor slugs to `doctors[]` (must match slugs in doctors.json)
 5. Add categories with slugs, names, and icons
 6. Set `enabled: true` to publish
+
+### Service Counts (Automatic)
+Service counts next to department/category names are computed automatically.
+When you enable or disable a treatment, the count updates on the next build —
+no manual editing needed.
 
 ---
 
@@ -282,6 +327,11 @@ Each blog post:
   "department": "dermatology-skin-cosmetology",
   "metaDescription": "...",
   "answer": "...",
+  "image": "",
+  "imageAlt": "",
+  "imageWidth": null,
+  "imageHeight": null,
+  "imageLoading": "lazy",
   "enabled": true
 }
 ```
@@ -290,9 +340,17 @@ Each blog post:
 1. Copy an existing blog record
 2. Change `slug` (unique), `title`, `date`, `department`
 3. Write the `answer` (quick answer) and `sections[]` (detailed content)
-4. Set `enabled: true` to publish
+4. Add `image` (path under `src/images/`), `imageAlt`, `imageWidth`, `imageHeight`
+   if you have an image; otherwise leave empty
+5. Set `enabled: true` to publish
 
 Blog posts appear at `/pages/seo/blog/<slug>/` and on the health guides index page.
+
+### Add a Blog Image
+1. Save the image as WebP (recommended) or JPG/PNG
+2. Place it in `src/images/`
+3. Set the blog post's `image` field to: `images/<filename>.webp`
+4. Set `imageAlt` to describe the image
 
 ---
 

@@ -114,7 +114,27 @@ Every content record supports `enabled: true` / `enabled: false`.
 
 ---
 
-## 12. Template Rules
+## 12. Doctor Profile Rules
+
+- Doctor pages are at `/pages/doctors/<slug>/`, generated from `enabledDoctors` data file
+- Doctors must have `enabled: true` to generate a page or appear in listings
+- Each doctor page shows: details, department services (enabled only), branch placeholders,
+  appointment form
+- Add "View profile" link on doctor cards pointing to `/pages/doctors/<slug>/`
+- Doctor pages are included in sitemap.xml and llms.txt automatically
+- Person + Physician JSON-LD is generated on doctor pages
+
+## 13. Smart Links Rules
+
+- links.json entries must have: `id`, `enabled`, `keyword`, `url`
+- Set `enabled: false` to disable a link mapping without deleting it
+- Use `nofollow: true` for external links
+- Use `priority` for ordering (higher = more important)
+- The `smartLink` filter applies to: blog paragraphs, FAQ answers, service content,
+  department intro/approach, location description/sections/FAQs
+- Keywords are matched case-insensitively, longest first, first occurrence per URL only
+
+## 14. Template Rules
 
 - Use `| published` filter when listing services: `services | published | where: "category", cat.slug`
 - Use `| tokens: site` for text containing clinic data placeholders

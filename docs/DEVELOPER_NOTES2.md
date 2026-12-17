@@ -214,7 +214,34 @@ Auto-show greeting after 5 seconds with dismiss option.
 
 ---
 
-## 10. SEO & Structured Data
+## 10. Doctor Profile Pages
+
+Doctor profile pages are generated at `/pages/doctors/<slug>/` for each enabled doctor in `doctors.json`.
+
+- Template: `src/pages/doctor-detail.liquid` (pagination over `enabledDoctors` data file)
+- Data file: `src/_data/enabledDoctors.js` (filters `doctors.json` by `enabled !== false`)
+- Disabled doctors do not generate pages or appear in listings
+- Each page shows: doctor details (name, qualifications, specialization, bio), services
+  in their department (enabled only), branch placeholders (until `branches.json` exists),
+  and an appointment form
+- "View profile" link on doctor cards in `doctor-card.liquid`
+- Added to sitemap.xml and llms.txt automatically (enabled doctors only)
+- Person + Physician JSON-LD in `schema.liquid`
+- SEO: per-page canonical, robots, ogImage via `eleventyComputed`
+
+## 11. Smart Links (links.json)
+
+V1's internal keyword→URL linking behaviour is ported to V2 via `src/_data/links.json`.
+
+- Schema: `id, enabled, keyword, url, title, nofollow, priority`
+- Filter: `smartLink` in `.eleventy.js` — filters by `enabled`, expands `keywords[]`,
+  supports `nofollow`/`title` attributes, guards against double-linking and linking
+  inside existing `<a>` tags
+- Applied to: blog section paragraphs, FAQ answers, service content (about/consider/
+  steps/discuss), department intro/approach, location description/sections/FAQs
+- Relative URLs (starting with `/`) are accepted
+
+## 12. SEO & Structured Data
 
 - `src/_includes/partials/schema.liquid` — JSON-LD (MedicalClinic, Dentist, Service, Person, BreadcrumbList, OfferCatalog)
 - `site.json.seo` — schemaTypes, robotsDefault, aiCrawlers[] (18 bots), twitterHandle
@@ -227,9 +254,9 @@ Auto-show greeting after 5 seconds with dismiss option.
 ## 11. Sitemap & llms.txt
 
 ### sitemap.xml
-Generated from explicit collections (allServices, allDepartments, allGuides, allLocations) + `collections.all` static pages.
+Generated from explicit collections (allServices, allDepartments, allGuides, allLocations, allDoctors) + `collections.all` static pages.
 Disabled/excluded content never appears.
-46 URLs in current build (was 9 before fix).
+60 URLs in current build (was 9 before fix, 46 before doctor pages).
 
 ### llms.txt
 - Root `llms.txt` — MILIR-specific AI-orientation content (replaced Jothi placeholder)
@@ -280,6 +307,11 @@ Disabled/excluded content never appears.
 | llms.txt | MILIR template | MILIR content (replaced Jothi placeholder) |
 | Chatbot | Hardcoded flows | Config-driven + chatbot.js |
 | Appointment | Hardcoded client id | Data-driven from site.json |
+| Doctor pages | None | doctors.json + /pages/doctors/<slug>/ |
+| Smart links | links.json (keyword→#anchor) | links.json (keyword→URL, enabled filter) |
+| Dept service counts | None | Auto-computed (enabled filter) |
+| Blog images | None | image/imageAlt/imageWidth/imageHeight/imageLoading fields |
+| Sitemap | 51 URLs | 60 URLs (incl. 2 doctor pages) |
 
 ---
 

@@ -16,11 +16,20 @@
 ## Features
 - [x] P-10 Fix chatbot broken slug link (`prp-gfc-treatment` → `prp-gfc-hair-treatment`); verify hi-message/greeting unchanged
 - [x] P-11 Verify appointment form integrations (`site.json`), lazy reCAPTCHA, call/email fallback; no `jothiheartandskin.com` remnants — already working in V2
-- [x] P-12 Fix sitemap: include all 36 missing indexable pages (32 treatments + 4 blogs + locations when enabled) — 46 URLs, 0 errors
+- [x] P-12 Fix sitemap: include all 36 missing indexable pages (32 treatments + 4 blogs + locations when enabled) — 60 URLs, 0 errors
 - [x] P-13 Replace `llms.txt` Jothi starter placeholder with MILIR content (from V1 `src/llms.txt.liquid` as reference) — root file replaced; template updated
 - [x] P-14 Verify SEO/structured data: `schema.liquid` JSON-LD, `seo` block, `aiCrawlers`, `smartLink` — schema.liquid in place
 - [x] P-15 Inventory V1-only partials/CSS (`seokeywords`, `treatment-content`, `whatwetreat`, …); confirm V2 coverage or carry across — inventory done
-- [x] P-16 Run `scripts/validate-config.js` and document results — PASSED, 0 errors (33 services, 2 departments, 2 doctors, 3 locations, 3 testimonials, 3 gallery, site, 4 blogs, relationships)
+- [x] P-16 Run `scripts/validate-config.js` and document results — PASSED, 0 errors
+- [x] FIX-1 Testimonials publishing control — enabledTestimonials.js, | enabled && approved filter
+- [x] FIX-2 Gallery publishing control — enabledGallery.js, | enabled filter
+- [x] FIX-3 Placeholder leak test — ZERO "PLACEHOLDER —" matches in _site (verified with grep)
+- [x] FEATURE-1 Doctor profile pages — /pages/doctors/<slug>/, enabledDoctors.js, View profile links, Person+Physician JSON-LD
+- [x] FEATURE-2 Enable all locations — locations.json enabled=true, noindex=false
+- [x] FEATURE-3 Non-thin location content — sections[], faqs[] (3 each), relatedServices[] (5 each), service-area framing
+- [x] FEATURE-4 Department service counts — auto-computed, singular/plural, on all listing templates
+- [x] FEATURE-5 blog.json image fields — image, imageAlt, imageWidth, imageHeight, imageLoading on all 4 entries
+- [x] FEATURE-6 links.json smart-link mapping — enhanced schema, smartLink filter, validation in validate-config.js
 
 ## Documentation
 - [x] docs/DEVELOPER_NOTES2.md — final architecture
