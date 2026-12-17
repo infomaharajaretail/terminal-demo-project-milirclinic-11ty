@@ -34,6 +34,11 @@
       "laser-treatments",
       "hair-related-treatments"
     ],
+    "image": "",
+    "imageAlt": "",
+    "imageWidth": null,
+    "imageHeight": null,
+    "imageLoading": "lazy",
     "enabled": true
   },
   {
@@ -72,6 +77,11 @@
       "digital-x-rays"
     ],
     "seoTitle": "Mouth Ulcer Not Healing? When to Get It Checked",
+    "image": "",
+    "imageAlt": "",
+    "imageWidth": null,
+    "imageHeight": null,
+    "imageLoading": "lazy",
     "enabled": true
   },
   {
@@ -109,6 +119,11 @@
       "digital-x-rays",
       "dentures"
     ],
+    "image": "",
+    "imageAlt": "",
+    "imageWidth": null,
+    "imageHeight": null,
+    "imageLoading": "lazy",
     "enabled": true
   },
   {
@@ -147,6 +162,11 @@
       "pico-laser"
     ],
     "seoTitle": "Laser Hair Reduction: Before Your First Session",
+    "image": "",
+    "imageAlt": "",
+    "imageWidth": null,
+    "imageHeight": null,
+    "imageLoading": "lazy",
     "enabled": true
   }
 ]
