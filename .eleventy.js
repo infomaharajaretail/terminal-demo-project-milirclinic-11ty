@@ -36,13 +36,34 @@ module.exports = function (eleventyConfig) {
 
   // ---------- Filter: smartLink (automatic INTERNAL LINKS) ----------
   // Turns the first mention of a keyword into a link. Keywords come from links.json (manual
-  // aliases) PLUS every service name in services.json (automatic). Text inside existing tags
-  // or links is never touched, and each URL is linked only once per piece of text.
+  // aliases, filtered by enabled) PLUS every service name in services.json (automatic).
+  // Text inside existing tags or links is never touched, and each URL is linked only once
+  // per piece of text. Supports links.json entries with { id, enabled, keyword, keywords[],
+  // url, title, nofollow, priority }.
   eleventyConfig.addFilter("smartLink", function (content, links) {
     if (!content) return "";
     const services = readData("services.json", []);
-    const manual = Array.isArray(links) ? links : [];
-    const auto = services.map((s) => ({ keyword: s.name, url: `/pages/${s.slug}/` }));
+
+    // Normalize manual links from links.json: filter by enabled, expand keywords[].
+    const rawLinks = Array.isArray(links) ? links : [];
+    const manual = [];
+    for (const l of rawLinks) {
+      if (!l || l.enabled === false) continue;
+      const url = l.url;
+      if (!url) continue;
+      const keywords = l.keywords
+        ? Array.isArray(l.keywords) ? l.keywords : [l.keywords]
+        : l.keyword ? [l.keyword] : [];
+      const nofollow = l.nofollow === true;
+      for (const kw of keywords) {
+        if (kw) manual.push({ keyword: kw, url, nofollow, title: l.title || "" });
+      }
+    }
+
+    const auto = services
+      .filter((s) => s.enabled !== false)
+      .map((s) => ({ keyword: s.name, url: `/pages/${s.slug}/`, nofollow: false }));
+
     const all = manual
       .concat(auto)
       .filter((l) => l && l.keyword && l.url)
@@ -56,7 +77,9 @@ module.exports = function (eleventyConfig) {
       for (let i = 0; i < parts.length; i += 2) {
         // even indexes are plain text, odd indexes are tags / anchors
         if (re.test(parts[i])) {
-          parts[i] = parts[i].replace(re, `$1<a href="${link.url}">$2</a>`);
+          const rel = link.nofollow ? ' rel="nofollow"' : "";
+          const title = link.title ? ` title="${link.title}"` : "";
+          parts[i] = parts[i].replace(re, `$1<a href="${link.url}"${rel}${title}>$2</a>`);
           linkedUrls.add(link.url);
           break;
         }

@@ -33,7 +33,7 @@ eleventyComputed:
       {%- endif -%}
       <p class="service-hero__eyebrow"><i class="bi {{ service.icon }} me-1" aria-hidden="true"></i><a href="/pages/seo/services/{{ dept.slug }}/">{{ dept.name }}</a> · {{ cat.name }}</p>
       <h1>{{ service.name }}</h1>
-      <p class="service-hero__answer">{{ service.answer | tokens: site }}</p>
+      <p class="service-hero__answer">{{ service.answer | tokens: site | smartLink: links }}</p>
       <div class="d-flex flex-wrap gap-2 mt-3">
         <a href="{{ nav.cta.href }}" class="btn btn-light">{{ nav.cta.label }}</a>
         {%- include "partials/contact-links.liquid" %}
@@ -48,28 +48,28 @@ eleventyComputed:
         <section aria-labelledby="about-heading" class="content-block">
           <h2 id="about-heading">About {{ service.name }}</h2>
           {%- for para in service.about %}
-          <p>{{ para | tokens: site }}</p>
+          <p>{{ para | tokens: site | smartLink: links }}</p>
           {%- endfor %}
         </section>
 
         <section aria-labelledby="concerns-heading" class="content-block">
           <h2 id="concerns-heading">Concerns people commonly discuss</h2>
           <ul>
-            {%- for item in service.consider %}<li>{{ item }}</li>{% endfor %}
+            {%- for item in service.consider %}<li>{{ item | tokens: site | smartLink: links }}</li>{% endfor %}
           </ul>
         </section>
 
         <section aria-labelledby="steps-heading" class="content-block">
           <h2 id="steps-heading">What to expect</h2>
           <ol>
-            {%- for item in service.steps %}<li>{{ item }}</li>{% endfor %}
+            {%- for item in service.steps %}<li>{{ item | tokens: site | smartLink: links }}</li>{% endfor %}
           </ol>
         </section>
 
         <section aria-labelledby="discuss-heading" class="content-block">
           <h2 id="discuss-heading">Points to discuss with your doctor</h2>
           <ul>
-            {%- for item in service.discuss %}<li>{{ item | tokens: site }}</li>{% endfor %}
+            {%- for item in service.discuss %}<li>{{ item | tokens: site | smartLink: links }}</li>{% endfor %}
           </ul>
         </section>
 

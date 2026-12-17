@@ -25,7 +25,7 @@ eleventyComputed:
 {% include "partials/breadcrumbs.liquid" %}
 <article class="container py-4 py-lg-5 page-content">
   <h1>{{ location.title }}</h1>
-  <p class="lead">{{ location.description | tokens: site }}</p>
+  <p class="lead">{{ location.description | tokens: site | smartLink: links }}</p>
 
   {%- if location.sections.size > 0 -%}
   <section class="my-5">
@@ -33,7 +33,7 @@ eleventyComputed:
     {%- for section in location.sections %}
     <div class="mb-4">
       {% if section.heading %}<h3>{{ section.heading }}</h3>{% endif %}
-      <p>{{ section.content | tokens: site }}</p>
+      <p>{{ section.content | tokens: site | smartLink: links }}</p>
     </div>
     {%- endfor %}
   </section>
@@ -73,7 +73,7 @@ eleventyComputed:
           </button>
         </h2>
         <div id="loc-faq-c-{{ forloop.index }}" class="accordion-collapse collapse" data-bs-parent="#location-faq-accordion" aria-labelledby="loc-faq-h-{{ forloop.index }}">
-          <div class="accordion-body">{{ f.a | tokens: site }}</div>
+          <div class="accordion-body">{{ f.a | tokens: site | smartLink: links }}</div>
         </div>
       </div>
       {%- endfor %}

@@ -1,22 +1,92 @@
 [
   {
+    "id": "link-prp",
+    "enabled": true,
     "keyword": "PRP",
-    "url": "/pages/prp-gfc-hair-treatment/"
+    "url": "/pages/prp-gfc-hair-treatment/",
+    "title": "PRP / GFC Hair Treatment",
+    "nofollow": false,
+    "priority": 10
   },
   {
+    "id": "link-gfc",
+    "enabled": true,
     "keyword": "GFC",
-    "url": "/pages/prp-gfc-hair-treatment/"
+    "url": "/pages/prp-gfc-hair-treatment/",
+    "title": "GFC Hair Therapy",
+    "nofollow": false,
+    "priority": 10
   },
   {
+    "id": "link-root-canal",
+    "enabled": true,
     "keyword": "root canal",
-    "url": "/pages/root-canal-treatment/"
+    "url": "/pages/root-canal-treatment/",
+    "title": "Root Canal Treatment",
+    "nofollow": false,
+    "priority": 10
   },
   {
+    "id": "link-implants",
+    "enabled": true,
     "keyword": "implants",
-    "url": "/pages/dental-implants/"
+    "url": "/pages/dental-implants/",
+    "title": "Dental Implants",
+    "nofollow": false,
+    "priority": 10
   },
   {
+    "id": "link-aligners",
+    "enabled": true,
     "keyword": "aligners",
-    "url": "/pages/orthodontic-aligners/"
+    "url": "/pages/orthodontic-aligners/",
+    "title": "Orthodontic Aligners",
+    "nofollow": false,
+    "priority": 10
+  },
+  {
+    "id": "link-hydrafacial",
+    "enabled": true,
+    "keyword": "HydraFacial",
+    "url": "/pages/hydrafacial/",
+    "title": "HydraFacial",
+    "nofollow": false,
+    "priority": 9
+  },
+  {
+    "id": "link-microneedling",
+    "enabled": true,
+    "keyword": "Microneedling",
+    "url": "/pages/microneedling/",
+    "title": "Microneedling",
+    "nofollow": false,
+    "priority": 9
+  },
+  {
+    "id": "link-chemical-peels",
+    "enabled": true,
+    "keyword": "Chemical Peels",
+    "url": "/pages/chemical-peels/",
+    "title": "Chemical Peels",
+    "nofollow": false,
+    "priority": 9
+  },
+  {
+    "id": "link-laser-hair-reduction",
+    "enabled": true,
+    "keyword": "Laser Hair Reduction",
+    "url": "/pages/laser-hair-reduction/",
+    "title": "Laser Hair Reduction",
+    "nofollow": false,
+    "priority": 9
+  },
+  {
+    "id": "link-pico-laser",
+    "enabled": true,
+    "keyword": "Pico Laser",
+    "url": "/pages/pico-laser/",
+    "title": "Pico Laser",
+    "nofollow": false,
+    "priority": 9
   }
 ]

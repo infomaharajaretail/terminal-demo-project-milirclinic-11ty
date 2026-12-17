@@ -23,7 +23,7 @@ eleventyComputed:
     <div class="container">
       <p class="service-hero__eyebrow"><i class="bi {{ department.icon }} me-1" aria-hidden="true"></i>Department</p>
       <h1>{{ department.name }}</h1>
-      <p class="service-hero__answer">{{ department.intro | tokens: site }}</p>
+      <p class="service-hero__answer">{{ department.intro | tokens: site | smartLink: links }}</p>
       <div class="d-flex flex-wrap gap-2 mt-3">
         <a href="{{ nav.cta.href }}" class="btn btn-light">{{ nav.cta.label }}</a>
       </div>
@@ -34,7 +34,7 @@ eleventyComputed:
     <section aria-labelledby="approach-heading" class="content-block">
       <h2 id="approach-heading">How care works in this department</h2>
       <ul>
-        {%- for item in department.approach %}<li>{{ item }}</li>{% endfor %}
+        {%- for item in department.approach %}<li>{{ item | tokens: site | smartLink: links }}</li>{% endfor %}
       </ul>
     </section>
 

@@ -14,7 +14,7 @@
           <button class="accordion-button{% unless forloop.first %} collapsed{% endunless %}" type="button" data-bs-toggle="collapse" data-bs-target="#faq-c-{{ forloop.index }}" aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}" aria-controls="faq-c-{{ forloop.index }}">{{ f.q | tokens: site }}</button>
         </h3>
         <div id="faq-c-{{ forloop.index }}" class="accordion-collapse collapse{% if forloop.first %} show{% endif %}" aria-labelledby="faq-h-{{ forloop.index }}" data-bs-parent="#faqAccordion">
-          <div class="accordion-body">{{ f.a | tokens: site }}</div>
+          <div class="accordion-body">{{ f.a | tokens: site | smartLink: links }}</div>
         </div>
       </div>
       {%- endfor %}

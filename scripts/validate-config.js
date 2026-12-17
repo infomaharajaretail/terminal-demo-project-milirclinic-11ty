@@ -30,6 +30,7 @@ function isString(v) { return typeof v === "string"; }
 function isNonEmptyString(v) { return isString(v) && v.trim().length > 0; }
 function isUrl(v) {
   if (!isString(v)) return false;
+  if (v.startsWith("/")) return true; // relative path
   try { new URL(v); return true; } catch { return false; }
 }
 function isPositiveInteger(v) { return Number.isInteger(v) && v > 0; }
@@ -256,6 +257,42 @@ function validateSite() {
   console.log(`site.json: validated`);
 }
 
+// ---------- links.json ----------
+
+function validateLinks() {
+  const data = readJson("links.json");
+  if (!data) return;
+  const list = Array.isArray(data) ? data : [];
+  const keywords = new Set();
+  const urls = new Set();
+  for (const l of list) {
+    const ctx = `links.json[${l.id || "(unknown id)"}]`;
+    checkType(l, "enabled", "boolean", ctx);
+    checkType(l, "id", "string", ctx);
+    checkType(l, "keyword", "string", ctx);
+    checkType(l, "url", "string", ctx);
+    checkType(l, "title", "string", ctx);
+    checkType(l, "nofollow", "boolean", ctx);
+    checkType(l, "priority", "number", ctx);
+    if (l.url && !isUrl(l.url)) {
+      warn(`${ctx}: url "${l.url}" is not a valid URL`);
+    }
+    if (l.keyword) {
+      if (keywords.has(l.keyword)) {
+        warn(`${ctx}: duplicate keyword "${l.keyword}"`);
+      }
+      keywords.add(l.keyword);
+    }
+    if (l.url) {
+      if (urls.has(l.url)) {
+        warn(`${ctx}: duplicate url "${l.url}"`);
+      }
+      urls.add(l.url);
+    }
+  }
+  console.log(`links.json: ${list.length} records validated`);
+}
+
 // ---------- blog.json ----------
 
 function validateBlog() {
@@ -344,6 +381,7 @@ validateDoctors();
 validateLocations();
 validateTestimonials();
 validateGallery();
+validateLinks();
 validateSite();
 validateBlog();
 validateRelationships();
