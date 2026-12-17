@@ -1,10 +1,14 @@
-{%- comment -%} Rendered only when testimonials.json has entries: [{"name":"...","text":"...","source":"Google"}] {%- endcomment -%}
-{%- if testimonials.size > 0 -%}
+{%- comment -%}
+  Rendered only when enabledTestimonials has entries.
+  Disabled (enabled: false) or unapproved (approved: false) testimonials
+  never appear publicly.
+{%- endcomment -%}
+{%- if enabledTestimonials.size > 0 -%}
 <section id="testimonials" class="py-5 bg-light" aria-labelledby="testimonials-heading">
   <div class="container">
     <h2 id="testimonials-heading" class="mb-4">Patient Feedback</h2>
     <div class="row g-4">
-      {%- for t in testimonials %}
+      {%- for t in enabledTestimonials %}
       <div class="col-md-6 col-lg-4">
         <figure class="testimonial-card h-100 mb-0">
           <blockquote class="mb-3">{{ t.text }}</blockquote>

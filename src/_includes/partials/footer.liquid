@@ -22,7 +22,7 @@
           {%- for item in nav.footerLegal %}
           <li><a href="{{ item.href }}" class="text-white text-decoration-none">{{ item.label }}</a></li>
           {%- endfor %}
-          {%- if gallery.size > 0 %}
+          {%- if enabledGallery.size > 0 %}
           <li><a href="/pages/photo-gallery/" class="text-white text-decoration-none">Photo Gallery</a></li>
           {%- endif %}
         </ul>
