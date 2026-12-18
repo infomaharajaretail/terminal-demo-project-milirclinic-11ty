@@ -1,0 +1,174 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MILIR Doctor Schema",
+  "description": "Schema for doctor records in src/_data/doctors.json. All fields beyond id/enabled/slug/name are optional and render only when present.",
+  "type": "object",
+  "required": ["id", "enabled", "slug", "name"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier for the doctor."
+    },
+    "enabled": {
+      "type": "boolean",
+      "description": "Global publishing control. When false, the doctor is excluded from all public pages, listings, and doctor profile pages."
+    },
+    "slug": {
+      "type": "string",
+      "description": "URL slug. Must be unique. Doctor profile page generated at /pages/doctors/<slug>/."
+    },
+    "name": {
+      "type": "string",
+      "description": "Display name of the doctor."
+    },
+    "initials": {
+      "type": "string",
+      "description": "Initials used in the avatar placeholder when no photo is available."
+    },
+    "qualifications": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "List of qualifications (e.g., ['MBBS', 'DDVL'])."
+    },
+    "specialization": {
+      "type": "string",
+      "description": "Doctor's specialization (e.g., 'Dermatologist', 'Oral Pathologist')."
+    },
+    "experienceYears": {
+      "type": "number",
+      "description": "Years of experience."
+    },
+    "department": {
+      "type": "string",
+      "description": "Reference to departments.json slug."
+    },
+    "branchIds": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "References to branches.json IDs. A doctor can practice at multiple branches."
+    },
+    "profileImage": {
+      "type": "string",
+      "description": "Path to doctor's photo under src/images/ (e.g., 'images/doctors/dr-saranya.webp')."
+    },
+    "imageAlt": {
+      "type": "string",
+      "description": "Alt text for the doctor's photo."
+    },
+    "imageWidth": {
+      "type": "integer",
+      "description": "Photo width in pixels."
+    },
+    "imageHeight": {
+      "type": "integer",
+      "description": "Photo height in pixels."
+    },
+    "bio": {
+      "type": "string",
+      "description": "Doctor biography. Supports {name} token replacement."
+    },
+    "seoTitle": {
+      "type": "string",
+      "description": "HTML <title> for the doctor profile page."
+    },
+    "seoDescription": {
+      "type": "string",
+      "description": "Meta description for the doctor profile page."
+    },
+    "appointmentUrl": {
+      "type": "string",
+      "description": "Appointment page URL for this doctor."
+    },
+    "displayOrder": {
+      "type": "integer",
+      "description": "Display ordering for doctor listings."
+    },
+    "noindex": {
+      "type": "boolean",
+      "description": "When true, adds noindex robots meta to the doctor page."
+    },
+    "translations": {
+      "type": "object",
+      "description": "Locale-keyed content for translations."
+    },
+    "areasOfExpertise": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Optional. Areas of expertise. Renders only when non-empty. DO NOT invent — use only verified data."
+    },
+    "education": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "degree": { "type": "string" },
+          "institution": { "type": "string" },
+          "year": { "type": ["integer", "null"] }
+        }
+      },
+      "description": "Optional. Education history. Renders only when non-empty. DO NOT invent — use only verified data."
+    },
+    "experience": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "role": { "type": "string" },
+          "organization": { "type": "string" },
+          "period": { "type": "string" },
+          "description": { "type": "string" }
+        }
+      },
+      "description": "Optional. Professional experience. Renders only when non-empty. DO NOT invent — use only verified data."
+    },
+    "awards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string" },
+          "year": { "type": ["integer", "null"] },
+          "description": { "type": "string" }
+        }
+      },
+      "description": "Optional. Awards and achievements. Renders only when non-empty. DO NOT invent — use only verified data."
+    },
+    "academicContributions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string" },
+          "year": { "type": ["integer", "null"] },
+          "description": { "type": "string" }
+        }
+      },
+      "description": "Optional. Academic and research contributions. Renders only when non-empty. DO NOT invent — use only verified data."
+    },
+    "memberships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "abbreviation": { "type": "string" },
+          "year": { "type": ["integer", "null"] }
+        }
+      },
+      "description": "Optional. Professional memberships. Renders only when non-empty. DO NOT invent — use only verified data."
+    },
+    "languages": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Optional. Languages known. Renders only when non-empty. DO NOT invent — use only verified data."
+    }
+  },
+  "rules": [
+    "All fields beyond id/enabled/slug/name are optional and render only when present.",
+    "Never invent qualifications, registrations, awards, memberships or achievements. Only real, verified data may be entered.",
+    "Placeholder values must be clearly marked (e.g., 'PLACEHOLDER — replace with verified institution') and must not be published as genuine.",
+    "Doctor profile pages are generated at /pages/doctors/<slug>/ for enabled doctors only.",
+    "Doctor pages are included in sitemap.xml and llms.txt automatically.",
+    "Person + Physician JSON-LD is generated on doctor pages, including knowsLanguage, alumniOf, and hasCredential where data exists."
+  ]
+}

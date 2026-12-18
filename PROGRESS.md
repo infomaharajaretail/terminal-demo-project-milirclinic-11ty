@@ -7,7 +7,7 @@
 - Validation: `npm run validate` — PASSED, 0 errors, 0 warnings. `node scripts/validate-config.js` — PASSED, 0 errors.
 - Git: baseline `232291c`, feature branch `feature/mil-v1-to-v2-modernization`, all commits pushed to origin.
 
-## All Migration Tasks Complete (P-01 through P-16, FIX-1/2/3, FEAT-1 through FEAT-6)
+## All Migration Tasks Complete (P-01 through P-16, FIX-1/2/3, FEAT-1 through FEAT-10)
 All tasks implemented, tested, and documented. No remaining planned work.
 
 ### Data Migration (done)
@@ -38,6 +38,12 @@ All tasks implemented, tested, and documented. No remaining planned work.
 - FEAT-5: blog.json image fields on all 4 entries
 - FEAT-6: links.json smart-link mapping with enhanced schema + validation
 
+### New Features Added (done)
+- FEAT-7: Physical branches live — branches.json (3 placeholder branches, disabled), branch pages at /pages/branches/<slug>/, LocalBusiness JSON-LD, doctor multi-branch association (dr-hariganesh at 2 branches), branch sections on doctor pages
+- FEAT-8: Doctor detail fields — areasOfExpertise, education, experience, awards, academicContributions, memberships, languages (render-if-present), docs/doctor-schema.json
+- FEAT-9: Theme tokens — site.json branding.colors, CSS custom properties emitted in base.liquid
+- FEAT-10: Production readiness audit — PRODUCTION_READINESS.md, future scope section in DEVELOPER_NOTES2.md
+
 ### Verification Evidence
 - Build: 60 files, 0 errors
 - validate-site.js: PASSED, 0 errors
@@ -56,7 +62,7 @@ All tasks implemented, tested, and documented. No remaining planned work.
 
 ## Git
 - All commits pushed to origin/feature/mil-v1-to-v2-modernization
-- 7 commits: b1a3b06, a79adcf, fe5a53a, ab81526, 80ea2ba, 4bcbaca, eb0dbe0, c571191
+- 10 commits: b1a3b06, a79adcf, fe5a53a, ab81526, 80ea2ba, 4bcbaca, a67e466, eb0dbe0, c571191, 65e922a
 
 ## Next Steps
 - None — all approved tasks complete. Awaiting further instructions.

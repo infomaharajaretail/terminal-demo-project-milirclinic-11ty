@@ -30,3 +30,7 @@ All migration tasks P-01 through P-16 and all fixes/features are complete.
 | FEAT-4 | Department service counts (auto-computed) | Components | done | Singular/plural, on all listing templates |
 | FEAT-5 | blog.json image fields | Blog | done | All 4 entries have image fields |
 | FEAT-6 | links.json smart-link mapping (V1 parity) | Components | done | Enhanced schema, smartLink filter, validation |
+| FEAT-7 | Physical branches live — branches.json, branch pages, LocalBusiness schema | Branches | done | 3 placeholder branches, doctor multi-branch, doctor profile branch sections |
+| FEAT-8 | Doctor detail fields — optional fields render-if-present | Doctors | done | areasOfExpertise, education, experience, awards, academicContributions, memberships, languages |
+| FEAT-9 | Theme tokens — JSON-driven colors, doctor services UI redesign | Theme | done | site.json branding.colors, CSS custom properties |
+| FEAT-10 | Production readiness audit + future scope docs | Production | done | PRODUCTION_READINESS.md, future scope in DEVELOPER_NOTES2.md |

@@ -133,9 +133,13 @@ Each doctor is one record:
   "specialization": "Dermatologist",
   "experienceYears": 14,
   "department": "dermatology-skin-cosmetology",
+  "branchIds": ["branch-kanchipuram-main"],
   "profileImage": null,
   "imageAlt": null,
-  "bio": "Dr. Saranya is a dermatologist..."
+  "bio": "Dr. Saranya is a dermatologist...",
+  "areasOfExpertise": ["Dermatology", "Skin & Cosmetology", "Hair Care"],
+  "education": [{"degree": "MBBS", "institution": "PLACEHOLDER", "year": null}],
+  "languages": ["English", "Tamil"]
 }
 ```
 
@@ -144,16 +148,102 @@ Each doctor is one record:
 2. Change `id`, `slug` (must be unique)
 3. Change `name`, `initials`, `qualifications`, `specialization`, `experienceYears`
 4. Set `department` to match a department slug from `departments.json`
-5. Set `enabled: true` to publish
-6. A doctor profile page is auto-generated at `/pages/doctors/<slug>/`
+5. Set `branchIds` to associate with physical branches (optional)
+6. Add optional fields: `areasOfExpertise`, `education`, `experience`, `languages`
+   (render only when present; never invent data)
+7. Set `enabled: true` to publish
+8. A doctor profile page is auto-generated at `/pages/doctors/<slug>/`
 
 ### Disable a Doctor
 Set `enabled: false`. The doctor is removed from all public pages and their profile
 page is no longer generated.
 
+### Associate a Doctor with Multiple Branches
+1. Add branch records to `src/_data/branches.json` (each with unique `id` and `slug`)
+2. Add the branch `id` values to the doctor's `branchIds[]` array
+3. The doctor's profile page will list all enabled branches where they practice
+
+### Optional Doctor Fields (render only when present)
+- `areasOfExpertise[]` — list of specialty areas
+- `education[]` — degree, institution, year
+- `experience[]` — role, organization, period, description
+- `awards[]` — title, year, description
+- `academicContributions[]` — title, year, description
+- `memberships[]` — name, abbreviation, year
+- `languages[]` — list of languages spoken
+
+**Important:** Never invent qualifications, awards, or memberships. Use only verified
+data. Leave fields empty or use clearly marked placeholders until verified.
+
 ### View Doctor Profile
 Each doctor card on the homepage has a "View profile" link that opens the doctor's
-profile page with their details, services, and an appointment form.
+profile page with their details, services, practice locations, and an appointment form.
+
+---
+
+## 🏥 Managing Physical Clinic Branches
+
+**File:** `src/_data/branches.json`
+
+Physical branches are actual clinic premises with addresses, phone numbers, and
+on-site doctors. They are **different** from SEO service-area locations (which
+describe areas the clinic serves but have no physical presence).
+
+Each branch is one record:
+```json
+{
+  "id": "branch-kanchipuram-main",
+  "enabled": false,
+  "slug": "kanchipuram-main",
+  "name": "MILIR Kanchipuram Main Clinic",
+  "address": "No. 84B, Kamarajar Street",
+  "city": "Kanchipuram",
+  "state": "Tamilnadu",
+  "pincode": "631502",
+  "latitude": 12.8333,
+  "longitude": 79.7000,
+  "phone": "+919361530160",
+  "googleMapLink": null,
+  "googleDirectionLink": null,
+  "doctors": ["dr-saranya"],
+  "departments": ["dermatology-skin-cosmetology"],
+  "services": ["chemical-peels", "hydrafacial", "root-canal-treatment"],
+  "appointmentUrl": "/pages/appointment/",
+  "image": null,
+  "imageAlt": null,
+  "imageWidth": null,
+  "imageHeight": null,
+  "seoTitle": "MILIR Kanchipuram Main Clinic - Physical Location",
+  "seoDescription": "Placeholder branch page. Not yet verified as a physical branch.",
+  "canonicalUrl": null,
+  "noindex": true,
+  "displayOrder": 1,
+  "translations": {}
+}
+```
+
+### Add a New Branch
+1. Copy an existing branch record
+2. Change `id`, `slug` (must be unique)
+3. Change `name`, `address`, `city`, `state`, `pincode`
+4. Add `latitude`, `longitude` if coordinates are known
+5. Add `phone`, `googleMapLink`, `googleDirectionLink` if available
+6. Add `doctors[]` (doctor IDs who practice there), `departments[]`, `services[]`
+7. Set `enabled: false` by default — enable only after verifying the branch exists
+8. A branch page is auto-generated at `/pages/branches/<slug>/` when enabled
+
+### Disable a Branch
+Set `enabled: false`. The branch page is no longer generated and the branch
+displays nowhere publicly.
+
+### Associate a Doctor with a Branch
+1. Add the branch `id` to the doctor's `branchIds[]` array in `doctors.json`
+2. The doctor's profile page will list the branch with address and phone
+3. The branch page will list the doctor under "Doctors at this branch"
+
+**Important:** Branches are physical locations. `locations.json` service areas
+describe regions the clinic serves but are **not** physical branches. Never mark
+a service area as a physical clinic.
 
 ---
 
@@ -258,7 +348,8 @@ Each location:
 
 ### Location vs. Physical Branch
 - **Location (SEO service area):** An area the clinic serves. No physical presence.
-- **Physical branch:** An actual clinic location with address, phone, doctors. (Not yet implemented — create `branches.json` when needed.)
+- **Physical branch:** An actual clinic location with address, phone, doctors.
+  Managed in `src/_data/branches.json` — see "Managing Physical Clinic Branches".
 
 ---
 
@@ -353,6 +444,49 @@ Blog posts appear at `/pages/seo/blog/<slug>/` and on the health guides index pa
 4. Set `imageAlt` to describe the image
 
 ---
+
+## 🎨 Changing Website Colors and Fonts
+
+**File:** `src/_data/site.json`
+
+Theme colors and fonts are controlled through the `branding.colors` object in `site.json`.
+These values are used as CSS custom properties throughout the site.
+
+```json
+"branding": {
+  "colors": {
+    "primary": "#0E6A7C",
+    "primaryDark": "#0A4A58",
+    "accent": "#E4A94F",
+    "heading": "#0B3A4A",
+    "dark": "#0B2B36",
+    "surface": "#F3F9FA",
+    "text": "#2F4550",
+    "muted": "#5A707C",
+    "light": "#5FB4C4"
+  }
+}
+```
+
+### Change a Color
+1. Find the color you want to change in `src/_data/site.json` → `branding.colors`
+2. Replace the hex value with your new color (e.g., `"primary": "#1A5F7A"`)
+3. Run `npm run build` to regenerate the site with the new colors
+4. All components using that color token update automatically
+
+### Available Color Tokens
+- `primary` — Main brand color (buttons, links, accents)
+- `primaryDark` — Darker variant for hover states
+- `accent` — Highlight color for calls to action
+- `heading` — Heading text color
+- `dark` — Dark backgrounds
+- `surface` — Light background surfaces
+- `text` — Main body text color
+- `muted` — Muted/secondary text
+- `light` — Light accent backgrounds
+
+---
+
 
 ## 🖼️ Adding Treatment Images
 

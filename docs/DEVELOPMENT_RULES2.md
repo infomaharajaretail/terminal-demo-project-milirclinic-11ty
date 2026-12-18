@@ -65,12 +65,14 @@ Every content record supports `enabled: true` / `enabled: false`.
 
 ---
 
-## 7. Adding a Physical Clinic Branch (Future)
+## 7. Adding a Physical Clinic Branch
 
-1. Create a separate `branches.json` data file (do not reuse locations.json)
-2. Fields: `id`, `enabled`, `name`, `address`, `city`, `state`, `pincode`, `latitude`, `longitude`, `phone`, `googleMapLink`, `googleDirectionLink`, `doctors[]`, `departments[]`, `services[]`, `appointmentUrl`
-3. Connect doctors/departments/services via ID references, not duplication
-4. Only publish verified physical branch information
+1. Add a record to `src/_data/branches.json` with `id`, `enabled`, `slug`, `name`, `address`, `city`, `state`, `pincode`, `latitude`, `longitude`, `phone`, `googleMapLink`, `googleDirectionLink`, `doctors[]`, `departments[]`, `services[]`, `appointmentUrl`
+2. **Branches are physical clinic locations, not SEO service areas.** Do not confuse with `locations.json` service areas.
+3. Set `enabled: false` by default (draft). Enable only after content and location verification.
+4. Connect doctors/departments/services via ID references, not duplication
+5. Only publish verified physical branch information
+6. Branch pages auto-generate at `/pages/branches/<slug>/` when enabled
 
 ---
 
@@ -134,7 +136,21 @@ Every content record supports `enabled: true` / `enabled: false`.
   department intro/approach, location description/sections/FAQs
 - Keywords are matched case-insensitively, longest first, first occurrence per URL only
 
-## 14. Template Rules
+## 14. Doctor Detail Fields Rules
+
+- Doctor detail fields are optional: `areasOfExpertise`, `education`, `experience`,
+  `awards`, `academicContributions`, `memberships`, `languages`
+- Each field renders only when non-empty — no empty headings or placeholders
+- **Never invent qualifications, registrations, awards, memberships or achievements.**
+  Only real, verified data may be entered
+- Placeholder values must be clearly marked (e.g., "PLACEHOLDER — replace with verified
+  institution") and must not be published as genuine
+- Render order: Profile → Areas of Expertise → Education & Training → Professional
+  Experience → Awards & Achievements → Academic & Research Contributions → Professional
+  Memberships → Languages Known → Services → Branches → Appointment form
+- Doctor JSON-LD includes `knowsLanguage`, `alumniOf`, and `hasCredential` where data exists
+
+## 16. Template Rules
 
 - Use `| published` filter when listing services: `services | published | where: "category", cat.slug`
 - Use `| tokens: site` for text containing clinic data placeholders
@@ -144,7 +160,7 @@ Every content record supports `enabled: true` / `enabled: false`.
 
 ---
 
-## 13. Build & Validation Rules
+## 17. Build & Validation Rules
 
 - Always run `npm run build` and `npm run validate` after changes
 - Run `node scripts/validate-config.js` to validate JSON data
@@ -154,7 +170,7 @@ Every content record supports `enabled: true` / `enabled: false`.
 
 ---
 
-## 14. Git Rules
+## 18. Git Rules
 
 - Commit on the feature branch `feature/mil-v1-to-v2-modernization`
 - Create meaningful commits per logical stage (P-01 through P-16)

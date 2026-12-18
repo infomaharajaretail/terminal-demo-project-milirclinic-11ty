@@ -18,9 +18,11 @@ eleventyComputed:
 ---
 {%- comment -%}
   Doctor profile page. Generated only for enabled doctors.
-  Shows doctor details, their services (enabled only), branch placeholders,
+  Shows doctor details (with optional fields rendered only when present),
+  their services (enabled only), practice locations (enabled branches only),
   and an appointment form.
-  Branch data is placeholder-only until branches.json is implemented.
+  Optional fields (areasOfExpertise, education, experience, awards,
+  academicContributions, memberships, languages) render only when non-empty.
 {%- endcomment -%}
 {%- assign drDept = departments | where: "slug", doctor.department | first -%}
 {%- assign doctorServices = services | published | where: "department", doctor.department | first %}{% comment %}filter by department%}{% endcomment %}
@@ -29,6 +31,13 @@ eleventyComputed:
 {%- for s in allDoctorServices -%}
   {%- if s.department == doctor.department -%}
     {%- assign drServices = drServices | push: s -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign doctorBranches = [] -%}
+{%- for bid in doctor.branchIds -%}
+  {%- assign foundBranch = branches | where: "id", bid | first -%}
+  {%- if foundBranch.enabled != false -%}
+    {%- assign doctorBranches = doctorBranches | push: foundBranch -%}
   {%- endif -%}
 {%- endfor -%}
 {% include "partials/breadcrumbs.liquid" %}
@@ -55,8 +64,104 @@ eleventyComputed:
       <p>{{ doctor.bio | tokens: site }}</p>
     </section>
 
+    {%- if doctor.areasOfExpertise.size > 0 -%}
+    <section class="mb-5 border-top pt-3">
+      <h2>Areas of Expertise</h2>
+      <ul class="list-unstyled">
+        {%- for area in doctor.areasOfExpertise -%}
+        <li class="mb-2">{{ area }}</li>
+        {%- endfor -%}
+      </ul>
+    </section>
+    {%- endif -%}
+
+    {%- if doctor.education.size > 0 -%}
+    <section class="mb-5 border-top pt-3">
+      <h2>Education &amp; Training</h2>
+      <ul class="list-unstyled">
+        {%- for edu in doctor.education -%}
+        <li class="mb-3">
+          <strong>{{ edu.degree }}</strong>{% if edu.institution.size > 0 %} — {{ edu.institution }}{% endif %}{% if edu.year %} ({{ edu.year }}){% endif %}
+        </li>
+        {%- endfor -%}
+      </ul>
+    </section>
+    {%- endif -%}
+
+    {%- if doctor.experience.size > 0 -%}
+    <section class="mb-5 border-top pt-3">
+      <h2>Professional Experience</h2>
+      <ul class="list-unstyled">
+        {%- for exp in doctor.experience -%}
+        <li class="mb-3">
+          <strong>{{ exp.role }}</strong>{% if exp.organization.size > 0 %}, {{ exp.organization }}{% endif %}{% if exp.period.size > 0 %} — {{ exp.period }}{% endif %}
+          {%- if exp.description.size > 0 -%}
+          <p class="text-muted small mt-1">{{ exp.description }}</p>
+          {%- endif -%}
+        </li>
+        {%- endfor -%}
+      </ul>
+    </section>
+    {%- endif -%}
+
+    {%- if doctor.awards.size > 0 -%}
+    <section class="mb-5 border-top pt-3">
+      <h2>Awards &amp; Achievements</h2>
+      <ul class="list-unstyled">
+        {%- for award in doctor.awards -%}
+        <li class="mb-3">
+          <strong>{{ award.title }}</strong>{% if award.year.size > 0 %} ({{ award.year }}){% endif %}
+          {%- if award.description.size > 0 -%}
+          <p class="text-muted small mt-1">{{ award.description }}</p>
+          {%- endif -%}
+        </li>
+        {%- endfor -%}
+      </ul>
+    </section>
+    {%- endif -%}
+
+    {%- if doctor.academicContributions.size > 0 -%}
+    <section class="mb-5 border-top pt-3">
+      <h2>Academic &amp; Research Contributions</h2>
+      <ul class="list-unstyled">
+        {%- for ac in doctor.academicContributions -%}
+        <li class="mb-3">
+          <strong>{{ ac.title }}</strong>{% if ac.year.size > 0 %} ({{ ac.year }}){% endif %}
+          {%- if ac.description.size > 0 -%}
+          <p class="text-muted small mt-1">{{ ac.description }}</p>
+          {%- endif -%}
+        </li>
+        {%- endfor -%}
+      </ul>
+    </section>
+    {%- endif -%}
+
+    {%- if doctor.memberships.size > 0 -%}
+    <section class="mb-5 border-top pt-3">
+      <h2>Professional Memberships</h2>
+      <ul class="list-unstyled">
+        {%- for m in doctor.memberships -%}
+        <li class="mb-2">
+          <strong>{{ m.name }}</strong>{% if m.abbreviation.size > 0 %} ({{ m.abbreviation }}){% endif %}{% if m.year.size > 0 %}, {{ m.year }}{% endif %}
+        </li>
+        {%- endfor -%}
+      </ul>
+    </section>
+    {%- endif -%}
+
+    {%- if doctor.languages.size > 0 -%}
+    <section class="mb-5 border-top pt-3">
+      <h2>Languages Known</h2>
+      <ul class="list-unstyled">
+        {%- for lang in doctor.languages -%}
+        <li class="mb-2">{{ lang }}</li>
+        {%- endfor -%}
+      </ul>
+    </section>
+    {%- endif -%}
+
     {%- if drServices.size > 0 -%}
-    <section class="mb-5">
+    <section class="mb-5 border-top pt-3">
       <h2>Services</h2>
       <p class="text-muted small">Treatments in {{ drDept.name }} that {{ doctor.name }} may be involved with.</p>
       <div class="row g-3">
@@ -75,38 +180,30 @@ eleventyComputed:
     </section>
     {%- endif -%}
 
-    {%- assign doctorBranches = [] -%}
-{%- for bid in doctor.branchIds -%}
-  {%- assign foundBranch = branches | where: "id", bid | first -%}
-  {%- if foundBranch.enabled != false -%}
-    {%- assign doctorBranches = doctorBranches | push: foundBranch -%}
-  {%- endif -%}
-{%- endfor -%}
-
-{%- if doctorBranches.size > 0 -%}
-<section class="mb-5 border-top pt-3">
-  <h2>Practice locations</h2>
-  <ul class="list-unstyled">
-    {%- for br in doctorBranches -%}
-    <li class="mb-3">
-      <h6 class="mb-1">{{ br.name }}</h6>
-      <p class="text-muted small mb-1">{{ br.address }}{% if br.city %}, {{ br.city }}{% endif %}{% if br.state %}, {{ br.state }}{% endif %}{% if br.pincode %} {{ br.pincode }}{% endif %}</p>
-      {%- if br.phone -%}
-      <p class="text-muted small mb-1"><i class="bi bi-telephone me-1" aria-hidden="true"></i> <a href="tel:{{ br.phone }}">{{ br.phone }}</a></p>
-      {%- endif -%}
-      {%- if br.googleMapLink -%}
-      <p class="text-muted small mb-0"><i class="bi bi-map me-1" aria-hidden="true"></i> <a href="{{ br.googleMapLink }}" target="_blank" rel="noopener noreferrer">Open in Google Maps</a></p>
-      {%- endif -%}
-    </li>
-    {%- endfor -%}
-  </ul>
-</section>
-{%- else -%}
-<section class="mb-5 border-top pt-3">
-  <h2>Practice locations</h2>
-  <p class="text-muted small">No branch information recorded. Contact the clinic for practice locations.</p>
-</section>
-{%- endif -%}
+    {%- if doctorBranches.size > 0 -%}
+    <section class="mb-5 border-top pt-3">
+      <h2>Practice locations</h2>
+      <ul class="list-unstyled">
+        {%- for br in doctorBranches -%}
+        <li class="mb-3">
+          <h6 class="mb-1">{{ br.name }}</h6>
+          <p class="text-muted small mb-1">{{ br.address }}{% if br.city %}, {{ br.city }}{% endif %}{% if br.state %}, {{ br.state }}{% endif %}{% if br.pincode %} {{ br.pincode }}{% endif %}</p>
+          {%- if br.phone -%}
+          <p class="text-muted small mb-1"><i class="bi bi-telephone me-1" aria-hidden="true"></i> <a href="tel:{{ br.phone }}">{{ br.phone }}</a></p>
+          {%- endif -%}
+          {%- if br.googleMapLink -%}
+          <p class="text-muted small mb-0"><i class="bi bi-map me-1" aria-hidden="true"></i> <a href="{{ br.googleMapLink }}" target="_blank" rel="noopener noreferrer">Open in Google Maps</a></p>
+          {%- endif -%}
+        </li>
+        {%- endfor -%}
+      </ul>
+    </section>
+    {%- else -%}
+    <section class="mb-5 border-top pt-3">
+      <h2>Practice locations</h2>
+      <p class="text-muted small">No branch information recorded. Contact the clinic for practice locations.</p>
+    </section>
+    {%- endif -%}
 
     <section class="mb-5 border-top pt-3">
       <h2>Book an appointment with {{ doctor.name }}</h2>

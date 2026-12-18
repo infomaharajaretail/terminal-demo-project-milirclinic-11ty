@@ -221,13 +221,16 @@ Doctor profile pages are generated at `/pages/doctors/<slug>/` for each enabled 
 - Template: `src/pages/doctor-detail.liquid` (pagination over `enabledDoctors` data file)
 - Data file: `src/_data/enabledDoctors.js` (filters `doctors.json` by `enabled !== false`)
 - Disabled doctors do not generate pages or appear in listings
-- Each page shows: doctor details (name, qualifications, specialization, bio), services
-  in their department (enabled only), branch placeholders (until `branches.json` exists),
-  and an appointment form
+- Each page shows: doctor details (name, qualifications, specialization, bio), optional detail
+  fields (areasOfExpertise, education, experience, awards, academicContributions, memberships,
+  languages — render only when present), services in their department (enabled only),
+  branch placeholders (from `branches.json`, enabled only), and an appointment form
 - "View profile" link on doctor cards in `doctor-card.liquid`
 - Added to sitemap.xml and llms.txt automatically (enabled doctors only)
-- Person + Physician JSON-LD in `schema.liquid`
+- Person + Physician JSON-LD in `schema.liquid`, including knowsLanguage, alumniOf,
+  and hasCredential where data exists
 - SEO: per-page canonical, robots, ogImage via `eleventyComputed`
+- Schema reference: `docs/doctor-schema.json`
 
 ## 11. Smart Links (links.json)
 
@@ -315,50 +318,236 @@ Disabled/excluded content never appears.
 
 ---
 
-## 15. Future Physical Branch Model
+## 15. Physical Branch Model (IMPLEMENTED)
 
-This section documents a planned (not yet implemented) extension for managing physical clinic branches. No `branches.json` file or branch templates exist yet — this is documentation only.
+Physical branches are managed via `src/_data/branches.json`, kept separate from SEO
+service-area locations (`locations.json`). Service areas describe regions the clinic
+serves; branches are actual physical premises with addresses, phone numbers, and
+on-site doctors.
 
 ### Separate Data Source
 
 Physical branches must be kept separate from SEO service-area locations (`locations.json`). Service areas describe regions the clinic serves; branches are actual physical premises with addresses, phone numbers, and on-site doctors.
 
-Create `src/_data/branches.json` when needed. Each branch record:
+### Data Source: `src/_data/branches.json`
 
-```json
-{
-  "id": "branch-kanchipuram-main",
-  "enabled": true,
-  "name": "MILIR Kanchipuram Main Clinic",
-  "address": "No. 84B, Kamarajar Street",
-  "city": "Kanchipuram",
-  "state": "Tamilnadu",
-  "pincode": "631502",
-  "latitude": 12.8333,
-  "longitude": 79.7000,
-  "phone": "+919361530160",
-  "googleMapLink": "https://www.google.com/maps/...",
-  "googleDirectionLink": "https://www.google.com/maps/search/?api=1&query=...",
-  "doctors": ["dr-saranya"],
-  "departments": ["dermatology-skin-cosmetology"],
-  "services": ["chemical-peels", "hydrafacial"],
-  "appointmentUrl": "/pages/appointment/"
-}
-```
+Each branch record supports:
+`id, enabled, slug, name, address, city, state, pincode, latitude, longitude, phone,
+googleMapLink, googleDirectionLink, doctors[] (doctor IDs), departments[] (department IDs),
+services[] (service slugs), appointmentUrl, image, imageAlt, imageWidth, imageHeight,
+seoTitle, seoDescription, canonicalUrl, noindex, displayOrder, translations.`
+
+Placeholder records may be created for testing but must be clearly marked and
+`enabled: false`. Only verified physical branches should be published.
 
 ### Relationship Model
 
-- **`branches.json`** — branch records with `doctors[]`, `departments[]`, `services[]` as ID references (slugs/IDs from other JSON files). No data duplication.
-- **`doctors.json`** — can reference a branch ID via a `branchId` field (optional) when a doctor practices at a specific physical branch.
-- **`locations.json`** — remains SERVICE AREAS (SEO only). Never describes a physical branch. Never contains addresses, phone numbers, or doctor assignments that imply physical presence.
+- **`branches.json`** — branch records with `doctors[]`, `departments[]`, `services[]`
+  as ID references. No data duplication.
+- **`doctors.json`** — `branchIds[]` field references branch IDs. A doctor can be
+  associated with multiple branches; a branch's `doctors[]` can list many doctors.
+- **`locations.json`** — remains SERVICE AREAS (SEO only). Never describes a physical
+  branch. Never contains addresses, phone numbers, or doctor assignments that imply
+  physical presence.
 
 ### Page Generation
 
-When implemented, branch pages would be generated via Eleventy pagination over an `enabledBranches` collection (filtering by `enabled !== false`), analogous to `enabledServices` and `enabledLocations`.
+Branch pages are generated via Eleventy pagination over an `enabledBranches` collection
+(filtering by `enabled !== false`), analogous to `enabledServices` and `enabledLocations`.
+Pages render at `/pages/branches/<slug>/` via `src/pages/branch-detail.liquid`.
+
+Branch pages are added to `sitemap.xml` and `llms.txt` automatically (enabled branches only).
+
+### JSON-LD
+
+Branch pages emit `LocalBusiness` schema with address, geo coordinates, telephone,
+hasMap, employee (doctors as Person), and hasOfferCatalog (services).
 
 ### Rules
 
-1. **Never infer a physical branch from a service-area entry.** A location in `locations.json` is an SEO service area, not a clinic branch.
-2. **Never duplicate branch information across doctors.** Use IDs/references to connect records.
-3. **Only publish verified physical branch information.** Placeholder or draft branches must have `enabled: false`.
-4. **Do not create `branches.json` or branch templates until an actual physical branch requirement exists.** Avoid building unnecessary complexity before it is justified.
+1. **Never infer a physical branch from a service-area entry.** A location in
+   `locations.json` is an SEO service area, not a clinic branch.
+2. **Never duplicate branch information across doctors.** Use IDs/references to connect
+   records.
+3. **Only publish verified physical branch information.** Placeholder or draft branches
+   must have `enabled: false`.
+4. **Doctor `branchIds[]` must reference existing branch IDs** — validated by
+   `scripts/validate-config.js`.
+
+## 16. Future Scope — Pioneer Clinic Website Features (Developer POV)
+
+The following features can be added to the MILIR website as requirements evolve. Each
+item describes what it is, why it matters for a clinic website, and a developer-level
+implementation approach.
+
+### Multi-language (Tamil) Support
+
+**What:** Complete the translation-ready structure already present in data files
+(`translations` fields on services, doctors, departments, locations) with Tamil (`ta`)
+locale support, hreflang tags, and per-locale pages.
+
+**Why:** MILIR serves a Tamil-speaking population in Kanchipuram and surrounding areas.
+Tamil content improves accessibility and local search visibility.
+
+**Implementation:** Add `translations.ta` to data records; create locale-specific page
+variants; add `hreflang` alternates in `head.liquid`; route `/ta/` paths via Eleventy
+pagination over translated data.
+
+### Online Booking with Calendar/Availability
+
+**What:** Real-time appointment slot selection with confirmation, integrated with the
+existing Cloudflare worker appointment form.
+
+**Why:** Reduces phone call volume and gives patients 24/7 booking capability.
+
+**Implementation:** Extend `appointment-form.js` with a calendar picker; add availability
+checking against the worker; add confirmation email/SMS; store booked slots in a
+database or worker-managed store.
+
+### Patient Portal
+
+**What:** Secure login for patients to view appointment history and medical records.
+
+**Why:** Improves patient engagement and retention.
+
+**Implementation:** Add authentication (e.g., OAuth2 or session-based), secure patient
+data storage, role-based access control, and HTTPS everywhere. Requires backend
+integration beyond static site generation.
+
+### Doctor Booking / Per-Doctor Schedule Pages
+
+**What:** Individual doctor availability calendars with direct booking.
+
+**Why:** Patients often want to book with a specific doctor.
+
+**Implementation:** Add `availability` field to doctor records; build calendar views;
+integrate with the online booking system.
+
+### Branch Hours and Google Business Profile Sync
+
+**What:** Per-branch opening hours and sync with Google Business Profile.
+
+**Why:** Branch pages now exist; hours information makes them more useful.
+
+**Implementation:** Add `hours` field to `branches.json`; render opening hours on branch
+pages; use Google Business Profile API for sync (manual or automated).
+
+### Service Price/Estimate Calculators
+
+**What:** Interactive tools that estimate treatment costs based on user inputs.
+
+**Why:** Helps patients plan and increases conversion.
+
+**Implementation:** Add pricing data to service records; build JavaScript calculators;
+include medical disclaimers.
+
+### Before/After Galleries (with Consent Workflow)
+
+**What:** Patient photo galleries showing treatment results, with explicit consent
+management.
+
+**Why:** Builds trust for cosmetic and dermatology treatments.
+
+**Implementation:** Add `gallery` records with `consent` flag; admin approval workflow;
+photo upload via CMS or Git-based workflow.
+
+### Rich Content CMS (Decap/Netlify CMS)
+
+**What:** A content management UI over the existing JSON files for non-technical editors.
+
+**Why:** Allows clinic staff to update content without editing JSON directly.
+
+**Implementation:** Integrate Decap CMS or Netlify CMS; map CMS collections to JSON
+files; preserve JSON validation via `validate-config.js`.
+
+### Blog Authoring Workflow
+
+**What:** Categories, tags, RSS feed, and author attribution for blog posts.
+
+**Why:** Improves content organization and discovery.
+
+**Implementation:** Add `category`, `tags`, `author` fields to `blog.json`; build
+category/tag archive pages; generate RSS feed template.
+
+### Accessibility (WCAG 2.1 AA) Audit Pass
+
+**What:** Systematic accessibility review and remediation.
+
+**Why:** Healthcare websites must be accessible to all patients, including those with
+disabilities.
+
+**Implementation:** Audit color contrast, keyboard navigation, ARIA labels, focus
+indicators; fix issues in templates and CSS.
+
+### Performance Budget / Lighthouse CI
+
+**What:** Automated performance monitoring with budgets for load time, accessibility,
+SEO, and best practices.
+
+**Why:** Ensures the site remains fast and reliable as content grows.
+
+**Implementation:** Add Lighthouse CI to CI/CD pipeline; set performance budgets;
+monitor over time.
+
+### Analytics and Consent (GA4, Privacy-First)
+
+**What:** Privacy-conscious analytics with consent management.
+
+**Why:** Tracks usage while respecting patient privacy and regulatory requirements.
+
+**Implementation:** Add GA4 with consent banner; only load scripts after consent;
+respect Do Not Track.
+
+### Schema Expansion
+
+**What:** Additional schema.org types: FAQPage, HowTo, VideoObject, Review/AggregateRating.
+
+**Why:** Enhances search visibility with rich results.
+
+**Implementation:** Add to `schema.liquid` only when genuine data exists — never fabricate
+reviews or ratings. Review and Doctor schema already implemented.
+
+### E-commerce / Teleconsult
+
+**What:** Online product sales and video consultation booking.
+
+**Why:** Expands revenue channels beyond in-person visits.
+
+**Implementation:** Integrate payment processor; video conferencing API; HIPAA-compliant
+handling of health data.
+
+### WhatsApp Business API
+
+**What:** WhatsApp integration for appointment reminders and patient communication.
+
+**Why:** WhatsApp is widely used in India for clinic communication.
+
+**Implementation:** Integrate WhatsApp Business API for automated reminders and
+two-way messaging.
+
+### Chat → Appointment Handoff
+
+**What:** Seamless transition from chatbot conversation to appointment booking.
+
+**Why:** Reduces friction for patients who start in the chatbot.
+
+**Implementation:** Pass chatbot context (selected service, doctor preference) to the
+appointment form via URL parameters or localStorage.
+
+### PWA / Offline Support
+
+**What:** Progressive Web App capabilities with offline fallback.
+
+**Why:** Allows access to clinic information even without internet connectivity.
+
+**Implementation:** Add service worker; cache critical assets; offline fallback page.
+
+### Image Optimization Pipeline (AVIF/WebP Responsive srcset)
+
+**What:** Automated image optimization with modern formats and responsive sizing.
+
+**Why:** Reduces page load times, especially on mobile networks.
+
+**Implementation:** Add image processing build step; generate WebP/AVIF variants;
+use `srcset` and `sizes` attributes in templates.
+

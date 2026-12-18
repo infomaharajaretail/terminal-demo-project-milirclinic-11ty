@@ -17,7 +17,39 @@
     ],
     "photo": null,
     "photoAlt": null,
-    "bio": "Dr. Saranya is a dermatologist (MBBS, DDVL) with 14 years of experience, associated with the Dermatology, Skin & Cosmetology department at {name}."
+    "bio": "Dr. Saranya is a dermatologist (MBBS, DDVL) with 14 years of experience, associated with the Dermatology, Skin & Cosmetology department at {name}.",
+    "areasOfExpertise": [
+      "Dermatology",
+      "Skin & Cosmetology",
+      "Hair Care"
+    ],
+    "education": [
+      {
+        "degree": "MBBS",
+        "institution": "PLACEHOLDER — replace with verified institution",
+        "year": null
+      },
+      {
+        "degree": "DDVL",
+        "institution": "PLACEHOLDER — replace with verified institution",
+        "year": null
+      }
+    ],
+    "experience": [
+      {
+        "role": "Dermatologist",
+        "organization": "PLACEHOLDER — replace with verified organization",
+        "period": null,
+        "description": null
+      }
+    ],
+    "awards": [],
+    "academicContributions": [],
+    "memberships": [],
+    "languages": [
+      "English",
+      "Tamil"
+    ]
   },
   {
     "id": "dr-hariganesh",
@@ -37,6 +69,33 @@
     ],
     "photo": null,
     "photoAlt": null,
-    "bio": "Dr. Hariganesh is an oral pathologist (MDS) with 15 years of experience, associated with the Dental Care & Oral Pathology department at {name}."
+    "bio": "Dr. Hariganesh is an oral pathologist (MDS) with 15 years of experience, associated with the Dental Care & Oral Pathology department at {name}.",
+    "areasOfExpertise": [
+      "Oral Pathology",
+      "Dental Care",
+      "Biopsies"
+    ],
+    "education": [
+      {
+        "degree": "MDS",
+        "institution": "PLACEHOLDER — replace with verified institution",
+        "year": null
+      }
+    ],
+    "experience": [
+      {
+        "role": "Oral Pathologist",
+        "organization": "PLACEHOLDER — replace with verified organization",
+        "period": null,
+        "description": null
+      }
+    ],
+    "awards": [],
+    "academicContributions": [],
+    "memberships": [],
+    "languages": [
+      "English",
+      "Tamil"
+    ]
   }
 ]

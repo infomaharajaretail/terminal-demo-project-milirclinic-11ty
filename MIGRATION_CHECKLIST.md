@@ -30,6 +30,10 @@
 - [x] FEATURE-4 Department service counts — auto-computed, singular/plural, on all listing templates
 - [x] FEATURE-5 blog.json image fields — image, imageAlt, imageWidth, imageHeight, imageLoading on all 4 entries
 - [x] FEATURE-6 links.json smart-link mapping — enhanced schema, smartLink filter, validation in validate-config.js
+- [x] FEATURE-7 Physical branches live — branches.json, enabledBranches.js, branch-detail.liquid, doctor multi-branch, LocalBusiness schema, sitemap + llms.txt
+- [x] FEATURE-8 Doctor detail fields — optional fields (areasOfExpertise, education, experience, awards, academicContributions, memberships, languages), render-if-present, Person JSON-LD enhancements
+- [x] FEATURE-9 Theme tokens — site.json branding.colors, CSS custom properties, doctor services UI redesign
+- [x] FEATURE-10 Production readiness audit — PRODUCTION_READINESS.md, future scope documentation
 
 ## Documentation
 - [x] docs/DEVELOPER_NOTES2.md — final architecture
