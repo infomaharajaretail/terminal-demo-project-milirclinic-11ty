@@ -1,7 +1,7 @@
 [
   {
     "id": "branch-kanchipuram-main",
-    "enabled": false,
+    "enabled": true,
     "slug": "kanchipuram-main",
     "name": "MILIR Kanchipuram Main Clinic",
     "address": "No. 84B, Kamarajar Street",
@@ -39,7 +39,7 @@
   },
   {
     "id": "branch-walajabad",
-    "enabled": false,
+    "enabled": true,
     "slug": "walajabad-clinic",
     "name": "MILIR Walajabad Clinic",
     "address": null,
