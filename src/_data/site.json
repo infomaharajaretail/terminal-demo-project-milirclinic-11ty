@@ -58,15 +58,15 @@
     "ogImageAlt": "MILIR Skin & Dental Care - Dermatology, Skin & Cosmetology, Dental Care & Oral Pathology",
     "themeColor": "#0E6A7C",
     "colors": {
-  "primary": "#176B5B",
-  "primaryDark": "#105448",
-  "accent": "#55BFA5",
-  "heading": "#173B35",
-  "dark": "#102A26",
-  "surface": "#F6F9F8",
-  "text": "#334B45",
-  "muted": "#788B84",
-  "light": "#C4E8DC"
+      "primary": "#0E6A7C",
+      "primaryDark": "#0A4A58",
+      "accent": "#E4A94F",
+      "heading": "#0B3A4A",
+      "dark": "#0B2B36",
+      "surface": "#F3F9FA",
+      "text": "#2F4550",
+      "muted": "#5A707C",
+      "light": "#5FB4C4"
     },
     "logoPng": "icon-512.png"
   },

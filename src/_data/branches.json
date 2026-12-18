@@ -1,0 +1,117 @@
+[
+  {
+    "id": "branch-kanchipuram-main",
+    "enabled": false,
+    "slug": "kanchipuram-main",
+    "name": "MILIR Kanchipuram Main Clinic",
+    "address": "No. 84B, Kamarajar Street",
+    "city": "Kanchipuram",
+    "state": "Tamilnadu",
+    "pincode": "631502",
+    "latitude": 12.8333,
+    "longitude": 79.7000,
+    "phone": "+919361530160",
+    "googleMapLink": null,
+    "googleDirectionLink": null,
+    "doctors": [
+      "dr-saranya"
+    ],
+    "departments": [
+      "dermatology-skin-cosmetology"
+    ],
+    "services": [
+      "chemical-peels",
+      "hydrafacial",
+      "root-canal-treatment"
+    ],
+    "appointmentUrl": "/pages/appointment/",
+    "image": null,
+    "imageAlt": null,
+    "imageWidth": null,
+    "imageHeight": null,
+    "seoTitle": "MILIR Kanchipuram Main Clinic - Physical Location",
+    "seoDescription": "Placeholder branch page for MILIR Skin & Dental Care Kanchipuram main clinic. Not yet verified as a physical branch.",
+    "canonicalUrl": null,
+    "noindex": true,
+    "displayOrder": 1,
+    "translations": {},
+    "_note": "PLACEHOLDER — not yet verified as a physical branch. Do not publish until verified."
+  },
+  {
+    "id": "branch-walajabad",
+    "enabled": false,
+    "slug": "walajabad-clinic",
+    "name": "MILIR Walajabad Clinic",
+    "address": null,
+    "city": "Walajabad",
+    "state": "Tamilnadu",
+    "pincode": null,
+    "latitude": null,
+    "longitude": null,
+    "phone": null,
+    "googleMapLink": null,
+    "googleDirectionLink": null,
+    "doctors": [
+      "dr-hariganesh"
+    ],
+    "departments": [
+      "dental-care-oral-pathology"
+    ],
+    "services": [
+      "dental-implants",
+      "dental-crowns",
+      "digital-x-rays"
+    ],
+    "appointmentUrl": "/pages/appointment/",
+    "image": null,
+    "imageAlt": null,
+    "imageWidth": null,
+    "imageHeight": null,
+    "seoTitle": "MILIR Walajabad Clinic - Physical Location",
+    "seoDescription": "Placeholder branch page for MILIR Skin & Dental Care Walajabad clinic. Not yet verified as a physical branch.",
+    "canonicalUrl": null,
+    "noindex": true,
+    "displayOrder": 2,
+    "translations": {},
+    "_note": "PLACEHOLDER — not yet verified as a physical branch. Do not publish until verified."
+  },
+  {
+    "id": "branch-enathur",
+    "enabled": false,
+    "slug": "enathur-clinic",
+    "name": "MILIR Enathur Clinic",
+    "address": null,
+    "city": "Enathur",
+    "state": "Tamilnadu",
+    "pincode": null,
+    "latitude": null,
+    "longitude": null,
+    "phone": null,
+    "googleMapLink": null,
+    "googleDirectionLink": null,
+    "doctors": [
+      "dr-hariganesh"
+    ],
+    "departments": [
+      "dental-care-oral-pathology",
+      "dermatology-skin-cosmetology"
+    ],
+    "services": [
+      "biopsies",
+      "mole-removal",
+      "tattoo-removal"
+    ],
+    "appointmentUrl": "/pages/appointment/",
+    "image": null,
+    "imageAlt": null,
+    "imageWidth": null,
+    "imageHeight": null,
+    "seoTitle": "MILIR Enathur Clinic - Physical Location",
+    "seoDescription": "Placeholder branch page for MILIR Skin & Dental Care Enathur clinic. Not yet verified as a physical branch.",
+    "canonicalUrl": null,
+    "noindex": true,
+    "displayOrder": 3,
+    "translations": {},
+    "_note": "PLACEHOLDER — not yet verified as a physical branch. Do not publish until verified."
+  }
+]

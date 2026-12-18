@@ -40,6 +40,11 @@ eleventyExcludeFromCollections: true
   {%- assign urls = urls | push: dr.url -%}
 {%- endfor -%}
 
+{%- comment -%} Add enabled physical branch pages {%- endcomment -%}
+{%- for br in collections.allBranches -%}
+  {%- assign urls = urls | push: br.url -%}
+{%- endfor -%}
+
 {%- comment -%} Deduplicate URLs {%- endcomment -%}
 {%- assign urls = urls | uniq -%}
 

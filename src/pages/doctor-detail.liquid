@@ -75,31 +75,38 @@ eleventyComputed:
     </section>
     {%- endif -%}
 
-    {%- comment -%}
-      Branch placeholders. branches.json is not implemented yet (see
-      docs/DEVELOPER_NOTES2.md Section 15). When a doctor has branchIds,
-      render them here. Until branches.json exists, show a clearly-marked
-      placeholder.
-    {%- endcomment -%}
-    {%- if doctor.branchIds and doctor.branchIds.size > 0 -%}
-    <section class="mb-5 border-top pt-3">
-      <h2>Practice locations</h2>
-      <p class="text-muted small">Placeholder until branches.json is implemented.</p>
-      <ul class="list-unstyled">
-        {%- for branchId in doctor.branchIds %}
-        <li class="mb-2">
-          <strong class="text-warning">PLACEHOLDER — replace with verified branch information</strong><br>
-          <span class="text-muted">Branch ID: {{ branchId }} (enabled:false by default until reviewed)</span>
-        </li>
-        {%- endfor %}
-      </ul>
-    </section>
-    {%- else -%}
-    <section class="mb-5 border-top pt-3">
-      <h2>Practice locations</h2>
-      <p class="text-muted small">No branch information recorded. Contact the clinic for practice locations.</p>
-    </section>
-    {%- endif -%}
+    {%- assign doctorBranches = [] -%}
+{%- for bid in doctor.branchIds -%}
+  {%- assign foundBranch = branches | where: "id", bid | first -%}
+  {%- if foundBranch.enabled != false -%}
+    {%- assign doctorBranches = doctorBranches | push: foundBranch -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- if doctorBranches.size > 0 -%}
+<section class="mb-5 border-top pt-3">
+  <h2>Practice locations</h2>
+  <ul class="list-unstyled">
+    {%- for br in doctorBranches -%}
+    <li class="mb-3">
+      <h6 class="mb-1">{{ br.name }}</h6>
+      <p class="text-muted small mb-1">{{ br.address }}{% if br.city %}, {{ br.city }}{% endif %}{% if br.state %}, {{ br.state }}{% endif %}{% if br.pincode %} {{ br.pincode }}{% endif %}</p>
+      {%- if br.phone -%}
+      <p class="text-muted small mb-1"><i class="bi bi-telephone me-1" aria-hidden="true"></i> <a href="tel:{{ br.phone }}">{{ br.phone }}</a></p>
+      {%- endif -%}
+      {%- if br.googleMapLink -%}
+      <p class="text-muted small mb-0"><i class="bi bi-map me-1" aria-hidden="true"></i> <a href="{{ br.googleMapLink }}" target="_blank" rel="noopener noreferrer">Open in Google Maps</a></p>
+      {%- endif -%}
+    </li>
+    {%- endfor -%}
+  </ul>
+</section>
+{%- else -%}
+<section class="mb-5 border-top pt-3">
+  <h2>Practice locations</h2>
+  <p class="text-muted small">No branch information recorded. Contact the clinic for practice locations.</p>
+</section>
+{%- endif -%}
 
     <section class="mb-5 border-top pt-3">
       <h2>Book an appointment with {{ doctor.name }}</h2>

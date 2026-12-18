@@ -1,0 +1,150 @@
+---
+layout: layouts/base.liquid
+pageType: branch
+pagination:
+  data: enabledBranches
+  size: 1
+  alias: branch
+permalink: "pages/branches/{{ branch.slug }}/index.html"
+eleventyComputed:
+  title: "{{ branch.name }} | {{ site.seo.titleSuffix | default: site.shortName }}"
+  description: "{{ branch.seoDescription | default: branch.description | tokens: site }}"
+  robots: "{% if branch.noindex %}noindex, follow{% else %}{{ site.seo.robotsDefault }}{% endif %}"
+  canonical: "{{ branch.canonicalUrl | default: '/pages/branches/' | append: branch.slug | append: '/' }}"
+  ogImage: "{{ branch.image | default: site.branding.ogImage }}"
+  ogImageAlt: "{{ branch.imageAlt | default: site.branding.ogImageAlt }}"
+  ogImageWidth: "{{ branch.imageWidth | default: site.branding.ogImageWidth }}"
+  ogImageHeight: "{{ branch.imageHeight | default: site.branding.ogImageHeight }}"
+---
+{%- comment -%}
+  Physical branch page. Generated only for enabled branches.
+  Shows branch details, doctors at this branch (enabled only), departments
+  (enabled only), services (enabled only), and an appointment form/link.
+  This is a REAL physical location so LocalBusiness schema is correct here
+  (unlike locations.json service areas, which must remain WebPage + areaServed,
+  NO address).
+{%- endcomment -%}
+{%- assign branchDoctors = [] -%}
+{%- for dr in doctors -%}
+  {%- if dr.branchIds contains branch.id -%}
+    {%- assign branchDoctors = branchDoctors | push: dr -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign enabledBranchDoctors = branchDoctors | published -%}
+{%- assign branchDeptSlugs = [] -%}
+{%- for d in enabledBranchDoctors -%}
+  {%- if d.department -%}
+    {%- assign branchDeptSlugs = branchDeptSlugs | push: d.department -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign branchDepts = [] -%}
+{%- for dept in departments -%}
+  {%- if branchDeptSlugs contains dept.slug -%}
+    {%- assign branchDepts = branchDepts | push: dept -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign enabledBranchDepts = branchDepts | published -%}
+{%- assign branchServiceSlugs = [] -%}
+{%- for s in services -%}
+  {%- if branch.services contains s.slug -%}
+    {%- assign branchServiceSlugs = branchServiceSlugs | push: s.slug -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign branchServices = [] -%}
+{%- for s in services -%}
+  {%- if branchServiceSlugs contains s.slug -%}
+    {%- assign branchServices = branchServices | push: s -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign enabledBranchServices = branchServices | published -%}
+{% include "partials/breadcrumbs.liquid" %}
+<article class="container py-4 py-lg-5 page-content">
+  <header class="service-hero">
+    <div class="container">
+      <h1>{{ branch.name }}</h1>
+      <p class="text-muted small mb-2">{{ branch.seoTitle | default: branch.name }}</p>
+      <p class="lead">{{ branch.description | default: branch.seoDescription | tokens: site }}</p>
+      {%- if branch.address -%}
+      <p><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>
+        <span class="branch-address">{{ branch.address }}</span>,
+        {%- if branch.city -%}{{ branch.city }}, {%- endif -%}
+        {%- if branch.state -%}{{ branch.state }} {%- endif -%}
+        {%- if branch.pincode -%}{{ branch.pincode }}{%- endif -%}
+      </p>
+      {%- endif -%}
+      {%- if branch.phone -%}
+      <p><i class="bi bi-telephone me-1" aria-hidden="true"></i>
+        <a href="tel:{{ branch.phone }}">{{ branch.phone }}</a></p>
+      {%- endif -%}
+      {%- if branch.googleMapLink -%}
+      <p><i class="bi bi-map me-1" aria-hidden="true"></i>
+        <a href="{{ branch.googleMapLink }}" target="_blank" rel="noopener noreferrer">Open in Google Maps</a></p>
+      {%- endif -%}
+      {%- if branch.googleDirectionLink -%}
+      <p><i class="bi bi-geo-alt-fill me-1" aria-hidden="true"></i>
+        <a href="{{ branch.googleDirectionLink }}" target="_blank" rel="noopener noreferrer">Get Directions</a></p>
+      {%- endif -%}
+    </div>
+  </header>
+
+  <div class="container py-4">
+    {%- if enabledBranchDoctors.size > 0 -%}
+    <section class="mb-5 border-top pt-3">
+      <h2>Doctors at this branch</h2>
+      <div class="row g-4">
+        {%- for dr in enabledBranchDoctors -%}
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body">
+              <h5 class="card-title">{{ dr.name }}</h5>
+              <p class="card-text small">{{ dr.specialization }}</p>
+              <p class="card-text small">{{ dr.qualifications | join: ", " }}</p>
+              <a href="/pages/doctors/{{ dr.slug }}/" class="btn btn-sm btn-outline-primary">View profile</a>
+            </div>
+          </div>
+        </div>
+        {%- endfor -%}
+      </div>
+    </section>
+    {%- endif -%}
+
+    {%- if enabledBranchDepts.size > 0 -%}
+    <section class="mb-5 border-top pt-3">
+      <h2>Departments</h2>
+      <ul class="list-unstyled">
+        {%- for d in enabledBranchDepts -%}
+        <li class="mb-2">
+          <a href="/pages/seo/services/{{ d.slug }}/">{{ d.name }}</a>
+          <span class="text-muted small"> - {{ d.shortName }}</span>
+        </li>
+        {%- endfor -%}
+      </ul>
+    </section>
+    {%- endif -%}
+
+    {%- if enabledBranchServices.size > 0 -%}
+    <section class="mb-5 border-top pt-3">
+      <h2>Services</h2>
+      <div class="row g-3">
+        {%- for s in enabledBranchServices -%}
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body">
+              <h5 class="card-title">{{ s.name }}</h5>
+              <p class="card-text small">{{ s.summary }}</p>
+              <a href="/pages/{{ s.slug }}/" class="btn btn-sm btn-outline-primary">View treatment</a>
+            </div>
+          </div>
+        </div>
+        {%- endfor -%}
+      </div>
+    </section>
+    {%- endif -%}
+
+    <section class="mb-5 border-top pt-3">
+      <h2>Book an appointment</h2>
+      <p>{{ branch.name }} welcomes new patients. {{ branch.appointmentUrl | default: site.contact.appointmentUrl | default: "/pages/appointment/" | tokens: site }}</p>
+      <a href="{{ branch.appointmentUrl | default: '/pages/appointment/' }}" class="btn btn-custom btn-lg px-4">Request Appointment</a>
+    </section>
+  </div>
+</article>

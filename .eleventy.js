@@ -166,6 +166,11 @@ module.exports = function (eleventyConfig) {
       .filter((d) => d.enabled !== false)
       .map((d) => ({ url: `/pages/doctors/${d.slug}/`, data: d }))
   );
+  eleventyConfig.addCollection("allBranches", () =>
+    readData("branches.json", [])
+      .filter((b) => b.enabled !== false)
+      .map((b) => ({ url: `/pages/branches/${b.slug}/`, data: b }))
+  );
 
   return {
     dir: {

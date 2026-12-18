@@ -181,6 +181,116 @@ function validateLocations() {
   console.log(`locations.json: ${list.length} records validated`);
 }
 
+// ---------- branches.json ----------
+
+function validateBranches() {
+  const data = readJson("branches.json");
+  if (!data) return;
+  const list = Array.isArray(data) ? data : [];
+  const slugs = new Set();
+  const ids = new Set();
+  const phones = new Set();
+  const canonicals = new Set();
+  const doctors = readJson("doctors.json") || [];
+  const departments = readJson("departments.json") || [];
+  const services = readJson("services.json") || [];
+  const sList = Array.isArray(services) ? services : services.services || [];
+  const dList = Array.isArray(departments) ? departments : [];
+  const drList = Array.isArray(doctors) ? doctors : [];
+
+  const deptSlugs = new Set(dList.map(d => d.slug));
+  const doctorSlugs = new Set(drList.map(dr => dr.slug));
+  const serviceSlugs = new Set(sList.map(s => s.slug));
+  const branchIds = new Set(list.map(b => b.id));
+
+  // Collect branchIds referenced by doctors
+  const doctorBranchIds = new Set();
+  for (const dr of drList) {
+    for (const bid of (dr.branchIds || [])) {
+      doctorBranchIds.add(bid);
+    }
+  }
+
+  for (const b of list) {
+    const ctx = `branches.json[${b.slug || "(unknown slug)"}]`;
+    checkRequired(b, ["slug", "name"], ctx);
+    checkType(b, "enabled", "boolean", ctx);
+    checkType(b, "id", "string", ctx);
+    checkType(b, "address", "string", ctx);
+    checkType(b, "city", "string", ctx);
+    checkType(b, "state", "string", ctx);
+    checkType(b, "pincode", "string", ctx);
+    checkType(b, "latitude", "number", ctx);
+    checkType(b, "longitude", "number", ctx);
+    checkType(b, "phone", "string", ctx);
+    checkType(b, "googleMapLink", "string", ctx);
+    checkType(b, "googleDirectionLink", "string", ctx);
+    checkType(b, "doctors", "array", ctx);
+    checkType(b, "departments", "array", ctx);
+    checkType(b, "services", "array", ctx);
+    checkType(b, "appointmentUrl", "string", ctx);
+    checkType(b, "image", "string", ctx);
+    checkType(b, "imageAlt", "string", ctx);
+    checkType(b, "imageWidth", "number", ctx);
+    checkType(b, "imageHeight", "number", ctx);
+    checkType(b, "seoTitle", "string", ctx);
+    checkType(b, "seoDescription", "string", ctx);
+    checkType(b, "canonicalUrl", "string", ctx);
+    checkType(b, "noindex", "boolean", ctx);
+    checkType(b, "displayOrder", "number", ctx);
+    checkType(b, "translations", "object", ctx);
+
+    // Image reference check
+    if (b.image && !b.image.startsWith("images/") && !isUrl(b.image)) {
+      warn(`${ctx}: image "${b.image}" is not a local path or absolute URL`);
+    }
+
+    // URL checks
+    if (b.canonicalUrl && !isUrl(b.canonicalUrl)) {
+      warn(`${ctx}: canonicalUrl "${b.canonicalUrl}" is not a valid URL`);
+    }
+    if (b.googleMapLink && !isUrl(b.googleMapLink)) {
+      warn(`${ctx}: googleMapLink "${b.googleMapLink}" is not a valid URL`);
+    }
+    if (b.googleDirectionLink && !isUrl(b.googleDirectionLink)) {
+      warn(`${ctx}: googleDirectionLink "${b.googleDirectionLink}" is not a valid URL`);
+    }
+
+    // Relationship integrity
+    for (const drSlug of (b.doctors || [])) {
+      if (!doctorSlugs.has(drSlug)) {
+        err(`${ctx}: references unknown doctor "${drSlug}"`);
+      }
+    }
+    for (const deptSlug of (b.departments || [])) {
+      if (!deptSlugs.has(deptSlug)) {
+        err(`${ctx}: references unknown department "${deptSlug}"`);
+      }
+    }
+    for (const svcSlug of (b.services || [])) {
+      if (!serviceSlugs.has(svcSlug)) {
+        err(`${ctx}: references unknown service "${svcSlug}"`);
+      }
+    }
+
+    slugs.add(b.slug);
+    ids.add(b.id);
+    if (b.phone) phones.add(b.phone);
+    if (b.canonicalUrl) canonicals.add(b.canonicalUrl);
+  }
+  checkUnique(list, "slug", "branches.json");
+  checkUnique(list, "id", "branches.json");
+
+  // Doctor branchIds must reference existing branches
+  for (const bid of doctorBranchIds) {
+    if (!branchIds.has(bid)) {
+      err(`doctors.json: references unknown branchId "${bid}"`);
+    }
+  }
+
+  console.log(`branches.json: ${list.length} records validated`);
+}
+
 // ---------- testimonials.json ----------
 
 function validateTestimonials() {
@@ -379,6 +489,7 @@ validateServices();
 validateDepartments();
 validateDoctors();
 validateLocations();
+validateBranches();
 validateTestimonials();
 validateGallery();
 validateLinks();

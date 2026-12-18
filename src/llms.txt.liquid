@@ -19,6 +19,10 @@ eleventyExcludeFromCollections: true
 {% for dr in enabledDoctors -%}
 - {{ dr.name }} ({{ dr.qualifications | join: ", " }}), {{ dr.specialization }}, {{ dr.experienceYears }} years of experience. Profile: {{ site.url }}/pages/doctors/{{ dr.slug }}/
 {% endfor %}
+## Branches
+{% for br in enabledBranches -%}
+- {{ br.name }}{% if br.address %}: {{ br.address }}{% if br.city %}, {{ br.city }}{% endif %}{% if br.state %}, {{ br.state }}{% endif %}{% if br.pincode %} {{ br.pincode }}{% endif %}{% endif %}. {{ br.seoDescription | default: br.description | tokens: site }}
+{% endfor %}
 ## Departments
 {% for d in departments -%}
 - [{{ d.name }}]({{ site.url }}/pages/seo/services/{{ d.slug }}/): {{ d.blurb | tokens: site }}
