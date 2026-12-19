@@ -83,8 +83,8 @@ p { color: var(--clinic-text); }
 .btn-custom:hover, .btn-custom:focus, .appointment-submit:hover { color: var(--clinic-white); background: var(--clinic-teal-dark); transform: translateY(-1px); box-shadow: 0 7px 18px rgba(10, 74, 88, 0.25); }
 .btn-primary { background: var(--clinic-blue); border-color: var(--clinic-blue); }
 .btn-primary:hover { background: var(--clinic-teal-dark); border-color: var(--clinic-teal-dark); }
-.btn-success { background: var(--milir-success); border-color: var(--milir-success); }
-.btn-success:hover { background: var(--milir-danger); border-color: var(--milir-danger); }
+.btn-success { background: var(--clinic-success); border-color: var(--clinic-success); }
+.btn-success:hover { background: var(--clinic-danger); border-color: var(--clinic-danger); }
 
 /* ---------- Hero carousel (pure CSS slides: no image to download, fast LCP) ---------- */
 .hero-banner { padding: 0; }
@@ -211,8 +211,8 @@ footer a:hover { color: var(--brand-accent) !important; }
 @media (max-width: 575.98px) { .footer-service-list { columns: 1; } }
 .social-icons a { display: inline-block; transition: transform 0.3s; }
 .social-icons a:hover { transform: scale(1.25); }
-.whatsapp-float { position: fixed; left: 62px; bottom: 15px; z-index: 1040; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; color: var(--clinic-white); background: var(--milir-success); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16); font-size: 1.25rem; text-decoration: none; }
-.whatsapp-float:hover { color: var(--clinic-white); background: var(--milir-danger); }
+.whatsapp-float { position: fixed; left: 62px; bottom: 15px; z-index: 1040; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; color: var(--clinic-white); background: var(--clinic-success); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16); font-size: 1.25rem; text-decoration: none; }
+.whatsapp-float:hover { color: var(--clinic-white); background: var(--clinic-danger); }
 .call-float { z-index: 1040; }
 #backToTop { position: fixed; bottom: 90px; right: 20px; z-index: 999; display: flex; align-items: center; justify-content: center; width: 50px; height: 50px; border-radius: 50%; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
 #backToTop.show { opacity: 1; pointer-events: auto; }

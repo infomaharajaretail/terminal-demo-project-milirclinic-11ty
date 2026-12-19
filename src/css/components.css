@@ -26,7 +26,7 @@
       place-items: center;
       padding: 0;
       border: 0;
-      border-radius: var(--milir-radius-md);
+      border-radius: var(--clinic-radius-md);
       color: var(--clinic-white);
       background: linear-gradient(145deg, var(--clinic-teal), var(--clinic-blue));
       box-shadow: var(--clinic-shadow-md);
@@ -140,7 +140,7 @@
       height: 7px;
       margin-right: 5px;
       border-radius: 50%;
-      background: var(--milir-success);
+      background: var(--clinic-success);
     }
 
     .clinic-bot-close {
@@ -529,7 +529,7 @@ LABELS
     }
 
     .required {
-      color: var(--milir-danger);
+      color: var(--clinic-danger);
 
 font-size: 0.86rem;
 
@@ -537,7 +537,7 @@ font-weight: 600;
 }
 
 .required {
-color: var(--milir-danger);
+color: var(--clinic-danger);
 }
 
 /* =====================================================
