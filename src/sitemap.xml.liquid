@@ -10,7 +10,7 @@ eleventyExcludeFromCollections: true
 
 {%- comment -%} Add regular (non-paginated) pages {%- endcomment -%}
 {%- for page in collections.all -%}
-  {%- if page.url -%}
+  {%- if page.url and page.data.noindex != true -%}
     {%- assign urls = urls | push: page.url -%}
   {%- endif -%}
 {%- endfor -%}
@@ -32,17 +32,23 @@ eleventyExcludeFromCollections: true
 
 {%- comment -%} Add enabled service-area location pages {%- endcomment -%}
 {%- for loc in collections.allLocations -%}
-  {%- assign urls = urls | push: loc.url -%}
+  {%- if loc.data.noindex != true -%}
+    {%- assign urls = urls | push: loc.url -%}
+  {%- endif -%}
 {%- endfor -%}
 
 {%- comment -%} Add enabled doctor profile pages {%- endcomment -%}
 {%- for dr in collections.allDoctors -%}
-  {%- assign urls = urls | push: dr.url -%}
+  {%- if dr.data.noindex != true -%}
+    {%- assign urls = urls | push: dr.url -%}
+  {%- endif -%}
 {%- endfor -%}
 
 {%- comment -%} Add enabled physical branch pages {%- endcomment -%}
 {%- for br in collections.allBranches -%}
-  {%- assign urls = urls | push: br.url -%}
+  {%- if br.data.noindex != true -%}
+    {%- assign urls = urls | push: br.url -%}
+  {%- endif -%}
 {%- endfor -%}
 
 {%- comment -%} Deduplicate URLs {%- endcomment -%}

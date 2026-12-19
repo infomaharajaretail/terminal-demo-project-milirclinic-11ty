@@ -162,18 +162,26 @@ eleventyComputed:
 
     {%- if drServices.size > 0 -%}
     <section class="mb-5 border-top pt-3">
-      <h2>Services</h2>
-      <p class="text-muted small">Treatments in {{ drDept.name }} that {{ doctor.name }} may be involved with.</p>
-      <div class="row g-3">
+      <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+        <div>
+          <h2 class="mb-0">Services{{ drServices.size }}{% if drServices.size != 1 %}s{% endif %}</h2>
+          <p class="text-muted small mb-0">Treatments in {{ drDept.name }} that {{ doctor.name }} may be involved with.</p>
+        </div>
+        <a href="/pages/seo/services/{{ drDept.slug }}/" class="btn btn-sm btn-outline-secondary">View all {{ drDept.shortName }} services →</a>
+      </div>
+      <div class="row g-4">
         {%- for s in drServices %}
-        <div class="col-md-6 col-lg-4">
-          <div class="card h-100 border-0 shadow-sm">
-            <div class="card-body">
-              <h5 class="card-title">{{ s.name }}</h5>
-              <p class="card-text small">{{ s.summary }}</p>
-              <a href="/pages/{{ s.slug }}/" class="btn btn-sm btn-outline-primary">View treatment</a>
+        <div class="col-6 col-lg-4">
+          <a href="/pages/{{ s.slug }}/" class="service-card-link" aria-label="{{ s.name | escape }}: view treatment information">
+            <div class="service-card h-100">
+              <div class="service-icon" aria-hidden="true"><i class="bi {{ s.icon }}"></i></div>
+              <div class="service-card-body">
+                <h5 class="service-title">{{ s.name }}</h5>
+                <p class="service-text">{{ s.summary }}</p>
+              </div>
+              <span class="service-link">View treatment <span aria-hidden="true">→</span></span>
             </div>
-          </div>
+          </a>
         </div>
         {%- endfor %}
       </div>
