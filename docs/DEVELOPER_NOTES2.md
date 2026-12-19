@@ -231,6 +231,9 @@ Doctor profile pages are generated at `/pages/doctors/<slug>/` for each enabled 
   and hasCredential where data exists
 - SEO: per-page canonical, robots, ogImage via `eleventyComputed`
 - Schema reference: `docs/doctor-schema.json`
+- Doctor JSON-LD schema: multi-type `["Person","Physician"]` with `medicalSpecialty` (not `specialty`),
+  `affiliation` (not `worksFor`), `hasCredential` (not `jobTitle`). Schema reference:
+  `docs/doctor-schema.json`
 
 ## 11. Smart Links (links.json)
 
@@ -248,7 +251,21 @@ V1's internal keyword→URL linking behaviour is ported to V2 via `src/_data/lin
 
 - `src/_includes/partials/schema.liquid` — JSON-LD (MedicalClinic, Dentist, Service, Person, BreadcrumbList, OfferCatalog)
 - `site.json.seo` — schemaTypes, robotsDefault, aiCrawlers[] (18 bots), twitterHandle
-- `site.json.branding.colors` — theme colors
+- `site.json.branding.colors` — theme colors (client-neutral `--clinic-*` CSS custom properties emitted in `head.liquid`):
+    - `--clinic-navy`, `--clinic-blue`, `--clinic-teal`, `--clinic-teal-dark`,
+      `--clinic-text`, `--clinic-muted`, `--clinic-background`, `--brand-accent`,
+      --brand-dark`, --brand-light`,
+    - `--clinic-success`, `--clinic-warning`, `--clinic-danger`, `--clinic-info`,
+    - `--clinic-border`, `--clinic-border-subtle`,
+    - `--clinic-card-bg`, `--clinic-card-shadow`,
+    - `--clinic-nav-bg`, `--clinic-nav-text`,
+    - `--clinic-footer-bg`, `--clinic-footer-text`,
+    - `--clinic-button-primary-bg`, `--clinic-button-primary-text`, `--clinic-button-primary-hover`,
+    - `--clinic-link-color`, `--clinic-link-hover`,
+    - `--clinic-radius-sm`, `--clinic-radius-md`, `--clinic-radius-lg`,
+    - `--clinic-shadow-sm`, `--clinic-shadow-md`, `--clinic-shadow-lg`,
+    - `--clinic-font-heading`, `--clinic-font-body`,
+    - `--clinic-spacing-unit`, `--clinic-container-max-width`
 - `head.liquid` — meta tags, Open Graph, Twitter cards
 - Canonical URLs from `site.url`
 

@@ -136,21 +136,13 @@ Every content record supports `enabled: true` / `enabled: false`.
   department intro/approach, location description/sections/FAQs
 - Keywords are matched case-insensitively, longest first, first occurrence per URL only
 
-## 14. Doctor Detail Fields Rules
+## 14. Client-Neutral Naming Rules
 
-- Doctor detail fields are optional: `areasOfExpertise`, `education`, `experience`,
-  `awards`, `academicContributions`, `memberships`, `languages`
-- Each field renders only when non-empty — no empty headings or placeholders
-- **Never invent qualifications, registrations, awards, memberships or achievements.**
-  Only real, verified data may be entered
-- Placeholder values must be clearly marked (e.g., "PLACEHOLDER — replace with verified
-  institution") and must not be published as genuine
-- Render order: Profile → Areas of Expertise → Education & Training → Professional
-  Experience → Awards & Achievements → Academic & Research Contributions → Professional
-  Memberships → Languages Known → Services → Branches → Appointment form
-- Doctor JSON-LD includes `knowsLanguage`, `alumniOf`, and `hasCredential` where data exists
+- CSS custom property names (`--*`) must be client-neutral — use `clinic-*`, not client-specific names like `--milir-*`.
+- CSS class names must not reference client-specific names or brand names.
+- All reusable CSS component classes use generic descriptive names.
 
-## 16. Template Rules
+## 15. Doctor Detail Fields Rules
 
 - Use `| published` filter when listing services: `services | published | where: "category", cat.slug`
 - Use `| tokens: site` for text containing clinic data placeholders
@@ -160,7 +152,7 @@ Every content record supports `enabled: true` / `enabled: false`.
 
 ---
 
-## 17. Build & Validation Rules
+## 16. Build & Validation Rules
 
 - Always run `npm run build` and `npm run validate` after changes
 - Run `node scripts/validate-config.js` to validate JSON data
@@ -170,7 +162,7 @@ Every content record supports `enabled: true` / `enabled: false`.
 
 ---
 
-## 18. Git Rules
+## 17. Git Rules
 
 - Commit on the feature branch `feature/mil-v1-to-v2-modernization`
 - Create meaningful commits per logical stage (P-01 through P-16)

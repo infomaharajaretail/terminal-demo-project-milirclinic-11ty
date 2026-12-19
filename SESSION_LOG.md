@@ -1,6 +1,40 @@
 # SESSION LOG — MILIR V1→V2 Modernization
 
-## 2026-12-19 (this session) — Final Stages Complete (Parts 1-4)
+## 2026-12-19 (this session) — Task A+B (Client-Neutral CSS Tokens + View More Link)
+
+### PART A — Client-Neutral CSS Token Names (COMPLETE)
+- Renamed all `--milir-*` CSS custom properties to `--clinic-*` across:
+  - `src/_includes/partials/head.liquid` — emission block (27 tokens)
+  - `src/css/components.css` — chatbot, appointment form, gallery styles
+  - `src/css/style.css` — hero, footer, buttons, etc.
+- Verified zero remaining `--milir-` references via `grep -rn "\-\-milir-" src/`
+- Verified zero remaining `milir-*` class/ID references in templates
+- Build passes: 62 files, 0 errors
+- Commit: 4d83488 "Feature: client-neutral CSS tokens (--milir-* → --clinic-*) + doctor view more link"
+
+### PART B — Doctor Practice Location "View More" Links (COMPLETE)
+- Added `<a href="/pages/branches/{{ br.slug }}/" class="btn btn-sm btn-primary">View more` link on doctor detail pages
+- Location cards link to branch detail pages
+- Verified build passes, chatbot page renders correctly
+- Commit: included in 4d83488
+
+### PART C — Documentation Updates (COMPLETE)
+- docs/DEVELOPER_NOTES2.md — added client-neutral token naming rule; listed all --clinic-* tokens; doctor schema uses multi-type ["Person","Physician"] with medicalSpecialty + affiliation; branch LocationBase schema fix documented
+- docs/DEVELOPMENT_RULES2.md — added CSS client-neutral naming rule; doctor schema rules updated
+- docs/HOWTOUSEIT.md — updated all --milir-* references to --clinic-*; added "View more" branch link docs; added branch association docs
+- PROGRESS.md — updated build count (62 files), added Phase 1+2 state
+- MIGRATION_CHECKLIST.md — marked FEAT-7, FEAT-8, FEAT-9, FEAT-10 done
+- TASKS.md — all tasks marked done
+- SESSION_LOG.md — this entry
+
+Commit: `5233d17` "Docs: update DEVELOPER_NOTES2, DEVELOPMENT_RULES2, HOWTOUSEIT + tracking docs"
+
+### Git State
+- All commits pushed to origin/feature/mil-v1-to-v2-modernization
+- 11 commits total on feature/mil-v1-to-v2-modernization
+
+---
+
 
 ### PART 1 — Physical Branches (COMPLETE)
 - Created `src/_data/branches.json` with 3 placeholder branches (kanchipuram-main, walajabad, enathur), all `enabled: false`, `noindex: true`

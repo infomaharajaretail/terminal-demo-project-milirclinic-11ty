@@ -1,7 +1,7 @@
 # PROGRESS — MILIR V1→V2 Modernization
 
 ## State check (done)
-- Master V2: `C:\Users\achab\Downloads\terminal-demo-project\milirclinic-11ty` — build OK (Eleventy 3.1.5), `_site` has 60 files.
+- Master V2: `C:\Users\achab\Downloads\terminal-demo-project\milirclinic-11ty` — build OK (Eleventy 3.1.5), `_site` has 62 files.
 - Backup: `_backup_v2_before_migration` — intact (do not touch).
 - Version 1: `_reference_version1_oldproject4` — intact, read-only (do not touch).
 - Validation: `npm run validate` — PASSED, 0 errors, 0 warnings. `node scripts/validate-config.js` — PASSED, 0 errors.
@@ -53,11 +53,12 @@ All tasks implemented, tested, and documented. No remaining planned work.
 - Placeholder leak test: grep found ZERO "PLACEHOLDER —" matches in _site
 
 ## Documentation Complete
-- docs/DEVELOPER_NOTES2.md — full architecture + sections for doctor pages, smart links
-- docs/DEVELOPMENT_RULES2.md — developer rules including doctor and smart link rules
-- docs/HOWTOUSEIT.md — administrator guide (doctors, smart links, blog images, auto counts)
+- docs/DEVELOPER_NOTES2.md — full architecture + sections for doctor pages, smart links, physical branches, doctor detail fields, future scope
+- docs/DEVELOPMENT_RULES2.md — developer rules including doctor, smart link, branch rules; client-neutral CSS token naming rule added
+- docs/HOWTOUSEIT.md — administrator guide (doctors, smart links, blog images, auto counts, branches, theme colors)
 - docs/service-schema.json — enhanced services schema
-- docs/doctor-schema.json — doctor schema (referenced in DEVELOPER_NOTES2)
+- docs/doctor-schema.json — doctor schema (referenced in DEVELOPER_NOTES2.md)
+- docs/PRODUCTION_READINESS.md — production readiness checklist
 - TREATMENT_MAPPING.md — V1→V2 treatment mapping report
 
 ## Git

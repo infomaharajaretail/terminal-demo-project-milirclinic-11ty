@@ -484,6 +484,33 @@ These values are used as CSS custom properties throughout the site.
 - `text` — Main body text color
 - `muted` — Muted/secondary text
 - `light` — Light accent backgrounds
+- `success` — Success state color
+- `warning` — Warning state color
+- `danger` — Danger/error state color
+- `info` — Information state color
+- `border` — Standard border color
+- `borderSubtle` — Subtle border color
+- `cardBg` — Card background color
+- `cardShadow` — Card shadow color
+- `navBg` — Navigation background color
+- `navText` — Navigation text color
+- `footerBg` — Footer background color
+- `footerText` — Footer text color
+- `buttonPrimaryBg` — Primary button background color
+- `buttonPrimaryText` — Primary button text color
+- `buttonPrimaryHover` — Primary button hover background color
+- `linkColor` — Link color
+- `linkHover` — Link hover color
+- `radiusSm` — Small border radius
+- `radiusMd` — Medium border radius
+- `radiusLg` — Large border radius
+- `shadowSm` — Small shadow
+- `shadowMd` — Medium shadow
+- `shadowLg` — Large shadow
+- `fontHeading` — Heading font family
+- `fontBody` — Body font family
+- `spacingUnit` — Base spacing unit
+- `containerMaxWidth` — Maximum container width
 
 ---
 
