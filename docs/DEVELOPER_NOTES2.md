@@ -234,6 +234,8 @@ Doctor profile pages are generated at `/pages/doctors/<slug>/` for each enabled 
 - Doctor JSON-LD schema: multi-type `["Person","Physician"]` with `medicalSpecialty` (not `specialty`),
   `affiliation` (not `worksFor`), `hasCredential` (not `jobTitle`). Schema reference:
   `docs/doctor-schema.json`
+- Service cards on doctor pages use the reusable `service-card-link` / `service-card` component
+  pattern (service icon, service title, service summary, "View treatment" link)
 
 ## 11. Smart Links (links.json)
 
