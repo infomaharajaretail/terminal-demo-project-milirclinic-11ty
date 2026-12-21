@@ -25,9 +25,9 @@
     <div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
       <a href="{{ telUrl }}" class="btn btn-custom btn-sm text-white"><i class="bi bi-telephone me-1" aria-hidden="true"></i>Call</a>
       {%- if site.contact.whatsapp.size > 0 %}
-      <a href="{{ waUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-success btn-sm"><i class="bi bi-whatsapp me-1" aria-hidden="true"></i>WhatsApp</a>
+      <a href="{{ waUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-success btn-sm d-flex align-items-center"><i class="bi bi-whatsapp me-1" aria-hidden="true"></i>WhatsApp</a>
       {%- endif %}
-      <a href="{{ mailUrl }}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-envelope me-1" aria-hidden="true"></i>Email</a>
+      <a href="{{ mailUrl }}" class="btn btn-outline-secondary btn-sm d-flex align-items-center"><i class="bi bi-envelope me-1" aria-hidden="true"></i>Email</a>
     </div>
   </div>
 </section>

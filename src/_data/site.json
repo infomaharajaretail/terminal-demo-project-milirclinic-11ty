@@ -11,7 +11,7 @@
     "Dental Care"
   ],
   "url": "https://milirclinic.com",
-  "year": null,
+  "year": 2026,
   "gstn": null,
   "assetBase": "/",
   "language": "en",
@@ -30,20 +30,21 @@
     "landline": null,
     "landlineDisplay": null,
     "whatsapp": "919361530160",
-    "email": "saranyac56@gmail.com",
+    "email22": "saranyac56@gmail.com",
+    "email": "info@milirclinic.com",
     "address": "No. 84B, Kamarajar Street, Opposite to Government Girls Higher Secondary School",
     "street": "No. 84B, Kamarajar Street",
     "landmark": "Opposite to Government Girls Higher Secondary School",
-    "city": null,
-    "state": null,
-    "pincode": null,
-    "country": null,
-    "directionsUrl": null,
-    "mapEmbedUrl": null,
-    "googleMapLink": null,
-    "googleDirectionLink": null,
-    "latitude": null,
-    "longitude": null,
+    "city": "Kanchipuram",
+    "state": "Tamilnadu",
+    "pincode": "631502",
+    "country": "India",
+    "directionsUrl": "https://www.google.com/maps/dir/?api=1&destination=12.833911,79.703525",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d972.5366567755389!2d79.70304118779022!3d12.83380005327554!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a52c31403b17a05%3A0xf399298f28a3a2a3!2sIndusInd%20Bank!5e0!3m2!1sen!2sin!4v1797881145824!5m2!1sen!2sin",
+    "googleMapLink": "https://www.google.com/maps?q=No.+84B,+Kamarajar+Street,+Opposite+to+Government+Girls+Higher+Secondary+School&output=embed",
+    "googleDirectionLink": "https://www.google.com/maps/search/?api=1&query=No.+84B,+Kamarajar+Street,+Opposite+to+Government+Girls+Higher+Secondary+School",
+    "latitude": 12.833911,
+    "longitude": 79.703525,
     "hours": [],
     "hoursNote": "Consultation timings are not listed online. Please call or WhatsApp the clinic to confirm availability before visiting."
   },
@@ -67,7 +68,7 @@
       "text": "#2F4550",
       "muted": "#5A707C",
       "light": "#5FB4C4",
-      "success": "#2E7D32",
+      "success": "#5be2a5",
       "warning": "#F57C00",
       "danger": "#C62828",
       "info": "#1565C0",
@@ -98,9 +99,9 @@
     "logoPng": "icon-512.png"
   },
   "social": [
-    { "name": "Facebook", "url": null, "icon": "bi-facebook" },
-    { "name": "Instagram", "url": null, "icon": "bi-instagram" },
-    { "name": "YouTube", "url": null, "icon": "bi-youtube" }
+    { "name": "Facebook", "url": "https://www.facebook.com/your-page", "icon": "bi-facebook" },
+    { "name": "Instagram", "url": "https://www.instagram.com/your-page", "icon": "bi-instagram" },
+    { "name": "YouTube", "url": "https://www.youtube.com/your-channel", "icon": "bi-youtube" }
   ],
   "seo": {
     "homeTitle": "MILIR Skin & Dental Care – Dermatology & Dental Clinic",
@@ -144,7 +145,8 @@
     "slides": [
       {
         "theme": "derm",
-        "icon": "bi-stars",
+        "icon": "",
+        "icon1": "bi-stars",
         "h": "Complete Skin & Dental Care at MILIR",
         "text": "Dermatology, skin & cosmetology, dental care and oral pathology.",
         "ctaLabel": "Book Appointment",
@@ -177,10 +179,10 @@
     ]
   },
   "integrations": {
-    "gtagId": null,
-    "recaptchaSiteKey": null,
+    "gtagId": "G-PD9VEZWCPV",
+    "recaptchaSiteKey": "6Led3dQsAAAAAJ3gbHohRpri-isc6Y8LcG1RwI4H",
     "formWorkerUrl": "https://send.achabazar.com",
-    "formSiteId": null
+    "formSiteId": "www.milirclinic.com"
   },
   "features": {
     "chatbot": true,

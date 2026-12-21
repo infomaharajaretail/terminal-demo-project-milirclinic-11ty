@@ -20,7 +20,7 @@
         </div>
 
         <div>
-          <h2>Book an Appointment</h2>
+          <h2 class="text-white">Book an Appointment</h2>
           <p>
             Request a consultation with our clinical team.
           </p>
@@ -327,11 +327,25 @@
                     <i class="bi bi-clock"></i>
                   </span>
 
-                  <input
+                  <!-- <input
                     type="time"
                     id="appointmentTime"
                     name="time"
-                    class="form-control">
+                    class="form-control"> -->
+
+                  <select
+                    id="appointmentTime"
+                    class="form-select"
+                    aria-required="true"
+                    name="time">
+
+                    <option value="">Select preferred time</option>
+                    <option value="Morning (9 AM – 12 PM)">Morning (9 AM – 12 PM)</option>
+                    <option value="Afternoon (12 PM – 4 PM)">Afternoon (12 PM – 4 PM)</option>
+                    <option value="Evening (4 PM – 8 PM)">Evening (4 PM – 8 PM)</option>
+                    <option value="Any time">Any time</option>
+                  </select>  
+                    
 
                 </div>
 

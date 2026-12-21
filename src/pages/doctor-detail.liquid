@@ -43,7 +43,7 @@ eleventyComputed:
 {% include "partials/breadcrumbs.liquid" %}
 <article class="container py-4 py-lg-5 page-content">
   <header class="service-hero">
-    <div class="container">
+    <div class="container bg-white p-5">
       {%- if doctor.profileImage -%}
       <img src="/{{ doctor.profileImage }}" alt="{{ doctor.imageAlt | default: doctor.name | escape }}" class="service-hero__image" loading="lazy" aria-hidden="{%- if not doctor.imageAlt -%}true{%- else -%}false{%- endif -%}">
       {%- else -%}
@@ -164,22 +164,38 @@ eleventyComputed:
     <section class="mb-5 border-top pt-3">
       <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
         <div>
-          <h2 class="mb-0">Services{{ drServices.size }}{% if drServices.size != 1 %}s{% endif %}</h2>
+          <h2 class="mb-0">{{ drDept.shortName }}</h2>
           <p class="text-muted small mb-0">Treatments in {{ drDept.name }} that {{ doctor.name }} may be involved with.</p>
         </div>
-        <a href="/pages/seo/services/{{ drDept.slug }}/" class="btn btn-sm btn-outline-secondary">View all {{ drDept.shortName }} services →</a>
+        <a href="/pages/seo/services/{{ drDept.slug }}/" class="btn btn-sm btn-outline-secondary">View all {{ drDept.shortName }} ({{ drServices.size }} Service{% if drServices.size != 1 %}s{% endif %}) →</a>
       </div>
+      {% comment %}
+        <div class="row g-4">
+          {%- for s in drServices %}
+          <div class="col-6 col-lg-4">
+            <a href="/pages/{{ s.slug }}/" class="service-card-link" aria-label="{{ s.name | escape }}: view treatment information">
+              <div class="service-card h-100">
+                <div class="service-icon" aria-hidden="true"><i class="bi {{ s.icon }}"></i></div>
+                <div class="service-card-body">
+                  <h5 class="service-title">{{ s.name }}</h5>
+                  <p class="service-text">{{ s.summary }}</p>
+                </div>
+                <span class="service-link">View treatment <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+        </div>
+      {% endcomment %}  
       <div class="row g-4">
         {%- for s in drServices %}
-        <div class="col-6 col-lg-4">
-          <a href="/pages/{{ s.slug }}/" class="service-card-link" aria-label="{{ s.name | escape }}: view treatment information">
-            <div class="service-card h-100">
-              <div class="service-icon" aria-hidden="true"><i class="bi {{ s.icon }}"></i></div>
-              <div class="service-card-body">
-                <h5 class="service-title">{{ s.name }}</h5>
-                <p class="service-text">{{ s.summary }}</p>
+        <div class="col-12 col-sm-6 col-lg-3">
+          <a href="/pages/{{ s.slug }}/" class="treatment-card-link" aria-label="{{ s.name | escape }}: view treatment information">
+            <div class="treatment-card h-100">
+              <div class="treatment-icon" aria-hidden="true"><i class="bi {{ s.icon }}"></i></div>
+              <div class="treatment-card-body">
+                <h4 class="treatment-title">{{ s.name }}</h4>
+                <p>{{ s.summary }}</p>
+                <span class="treatment-link">View Treatment <span aria-hidden="true">→</span></span>
               </div>
-              <span class="service-link">View treatment <span aria-hidden="true">→</span></span>
             </div>
           </a>
         </div>
