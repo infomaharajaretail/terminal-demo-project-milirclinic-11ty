@@ -15,6 +15,9 @@ description: "Meet the doctors at {name}: Dr. Saranya, Dermatologist (MBBS, DDVL
     {%- include "partials/doctor-card.liquid" %}
     {%- endfor %}
   </div>
+
+  {% include "partials/services-overview.liquid" %}
+  
   <h2 class="mt-5">Departments</h2>
   <ul>
     {%- for dept in departments %}
@@ -23,3 +26,4 @@ description: "Meet the doctors at {name}: Dr. Saranya, Dermatologist (MBBS, DDVL
   </ul>
   <p class="mt-4"><a href="{{ nav.cta.href }}" class="btn btn-custom text-white">{{ nav.cta.label }}</a></p>
 </section>
+

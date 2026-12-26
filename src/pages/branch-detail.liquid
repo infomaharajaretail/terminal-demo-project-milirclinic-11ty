@@ -59,7 +59,7 @@ eleventyComputed:
 {%- assign enabledBranchServices = branchServices | published -%}
 {% include "partials/breadcrumbs.liquid" %}
 <article class="container py-4 py-lg-5 page-content">
-  <header class="service-hero">
+  <header class="service-hero-custom">
     <div class="container">
       <h1>{{ branch.name }}</h1>
       <p class="text-muted small mb-2">{{ branch.seoTitle | default: branch.name }}</p>
@@ -143,7 +143,11 @@ eleventyComputed:
 
     <section class="mb-5 border-top pt-3">
       <h2>Book an appointment</h2>
+      {%- comment -%}
+      i dont need to render branch appointment url here now..so am commented out.
       <p>{{ branch.name }} welcomes new patients. {{ branch.appointmentUrl | default: site.contact.appointmentUrl | default: "/pages/appointment/" | tokens: site }}</p>
+      {%- endcomment -%}
+      <p>{{ branch.name }} welcomes new patients.
       <a href="{{ branch.appointmentUrl | default: '/pages/appointment/' }}" class="btn btn-custom btn-lg px-4">Request Appointment</a>
     </section>
   </div>

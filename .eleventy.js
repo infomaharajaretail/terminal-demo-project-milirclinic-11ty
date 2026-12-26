@@ -79,7 +79,7 @@ module.exports = function (eleventyConfig) {
         if (re.test(parts[i])) {
           const rel = link.nofollow ? ' rel="nofollow"' : "";
           const title = link.title ? ` title="${link.title}"` : "";
-          parts[i] = parts[i].replace(re, `$1<a href="${link.url}"${rel}${title}>$2</a>`);
+          parts[i] = parts[i].replace(re, `$1<a href="${link.url}" class="smart-link"${rel}${title}>$2</a>`);
           linkedUrls.add(link.url);
           break;
         }

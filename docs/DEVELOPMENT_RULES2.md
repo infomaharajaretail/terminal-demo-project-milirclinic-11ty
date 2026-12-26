@@ -162,6 +162,14 @@ Every content record supports `enabled: true` / `enabled: false`.
 
 ---
 
+## 16. Build & Validation Rules
+
+- Always run `npm run build` and `npm run validate` after changes
+- Run `node scripts/validate-config.js` to validate JSON data
+- Fix all errors before committing
+- Warnings are acceptable but should be addressed
+- Do not commit `node_modules/`, `_site/`, or temporary files
+
 ## 17. Git Rules
 
 - Commit on the feature branch `feature/mil-v1-to-v2-modernization`

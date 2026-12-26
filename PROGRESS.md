@@ -43,6 +43,13 @@ All tasks implemented, tested, and documented. No remaining planned work.
 - FEAT-8: Doctor detail fields — areasOfExpertise, education, experience, awards, academicContributions, memberships, languages (render-if-present), docs/doctor-schema.json
 - FEAT-9: Theme tokens — site.json branding.colors, CSS custom properties emitted in base.liquid
 - FEAT-10: Production readiness audit — PRODUCTION_READINESS.md, future scope section in DEVELOPER_NOTES2.md
+- FEAT-11: Smart links — services rendered with `<a class="smart-link">` class; V1-style smart links migrated to V2 services.json; default and service-hero hover styles added in src/css/style.css
+- FEAT-12: Doctor detail hero header — `.service-hero-custom` class used instead of `.service-hero`; responsive flex layout with image (48px-200px image/WebP) on left and details on right at desktop, stacked on mobile
+- FEAT-13: Branch detail page header — `src/pages/branch-detail.liquid` header changed from `.service-hero` to `.service-hero-custom` class; placeholder styling removed; appointment form removed from branch page
+- FEAT-14: Blush Clinic branch — new branch-blush-clinic-kanchipuram record in branches.json (enabled:false, placeholder); Dr. Saranya branchIds[] updated to include branch-blush-clinic-kanchipuram; department added to dermatology-skin-cosmetology
+- FEAT-15: Navigation update — `/pages/our-doctors/` href in nav.json changed from `/#doctors` to `/pages/our-doctors/`
+- FEAT-16: Chatbot hi-message — greeting div (`clinicBotGreeting`) added to chatbot.liquid with dismiss button; greeting toggle timer (5s)
+- FEAT-17: site.json enhancements — year (2026), contact fields (city: Kanchipuram, state: Tamilnadu, pincode: 631502, country: India, directionsUrl, mapEmbedUrl, googleMapLink, googleDirectionLink, latitude: 12.833911, longitude: 79.703525), social URLs added, branding.colors.success changed to #5be2a5, hero slide icon changed to placeholder "" for dermatologist slide
 
 ### Verification Evidence
 - Build: 60 files, 0 errors

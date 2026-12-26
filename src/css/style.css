@@ -224,3 +224,34 @@ footer a:hover { color: var(--brand-accent) !important; }
 .carousel-item.hero-slide.hero-slide--derm {
     background-image: url(https://images.unsplash.com/photo-1439792675105-701e6a4ab6f0?q=80&w=1173&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D);
 }
+
+/* Smart internal links - default */
+a.smart-link {
+    color: var(--clinic-blue);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: rgba(14, 106, 124, 0.45);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+a.smart-link:hover {
+    color: var(--clinic-teal-dark);
+    text-decoration-color: var(--clinic-teal-dark);
+}
+
+/* Smart links inside dark service hero */
+.service-hero a.smart-link {
+    color: var(--clinic-white);
+    text-decoration-color: rgba(255, 255, 255, 0.75);
+    background: rgba(255, 255, 255, 0.12);
+    padding: 2px 5px;
+    border-radius: 4px;
+}
+
+.service-hero a.smart-link:hover {
+    color: var(--clinic-teal-dark);
+    background: var(--clinic-white);
+    text-decoration: none;
+}

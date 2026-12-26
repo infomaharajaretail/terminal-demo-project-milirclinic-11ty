@@ -42,21 +42,55 @@ eleventyComputed:
 {%- endfor -%}
 {% include "partials/breadcrumbs.liquid" %}
 <article class="container py-4 py-lg-5 page-content">
-  <header class="service-hero">
-    <div class="container bg-white p-5">
-      {%- if doctor.profileImage -%}
-      <img src="/{{ doctor.profileImage }}" alt="{{ doctor.imageAlt | default: doctor.name | escape }}" class="service-hero__image" loading="lazy" aria-hidden="{%- if not doctor.imageAlt -%}true{%- else -%}false{%- endif -%}">
-      {%- else -%}
-      <div class="doctor-avatar" role="img" aria-label="{{ doctor.name | escape }}">{{ doctor.initials }}</div>
-      {%- endif -%}
-      <h1>{{ doctor.name }}</h1>
-      <p class="doctor-quals">{{ doctor.qualifications | join: ", " }}</p>
-      <p class="doctor-role">{{ doctor.specialization }}</p>
-      {%- if drDept -%}
-      <p><i class="bi bi-hospital me-1" aria-hidden="true"></i> {{ drDept.name }}</p>
-      {%- endif -%}
+<header class="service-hero-custom">
+  <div class="container">
+
+    <div class="d-flex flex-column flex-md-row align-items-center gap-3 gap-md-4 text-center text-md-start">
+
+      <!-- Doctor image / avatar -->
+      <div class="flex-shrink-0">
+        {%- if doctor.profileImage -%}
+          <img
+            src="/{{ doctor.profileImage }}"
+            alt="{{ doctor.imageAlt | default: doctor.name | escape }}"
+            class="service-hero__image rounded-circle object-fit-cover"
+            width="180"
+            height="180"
+            loading="lazy"
+          >
+        {%- else -%}
+          <div class="doctor-avatar rounded-circle d-flex align-items-center justify-content-center"
+               role="img"
+               aria-label="{{ doctor.name | escape }}">
+            {{ doctor.initials }}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <!-- Doctor details -->
+      <div class="flex-grow-1">
+        <h1>{{ doctor.name }}</h1>
+
+        <p class="doctor-quals mb-1">
+          {{ doctor.qualifications | join: ", " }}
+        </p>
+
+        <p class="doctor-role mb-2">
+          {{ doctor.specialization }}
+        </p>
+
+        {%- if drDept -%}
+          <p class="mb-0">
+            <i class="bi bi-hospital me-1" aria-hidden="true"></i>
+            {{ drDept.name }}
+          </p>
+        {%- endif -%}
+      </div>
+
     </div>
-  </header>
+
+  </div>
+</header>
 
   <div class="container py-4">
     <section class="mb-5">
@@ -167,7 +201,7 @@ eleventyComputed:
           <h2 class="mb-0">{{ drDept.shortName }}</h2>
           <p class="text-muted small mb-0">Treatments in {{ drDept.name }} that {{ doctor.name }} may be involved with.</p>
         </div>
-        <a href="/pages/seo/services/{{ drDept.slug }}/" class="btn btn-sm btn-outline-secondary">View all {{ drDept.shortName }} ({{ drServices.size }} Service{% if drServices.size != 1 %}s{% endif %}) →</a>
+        <a href="/pages/seo/services/{{ drDept.slug }}/" class="btn btn-sm btn-outline-primary">View all {{ drDept.shortName }} ({{ drServices.size }} Service{% if drServices.size != 1 %}s{% endif %}) →</a>
       </div>
       {% comment %}
         <div class="row g-4">

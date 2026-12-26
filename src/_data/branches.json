@@ -101,7 +101,7 @@
       "mole-removal",
       "tattoo-removal"
     ],
-    "appointmentUrl": "/pages/appointment/",
+    "appointmentUrl": "",
     "image": null,
     "imageAlt": null,
     "imageWidth": null,
@@ -111,6 +111,44 @@
     "canonicalUrl": null,
     "noindex": true,
     "displayOrder": 3,
+    "translations": {},
+    "_note": "PLACEHOLDER — not yet verified as a physical branch. Do not publish until verified."
+  },
+  {
+    "id": "branch-blush-clinic-kanchipuram",
+    "enabled": false,
+    "slug": "blush-clinic-kanchipuram",
+    "name": "Blush Skin Clinic Kanchipuram",
+    "address": "No. 179/1, Thirucholai Street",
+    "city": "Kanchipuram",
+    "state": "Tamilnadu",
+    "pincode": "631501",
+    "latitude": 12.8203234,
+    "longitude": 79.7098119,
+    "phone": "+919361530160",
+    "googleMapLink": "https://maps.app.goo.gl/t9amKTj8TT1xTXDz7",
+    "googleDirectionLink": "https://www.google.com/maps/dir/?api=1&destination=12.8203234%2C79.7098119",
+    "doctors": [
+      "dr-saranya"
+    ],
+    "departments": [
+      "dermatology-skin-cosmetology"
+    ],
+    "services": [
+      "chemical-peels",
+      "hydrafacial",
+      "root-canal-treatment"
+    ],
+    "appointmentUrl": "/pages/appointment/",
+    "image": null,
+    "imageAlt": null,
+    "imageWidth": null,
+    "imageHeight": null,
+    "seoTitle": "Blush Skin Clinic Kanchipuram - Physical Location",
+    "seoDescription": "Blush Skin Clinic is a personalised dermatology and skin clinic in Kanchipuram,Book a consultation for acne, pigmentation, chemical peels, hair concerns and more",
+    "canonicalUrl": null,
+    "noindex": true,
+    "displayOrder": 1,
     "translations": {},
     "_note": "PLACEHOLDER — not yet verified as a physical branch. Do not publish until verified."
   }

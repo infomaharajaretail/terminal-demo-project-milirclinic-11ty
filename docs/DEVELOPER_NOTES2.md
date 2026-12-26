@@ -89,6 +89,20 @@ Enhanced schema (V2 fields + useful V1 fields):
 - `id`, `enabled`, `slug`, `name`, `initials`
 - `qualifications[]`, `specialization`, `experienceYears`
 - `department` (slug reference), `photo` (null), `photoAlt` (null), `bio`
+- `branchIds[]` (branch ID references — a doctor can be associated with multiple branches)
+
+### branches.json
+
+Physical branches are actual clinic premises with addresses, phone numbers, and on-site doctors. They are kept separate from SEO service-area locations (`locations.json`).
+
+Each branch record supports:
+`id`, `enabled`, `slug`, `name`, `address`, `city`, `state`, `pincode`, `latitude`, `longitude`, `phone`, `googleMapLink`, `googleDirectionLink`, `doctors[]` (doctor IDs), `departments[]` (department IDs), `services[]` (service slugs), `appointmentUrl`, `image`, `imageAlt`, `imageWidth`, `imageHeight`, `seoTitle`, `seoDescription`, `canonicalUrl`, `noindex`, `displayOrder`, `translations`.
+
+Placeholder records may be created for testing but must be clearly marked and `enabled: false`. Only verified physical branches should be published.
+
+Placeholder records may be created for testing but must be clearly marked and `enabled: false`. Only verified physical branches should be published.
+
+### Page Generation
 
 ### locations.json — SEO Service Areas
 
@@ -131,7 +145,7 @@ All collections respect the `enabled` publishing control:
 ### Filters
 
 - `published(arr)` — removes items where `enabled === false`. Centralized visibility check used by all listing templates.
-- `smartLink(content, links)` — auto-links keywords from links.json + service names.
+- `smartLink(content, links)` — auto-links keywords from links.json + service names. Emits `class="smart-link"` on `<a>` tags.
 - `tokens(text, site)` — replaces `{name}`, `{phone}`, etc. with site data.
 - `jsonString(value)` — safe JSON for JSON-LD.
 - `uniqueUrls(urls)` — deduplicates URLs.
@@ -149,6 +163,11 @@ Department detail pages at `/pages/seo/services/<slug>/`. Lists services by cate
 
 ### seo/locations.liquid
 Location pages at `/pages/seo/location/<slug>/`. Pagination over `enabledLocations`. No pages generated while all locations are disabled.
+
+### pages/branches/<slug>.liquid
+Branch pages at `/pages/branches/<slug>/`. Pagination over `enabledBranches`. Disabled branches do not generate pages.
+
+Branch pages emit `LocalBusiness` JSON-LD with address, geo coordinates, telephone, `hasMap`, employee (doctors as Person), and `hasOfferCatalog` (services).
 
 ### seo/blog.liquid / blog-index.liquid
 Blog pages at `/pages/seo/blog/<slug>/` and index at `/pages/seo/blog/`.
@@ -211,6 +230,53 @@ Auto-show greeting after 5 seconds with dismiss option.
 - Configuration from `site.json.integrations` (formWorkerUrl, recaptchaSiteKey, formSiteId)
 - Fallback on submit failure: `fallbackMessage()` offers tel: and mailto: links
 - Field names preserved: name, mobile, email, age, gender, appoint_date, time, message, website, site, token
+- Appointment time input is a dropdown (Morning/Afternoon/Evening/Any time) instead of a free text input
+
+## 10. Doctor Profile Pages
+
+Doctor profile pages are generated at `/pages/doctors/<slug>/` for each enabled doctor in `doctors.json`.
+
+- Template: `src/pages/doctor-detail.liquid` (pagination over `enabledDoctors` data file)
+- Data file: `src/_data/enabledDoctors.js` (filters `doctors.json` by `enabled !== false`)
+- Disabled doctors do not generate pages or appear in listings
+- Each page shows: doctor details (name, qualifications, specialization, bio), optional detail
+  fields (areasOfExpertise, education, experience, awards, academicContributions, memberships,
+  languages — render only when present), services in their department (enabled only),
+  branch placeholders (from `branches.json`, enabled only), and an appointment form
+- "View profile" link on doctor cards in `doctor-card.liquid`
+- Added to sitemap.xml and llms.txt automatically (enabled doctors only)
+- Person + Physician JSON-LD in `schema.liquid`, including knowsLanguage, alumniOf,
+  and hasCredential where data exists
+- SEO: per-page canonical, robots, ogImage via `eleventyComputed`
+- Schema reference: `docs/doctor-schema.json`
+- Doctor pages use `service-hero-custom` class instead of `service-hero`
+  (separate header styling with image left on desktop, text right; stacked on mobile)
+- Doctor page doctor header uses Bootstrap flex layout: image left, details right at desktop;
+  stacked on mobile with image top, text below
+- Doctor image uses `service-hero__image` class with width 180px, height 180px, aspect-ratio 1/1
+- Doctor avatar (no photo) uses `doctor-avatar` class with initials
+
+## 11. Smart Links (links.json)
+
+V1's internal keyword→URL linking behaviour is ported to V2 via `src/_data/links.json`.
+
+- Schema: `id, enabled, keyword, url, title, nofollow, priority`
+- Filter: `smartLink` in `.eleventy.js` — filters by `enabled`, expands `keywords[]`,
+  supports `nofollow`/`title` attributes, guards against double-linking and linking
+  inside existing `<a>` tags
+- Applied to: blog section paragraphs, FAQ answers, service content (about/consider/
+  steps/discuss), department intro/approach, location description/sections/FAQs
+- Relative URLs (starting with `/`) are accepted
+- All automatically generated internal links get `class="smart-link"` for styling
+- Default `.smart-link` styles: color var(--clinic-blue), font-weight 600, underline with
+  `rgba(14, 106, 124, 0.45)` color
+- Hover: color var(--clinic-teal-dark), text-decoration-color var(--clinic-teal-dark)
+- Service hero section links (`.service-hero a.smart-link`): color var(--clinic-white),
+  text-decoration-color rgba(255,255,255,0.75), background rgba(255,255,255,0.12),
+  padding 2px 5px, border-radius 4px
+- Service hero link hover: color var(--clinic-teal-dark), background var(--clinic-white),
+  text-decoration none
+- Appointment time input is a dropdown (Morning/Afternoon/Evening/Any time) instead of a free text input
 
 ---
 

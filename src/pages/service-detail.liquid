@@ -26,21 +26,58 @@ eleventyComputed:
 {%- assign cat = dept.categories | where: "slug", service.category | first -%}
 {% include "partials/breadcrumbs.liquid" %}
 <article class="service-detail page-content">
-  <header class="service-hero">
-    <div class="container">
-      {%- if service.image -%}
-      <img src="/{{ service.image }}" alt="{{ service.imageAlt | default: service.name }}" {%- if service.imageWidth -%}width="{{ service.imageWidth }}" {%- endif -%}{%- if service.imageHeight -%}height="{{ service.imageHeight }}" {%- endif -%}loading="{{ service.imageLoading | default: 'lazy' }}" class="service-hero__image" aria-hidden="{%- if not service.imageAlt -%}true{%- else -%}false{%- endif -%}">
-      {%- endif -%}
-      <p class="service-hero__eyebrow"><i class="bi {{ service.icon }} me-1" aria-hidden="true"></i><a href="/pages/seo/services/{{ dept.slug }}/">{{ dept.name }}</a> · {{ cat.name }}</p>
-      <h1>{{ service.name }}</h1>
-      <p class="service-hero__answer">{{ service.answer | tokens: site | smartLink: links }}</p>
-      <div class="d-flex flex-wrap gap-2 mt-3">
-        <a href="{{ nav.cta.href }}" class="btn btn-light">{{ nav.cta.label }}</a>
-        {%- include "partials/contact-links.liquid" %}
-        <a href="{{ telUrl }}" class="btn btn-outline-light"><i class="bi bi-telephone me-1" aria-hidden="true"></i>{{ site.contact.phoneDisplay }}</a>
+<header class="service-hero">
+  <div class="container">
+    <div class="row align-items-center g-4">
+
+      <!-- Image: top on mobile, right on desktop -->
+      <div class="col-12 col-lg-4 order-1 order-lg-2 text-center">
+        {%- if service.image %}
+        <img
+          src="/{{ service.image }}"
+          alt="{{ service.imageAlt | default: service.name | escape }}"
+          width="{{ service.imageWidth | default: 900 }}"
+          height="{{ service.imageHeight | default: 500 }}"
+          loading="{{ service.imageLoading | default: 'lazy' }}"
+          class="img-fluid rounded-3 w-100"
+          style="max-width: 450px; aspect-ratio: 1 / 1; object-fit: cover;"
+        >
+        {%- endif %}
       </div>
+
+      <!-- Text: below image on mobile, left on desktop -->
+      <div class="col-12 col-lg-8 order-2 order-lg-1">
+
+        <p class="service-hero__eyebrow">
+          <i class="bi {{ service.icon }} me-1" aria-hidden="true"></i>
+          <a href="/pages/seo/services/{{ dept.slug }}/">{{ dept.name }}</a>
+          · {{ cat.name }}
+        </p>
+
+        <h1>{{ service.name }}</h1>
+
+        <p class="service-hero__answer">
+          {{ service.answer | tokens: site | smartLink: links }}
+        </p>
+
+        <div class="d-flex flex-wrap gap-2 mt-3">
+          <a href="{{ nav.cta.href }}" class="btn btn-light">
+            {{ nav.cta.label }}
+          </a>
+
+          {%- include "partials/contact-links.liquid" %}
+
+          <a href="{{ telUrl }}" class="btn btn-outline-light">
+            <i class="bi bi-telephone me-1" aria-hidden="true"></i>
+            {{ site.contact.phoneDisplay }}
+          </a>
+        </div>
+
+      </div>
+
     </div>
-  </header>
+  </div>
+</header>
 
   <div class="container py-4 py-lg-5">
     <div class="row g-4">
