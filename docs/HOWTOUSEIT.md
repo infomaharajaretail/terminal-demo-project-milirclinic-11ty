@@ -474,43 +474,61 @@ These values are used as CSS custom properties throughout the site.
 3. Run `npm run build` to regenerate the site with the new colors
 4. All components using that color token update automatically
 
-### Available Color Tokens
-- `primary` — Main brand color (buttons, links, accents)
-- `primaryDark` — Darker variant for hover states
-- `accent` — Highlight color for calls to action
-- `heading` — Heading text color
-- `dark` — Dark backgrounds
-- `surface` — Light background surfaces
-- `text` — Main body text color
-- `muted` — Muted/secondary text
-- `light` — Light accent backgrounds
-- `success` — Success state color
-- `warning` — Warning state color
-- `danger` — Danger/error state color
-- `info` — Information state color
-- `border` — Standard border color
-- `borderSubtle` — Subtle border color
-- `cardBg` — Card background color
-- `cardShadow` — Card shadow color
-- `navBg` — Navigation background color
-- `navText` — Navigation text color
-- `footerBg` — Footer background color
-- `footerText` — Footer text color
-- `buttonPrimaryBg` — Primary button background color
-- `buttonPrimaryText` — Primary button text color
-- `buttonPrimaryHover` — Primary button hover background color
-- `linkColor` — Link color
-- `linkHover` — Link hover color
-- `radiusSm` — Small border radius
-- `radiusMd` — Medium border radius
-- `radiusLg` — Large border radius
-- `shadowSm` — Small shadow
-- `shadowMd` — Medium shadow
-- `shadowLg` — Large shadow
-- `fontHeading` — Heading font family
-- `fontBody` — Body font family
-- `spacingUnit` — Base spacing unit
-- `containerMaxWidth` — Maximum container width
+### Change Website Colors and Fonts
+
+**File:** `src/_data/site.json`
+
+Theme colors and fonts are controlled through the `branding.colors` object in `site.json`. These values are used as CSS custom properties (`--climate-*`) throughout the site.
+
+```json
+"branding": {
+  "colors": {
+    "primary": "#0E6A7C",
+    "primaryDark": "#0A4A58",
+    "accent": "#E4A94F",
+    "heading": "#0B3A4A",
+    "dark": "#0B2B36",
+    "surface": "#F3F9FA",
+    "text": "#2F4550",
+    "muted": "#5A707C",
+    "light": "#5FB4C4",
+    "success": "#5be2a5",
+    "warning": "#F57C00",
+    "danger": "#C62828",
+    "info": "#1565C0",
+    "border": "#DCE8EB",
+    "borderSubtle": "#E8EEF1",
+    "cardBg": "#FFFFFF",
+    "cardShadow": "0 8px 28px rgba(11, 58, 74, 0.08)",
+    "navBg": "#0E6A7C",
+    "navText": "#FFFFFF",
+    "footerBg": "#0B2B36",
+    "footerText": "#FFFFFF",
+    "buttonPrimaryBg": "#0E6A7C",
+    "buttonPrimaryText": "#FFFFFF",
+    "buttonPrimaryHover": "#0A4A58",
+    "linkColor": "#0E6A7C",
+    "linkHover": "#0A4A58",
+    "radiusSm": "6px",
+    "radiusMd": "12px",
+    "radiusLg": "16px",
+    "shadowSm": "0 4px 12px rgba(11, 58, 74, 0.06)",
+    "shadowMd": "0 8px 28px rgba(11, 58, 74, 0.08)",
+    "shadowLg": "0 14px 36px rgba(11, 58, 74, 0.16)",
+    "fontHeading": "Poppins, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+    "fontBody": "Poppins, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+    "spacingUnit": "0.25rem",
+    "containerMaxWidth": "1200px"
+  }
+}
+```
+
+### Change a Color
+1. Find the color you want to change in `src/_data/site.json` → `branding.colors`
+2. Replace the hex value with your new color (e.g., `"primary": "#1A5F7A"`)
+3. Run `npm run build` to regenerate the site with the new colors
+4. All components using that color token update automatically
+
 
 ---
 
